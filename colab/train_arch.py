@@ -110,8 +110,8 @@ def _device(device: str | None) -> torch.device:
 
 
 def _model(cfg: RunConfig, num_classes: int) -> nn.Module:
-    flags = {"use_bn": cfg.use_bn, "activation": cfg.activation} if cfg.arch in SCRATCH_ARCHS else {}
-    return build(cfg.arch, num_classes, pretrained=cfg.pretrained, freeze_backbone=cfg.freeze_backbone, **flags)
+    return build(cfg.arch, num_classes, pretrained=cfg.pretrained, freeze_backbone=cfg.freeze_backbone,
+                 use_bn=cfg.use_bn, activation=cfg.activation)
 
 
 def _optimizer(cfg: RunConfig, params) -> torch.optim.Optimizer:

@@ -180,3 +180,9 @@ def test_ablation_checkpoint_rebuilds(tiny_data):
     run_dir = train_arch.train(cfg, runs, manifest, root, device="cpu", max_batches=1)
     checkpoint = torch.load(run_dir / "best.pt", weights_only=True)
     models_zoo.build_for_checkpoint(checkpoint, 2).load_state_dict(checkpoint["model_state"])
+
+
+def test_model_rejects_ablation_flags_for_pretrained_arch():
+    from colab.experiments import RunConfig
+    with pytest.raises(ValueError):
+        train_arch._model(RunConfig(run_id="x", arch="resnet50", pretrained=False, use_bn=False), 30)
