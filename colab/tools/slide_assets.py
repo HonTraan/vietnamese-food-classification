@@ -13,7 +13,7 @@ import torch
 from torch import nn
 
 from colab import compare
-from colab.models_zoo import ARCHS, build, count_params, head
+from colab.models_zoo import ARCHS, SCRATCH_ARCHS, build, count_params, head
 
 IMAGE = (1, 3, 224, 224)
 
@@ -101,7 +101,7 @@ def model_summary(arch: str, num_classes: int = 30) -> dict:
     traced = _trace(model, {**leaves, "_features": model.layer4 if arch == "resnet50" else model.features})
     head_module = model.classifier if arch == "cnn" else head(model, arch)
     frozen = None
-    if arch != "cnn":
+    if arch not in SCRATCH_ARCHS:
         frozen_model = build(arch, num_classes, pretrained=False, freeze_backbone=True)
         frozen = sum(p.numel() for p in frozen_model.parameters() if p.requires_grad)
     return {"arch": arch, "total_params": count_params(model), "head_params": count_params(head_module),
