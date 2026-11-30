@@ -4,15 +4,24 @@ from __future__ import annotations
 from torch import nn
 from torchvision import models
 
-ARCHS = ("cnn", "resnet50", "mobilenet_v3_large", "efficientnet_b0", "convnext_tiny")
+ARCHS = ("cnn", "cnn_deep", "cnn_res", "cnn_light", "resnet50", "mobilenet_v3_large", "efficientnet_b0", "convnext_tiny")
+SCRATCH_ARCHS = ("cnn", "cnn_deep", "cnn_res", "cnn_light")
 
 
-def build(arch: str, num_classes: int, pretrained: bool = True, freeze_backbone: bool = False) -> nn.Module:
+def build(arch: str, num_classes: int, pretrained: bool = True, freeze_backbone: bool = False,
+          use_bn: bool = True, activation: str = "relu") -> nn.Module:
     if arch not in ARCHS:
         raise ValueError(f"Unknown arch {arch!r}; choose from {ARCHS}")
+    if arch in SCRATCH_ARCHS and (pretrained or freeze_backbone):
+        raise ValueError(f"{arch} is trained from scratch; pretrained/freeze_backbone are not supported")
+    if arch in ("cnn_deep", "cnn_res", "cnn_light"):
+        from colab import scratch_models
+        cls = {"cnn_deep": scratch_models.DeepCNN, "cnn_res": scratch_models.ResidualCNN,
+               "cnn_light": scratch_models.LightCNN}[arch]
+        return cls(num_classes, use_bn=use_bn, activation=activation)
+    if not use_bn or activation != "relu":
+        raise ValueError(f"use_bn/activation can only be changed for cnn_deep, cnn_res, cnn_light (got {arch})")
     if arch == "cnn":
-        if pretrained or freeze_backbone:
-            raise ValueError("cnn is trained from scratch; pretrained/freeze_backbone are not supported")
         from src.cnn_baseline import CNNBaseline
         return CNNBaseline(num_classes)
 

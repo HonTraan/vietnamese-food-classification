@@ -3,7 +3,7 @@ import torch
 
 from colab import models_zoo
 
-PRETRAINABLE = [arch for arch in models_zoo.ARCHS if arch != "cnn"]
+PRETRAINABLE = [arch for arch in models_zoo.ARCHS if arch not in models_zoo.SCRATCH_ARCHS]
 
 
 @pytest.mark.parametrize("arch", models_zoo.ARCHS)
