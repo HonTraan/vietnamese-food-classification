@@ -103,7 +103,7 @@ def test_main_writes_only_into_out_dir(tmp_path):
     first = (out / "model_summary.csv").read_text()
     sa.main(runs, out)
     assert sorted(p.relative_to(runs) for p in runs.rglob("*")) == before
-    assert len(list(out.iterdir())) == 12
+    assert len(list(out.iterdir())) == 15  # + layers_cnn_deep/res/light.csv
     assert (out / "learning_curves_grid_loss.png").is_file()
     assert (out / "model_summary.csv").read_text() == first
 
