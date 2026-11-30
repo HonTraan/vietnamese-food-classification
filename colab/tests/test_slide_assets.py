@@ -110,3 +110,25 @@ def test_main_writes_only_into_out_dir(tmp_path):
 
 def test_resnet_stage_params_sum_to_total():
     assert sum(r["params"] for r in sa.resnet_stage_summary()) == 23_569_502
+
+
+def test_summary_scratch():
+    s = sa.model_summary("cnn_res")
+    assert s["total_params"] == 4_905_758
+    assert s["receptive_field"] == 140
+    assert s["frozen_trainable_params"] is None
+    assert s["final_feature_shape"] == "512×14×14"
+    assert sa.model_summary("cnn")["receptive_field"] == 38
+
+
+def test_hyperparams_scratch_scheduler_and_optimizer(tmp_path):
+    runs = tmp_path / "runs"
+    run_dir = _fake_run(runs, "A2_cnn_deep_sgd", "cnn_deep")
+    config = json.loads((run_dir / "config.json").read_text())
+    (run_dir / "config.json").write_text(json.dumps({**config, "optimizer": "sgd", "lr": 0.0125}))
+    _fake_run(runs, "M2_cnn_deep", "cnn_deep")
+    rows = {r["run_id"]: r for r in sa.hyperparams_table(compare.collect(runs))}
+    assert rows["A2_cnn_deep_sgd"]["scheduler"].startswith("ReduceLROnPlateau")
+    assert rows["A2_cnn_deep_sgd"]["optimizer"] == "SGD"
+    assert rows["M2_cnn_deep"]["optimizer"] == "AdamW"
+    assert (rows["M2_cnn_deep"]["use_bn"], rows["M2_cnn_deep"]["activation"]) == (True, "relu")

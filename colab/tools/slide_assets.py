@@ -14,6 +14,7 @@ from torch import nn
 
 from colab import compare
 from colab.models_zoo import ARCHS, SCRATCH_ARCHS, build, count_params, head
+from colab.scratch_models import receptive_field
 
 IMAGE = (1, 3, 224, 224)
 
@@ -106,7 +107,8 @@ def model_summary(arch: str, num_classes: int = 30) -> dict:
         frozen = sum(p.numel() for p in frozen_model.parameters() if p.requires_grad)
     return {"arch": arch, "total_params": count_params(model), "head_params": count_params(head_module),
             "frozen_trainable_params": frozen, "macs": sum(traced[name][2] for name in leaves if name in traced),
-            "final_feature_shape": traced["_features"][1]}
+            "final_feature_shape": traced["_features"][1],
+            "receptive_field": receptive_field(model.features) if arch in SCRATCH_ARCHS else None}
 
 
 # ---------------------------------------------------------------- figures and tables from finished runs
@@ -222,17 +224,19 @@ def confusion_grid(rows: list[dict], out: Path) -> Path:
 
 
 HYPERPARAM_FIELDS = ["run_id", "arch", "pretrained", "freeze_backbone", "augment", "lr", "label_smoothing", "epochs",
-                     "batch_size", "patience", "seed", "optimizer", "weight_decay", "scheduler", "device"]
+                     "batch_size", "patience", "seed", "optimizer", "weight_decay", "scheduler", "use_bn", "activation",
+                     "device"]
 
 
 def hyperparams_table(rows: list[dict]) -> list[dict]:
     table = []
     for row in rows:
         config = json.loads((Path(row["run_dir"]) / "config.json").read_text(encoding="utf-8"))
-        scheduler = ("ReduceLROnPlateau(factor=0.5, patience=1)" if config["arch"] == "cnn"
+        scheduler = ("ReduceLROnPlateau(factor=0.5, patience=1)" if config["arch"] in SCRATCH_ARCHS
                      else "CosineAnnealingLR(T_max=epochs)")
+        optimizer = {"adamw": "AdamW", "sgd": "SGD"}[config.get("optimizer", "adamw")]
         table.append({**{key: config.get(key) for key in HYPERPARAM_FIELDS}, "run_id": row["run_id"],
-                      "optimizer": "AdamW", "weight_decay": 1e-4, "scheduler": scheduler})
+                      "optimizer": optimizer, "weight_decay": 1e-4, "scheduler": scheduler})
     return table
 
 

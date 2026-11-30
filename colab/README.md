@@ -87,6 +87,28 @@ Cấu hình chung: split sạch 17.407 / 3.733 / 3.746, seed 42, ảnh 224, AMP,
 
 Thứ tự ưu tiên khi ít quota: E1 → E4 → E2 → E3 → (C1 nếu chạy trên máy) → T1 → T3 → T2 → T4a → T4b → T5 → E5.
 
+## Mạng tự xây (notebook 04)
+
+Thầy không cho dùng model có sẵn, nên phần chính là bậc thang 4 mạng CNN do nhóm tự viết bằng `torch.nn` (`colab/scratch_models.py`), train từ đầu trên **Mac M4**:
+
+| ID | Mạng | Câu hỏi |
+|---|---|---|
+| M1 | CNN cơ bản 4 block (`cnn`) | Mốc ban đầu |
+| M2 | CNN sâu, 5 stage × 2 conv 3×3 (`cnn_deep`) | Sâu và rộng hơn thì có hết underfit không? |
+| M3 | M2 + skip connection (`cnn_res`) | Skip giúp bao nhiêu? |
+| M4 | M3 với depthwise separable conv (`cnn_light`) | Ít hơn 6,7 lần tham số thì mất bao nhiêu? |
+| A1 / A2 / A3 | mạng tốt nhất trong M2–M4, lần lượt bỏ BatchNorm / dùng SGD / dùng GELU | Vì sao chọn BN, AdamW, ReLU? |
+
+M1–M4 dùng cùng một công thức: AdamW lr 1e-3, label smoothing 0.05, ReduceLROnPlateau, tối đa 30 epoch, patience 6. Thứ tự chạy trong `04_scratch`:
+
+1. Chạy thử tốc độ.
+2. Chạy M1 → M4.
+3. Chốt base theo val accuracy (`runs/scratch_base.json`).
+4. Chạy A1 → A3.
+5. Chạy so sánh (`runs/_scratch/`).
+
+Lý do cho từng thông số nằm trong [docs/scratch-models-rationale.md](docs/scratch-models-rationale.md).
+
 ## Lệnh trên máy (macOS, Google Drive for Desktop)
 
 ```bash
@@ -94,7 +116,7 @@ bash colab/sync_to_drive.sh            # đẩy code lên My Drive/DL/vnfood_col
 bash colab/pull_results.sh             # kéo mọi run về colab/results/ (bỏ qua *.pt)
 bash colab/pull_results.sh E4_efficientnet_b0   # chỉ kéo một run
 bash colab/tests/test_sync.sh          # test hai script trên
-python3 colab/tools/build_notebooks.py # build lại .ipynb từ colab/notebooks/src/*.py
+python3 colab/tools/build_notebooks.py # build lại .ipynb từ colab/notebooks/src/*.py (ghi đè cả output đã chạy: khôi phục bằng git nếu cần)
 .venv/bin/python -m colab.tools.slide_assets   # bảng từng tầng, tóm tắt model, biểu đồ train/val cho slide -> colab/results/_slides/
 ```
 
