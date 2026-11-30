@@ -3,6 +3,8 @@
 Usage: python -m colab.train_arch --exp E4 --runs-dir /content/drive/MyDrive/DL/vnfood_colab/runs
        python -m colab.train_arch --tune T1 --runs-dir ...    (base from runs/tuning_base.json)
        python -m colab.train_arch --control C1 --runs-dir ... (base re-run on this machine)
+       python -m colab.train_arch --scratch M2 --runs-dir ... (self-built CNN ladder M1–M4)
+       python -m colab.train_arch --ablate A1 --runs-dir ...  (base from runs/scratch_base.json)
 """
 from __future__ import annotations
 
@@ -19,13 +21,13 @@ import numpy as np
 import torch
 from PIL import Image
 from torch import nn
-from torch.optim import AdamW
+from torch.optim import SGD, AdamW
 from torch.optim.lr_scheduler import CosineAnnealingLR, ReduceLROnPlateau
 from torch.utils.data import DataLoader, Dataset
 
 from colab import evaluation, session
-from colab.experiments import EXPERIMENTS, RunConfig, control, run_state, seed_runs, tuning
-from colab.models_zoo import build, count_params, head
+from colab.experiments import EXPERIMENTS, SCRATCH, RunConfig, ablations, control, run_state, seed_runs, tuning
+from colab.models_zoo import SCRATCH_ARCHS, build, count_params, head
 from src.dataset import eval_transform, train_transform
 
 REPO = Path(__file__).resolve().parents[1]
@@ -107,6 +109,27 @@ def _device(device: str | None) -> torch.device:
     return torch.device(device or session.choose_device(torch.cuda.is_available(), torch.backends.mps.is_available()))
 
 
+def _model(cfg: RunConfig, num_classes: int) -> nn.Module:
+    flags = {"use_bn": cfg.use_bn, "activation": cfg.activation} if cfg.arch in SCRATCH_ARCHS else {}
+    return build(cfg.arch, num_classes, pretrained=cfg.pretrained, freeze_backbone=cfg.freeze_backbone, **flags)
+
+
+def _optimizer(cfg: RunConfig, params) -> torch.optim.Optimizer:
+    params = [p for p in params if p.requires_grad]
+    if cfg.optimizer == "adamw":
+        return AdamW(params, lr=cfg.lr, weight_decay=1e-4)
+    if cfg.optimizer == "sgd":
+        return SGD(params, lr=cfg.lr, momentum=0.9, weight_decay=1e-4)
+    raise ValueError(f"Unknown optimizer {cfg.optimizer!r}; choose adamw or sgd")
+
+
+def _scheduler(cfg: RunConfig, optimizer: torch.optim.Optimizer):
+    # Trained from scratch: lower lr only once validation stops improving
+    if cfg.arch in SCRATCH_ARCHS:
+        return ReduceLROnPlateau(optimizer, mode="max", factor=0.5, patience=1)
+    return CosineAnnealingLR(optimizer, T_max=cfg.epochs)
+
+
 def train(cfg: RunConfig, runs_dir: Path, manifest: dict, root: Path, device: str | None = None,
           max_batches: int | None = None) -> Path:
     run_dir = Path(runs_dir) / cfg.run_id
@@ -124,13 +147,10 @@ def train(cfg: RunConfig, runs_dir: Path, manifest: dict, root: Path, device: st
                            cfg.batch_size, True, device)
     val_loader = _loader(manifest["validation"], classes, root, eval_transform(), cfg.batch_size, False, device)
 
-    model = build(cfg.arch, len(classes), pretrained=cfg.pretrained, freeze_backbone=cfg.freeze_backbone).to(device)
+    model = _model(cfg, len(classes)).to(device)
     criterion = nn.CrossEntropyLoss(label_smoothing=cfg.label_smoothing)
-    optimizer = AdamW((p for p in model.parameters() if p.requires_grad), lr=cfg.lr, weight_decay=1e-4)
-    if cfg.arch == "cnn":
-        scheduler = ReduceLROnPlateau(optimizer, mode="max", factor=0.5, patience=1)
-    else:
-        scheduler = CosineAnnealingLR(optimizer, T_max=cfg.epochs)
+    optimizer = _optimizer(cfg, model.parameters())
+    scheduler = _scheduler(cfg, optimizer)
     scaler = torch.amp.GradScaler("cuda", enabled=use_amp)
 
     start_epoch, best, stale, history, train_seconds = 1, -1.0, 0, [], 0.0
@@ -227,10 +247,9 @@ def benchmark(cfg: RunConfig, manifest: dict, root: Path, device: str | None = N
     _seed_everything(cfg.seed)
     loader = _loader(manifest["train"], manifest["classes"], root,
                      train_transform() if cfg.augment else eval_transform(), cfg.batch_size, True, device)
-    model = build(cfg.arch, len(manifest["classes"]), pretrained=cfg.pretrained,
-                  freeze_backbone=cfg.freeze_backbone).to(device).train()
+    model = _model(cfg, len(manifest["classes"])).to(device).train()
     criterion = nn.CrossEntropyLoss(label_smoothing=cfg.label_smoothing)
-    optimizer = AdamW((p for p in model.parameters() if p.requires_grad), lr=cfg.lr, weight_decay=1e-4)
+    optimizer = _optimizer(cfg, model.parameters())
     scaler = torch.amp.GradScaler("cuda", enabled=use_amp)
     warmup, timed, started = 3, 0, None
     while timed < batches:
@@ -263,6 +282,13 @@ def _base_from_pin(runs_dir: Path) -> RunConfig:
     return RunConfig(**json.loads(pin.read_text(encoding="utf-8"))["config"])
 
 
+def _scratch_base(runs_dir: Path) -> RunConfig:
+    pin = runs_dir / "scratch_base.json"
+    if not pin.is_file():
+        raise SystemExit("Chưa chốt base cho ablation: chạy cell 'pin_scratch_base' trong notebook 04 trước.")
+    return RunConfig(**json.loads(pin.read_text(encoding="utf-8"))["config"])
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     which = parser.add_mutually_exclusive_group(required=True)
@@ -270,6 +296,8 @@ def main() -> None:
     which.add_argument("--tune", choices=["T1", "T2", "T3", "T4a", "T4b", "T5"])
     which.add_argument("--seed-run", choices=["S123", "S2024"])
     which.add_argument("--control", choices=["C1"])
+    which.add_argument("--scratch", choices=list(SCRATCH))
+    which.add_argument("--ablate", choices=["A1", "A2", "A3"])
     parser.add_argument("--runs-dir", type=Path, required=True)
     parser.add_argument("--root", type=Path, default=REPO)
     parser.add_argument("--manifest", type=Path, default=REPO / "outputs" / "clean_split_manifest.json")
@@ -278,6 +306,10 @@ def main() -> None:
         cfg = EXPERIMENTS[args.exp]
     elif args.tune:
         cfg = tuning(_base_from_pin(args.runs_dir))[args.tune]
+    elif args.scratch:
+        cfg = SCRATCH[args.scratch]
+    elif args.ablate:
+        cfg = ablations(_scratch_base(args.runs_dir))[args.ablate]
     elif args.control:
         cfg = control(_base_from_pin(args.runs_dir))[args.control]
     else:

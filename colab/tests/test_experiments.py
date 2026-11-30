@@ -59,3 +59,45 @@ def test_control_differs_only_in_run_id():
     assert runs["C1"].run_id == "C1_resnet50_m4"
     strip = lambda cfg: {k: v for k, v in cfg.to_dict().items() if k != "run_id"}
     assert strip(runs["C1"]) == strip(base)
+
+
+def test_scratch_registry():
+    from colab.experiments import SCRATCH
+    assert list(SCRATCH) == ["M1", "M2", "M3", "M4"]
+    assert [cfg.run_id for cfg in SCRATCH.values()] == ["M1_cnn", "M2_cnn_deep", "M3_cnn_res", "M4_cnn_light"]
+    for cfg in SCRATCH.values():
+        assert (cfg.pretrained, cfg.lr, cfg.label_smoothing, cfg.epochs, cfg.patience, cfg.optimizer) == \
+            (False, 1e-3, 0.05, 30, 6, "adamw")
+        assert (cfg.batch_size, cfg.augment, cfg.seed, cfg.use_bn, cfg.activation) == (32, True, 42, True, "relu")
+
+
+def test_scratch_runs_differ_only_in_arch():
+    from colab.experiments import SCRATCH
+    strip = lambda cfg: {k: v for k, v in cfg.to_dict().items() if k not in ("run_id", "arch")}
+    first = strip(SCRATCH["M1"])
+    assert all(strip(cfg) == first for cfg in SCRATCH.values())
+
+
+def test_ablations_differ_in_one_factor():
+    from colab.experiments import SCRATCH, ablations
+    base = SCRATCH["M3"]
+    runs = ablations(base)
+    expected = {"A1": ({"use_bn"}, "A1_cnn_res_nobn"), "A2": ({"optimizer", "lr"}, "A2_cnn_res_sgd"),
+                "A3": ({"activation"}, "A3_cnn_res_gelu")}
+    assert list(runs) == list(expected)
+    base_fields = {k: v for k, v in base.to_dict().items() if k != "run_id"}
+    for key, (fields, run_id) in expected.items():
+        changed = {k for k, v in runs[key].to_dict().items() if k != "run_id" and v != base_fields[k]}
+        assert changed == fields, key
+        assert runs[key].run_id == run_id
+    assert (runs["A1"].use_bn, runs["A2"].optimizer, runs["A2"].lr, runs["A3"].activation) == (False, "sgd", 0.0125, "gelu")
+
+
+def test_old_config_loads():
+    old = {k: v for k, v in EXPERIMENTS["E2"].to_dict().items() if k not in ("optimizer", "use_bn", "activation")}
+    cfg = experiments.RunConfig(**old)
+    assert (cfg.optimizer, cfg.use_bn, cfg.activation) == ("adamw", True, "relu")
+
+
+def test_scratch_order():
+    assert experiments.SCRATCH_ORDER == ["M1", "M2", "M3", "M4", "A1", "A2", "A3"]

@@ -10,7 +10,7 @@ from torch import nn
 from torch.utils.data import DataLoader
 
 from colab.evaluation import collect_logits
-from colab.models_zoo import build
+from colab.models_zoo import build_for_checkpoint
 from colab.train_arch import ManifestDataset
 from src.calibrate import calibration_metrics
 from src.dataset import eval_transform
@@ -28,7 +28,7 @@ def calibrate_run(run_dir: Path, manifest: dict, root: Path, device) -> dict:
     run_dir, device = Path(run_dir), torch.device(device)
     checkpoint = torch.load(run_dir / "best.pt", map_location=device, weights_only=True)
     classes = checkpoint["classes"]
-    model = build(checkpoint["arch"], len(classes), pretrained=False).to(device)
+    model = build_for_checkpoint(checkpoint, len(classes)).to(device)
     model.load_state_dict(checkpoint["model_state"])
     val_logits, val_labels = _logits(model, manifest["validation"], classes, root, device)
     test_logits, test_labels = _logits(model, manifest["test"], classes, root, device)

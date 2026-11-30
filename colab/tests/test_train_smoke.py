@@ -138,3 +138,45 @@ def test_config_records_code_version_without_version_file(tiny_data):
     run_dir = train_arch.train(cfg, runs, manifest, root, device="cpu", max_batches=1)
     version = json.loads((run_dir / "config.json").read_text())["version"]
     assert version and "content_hash=" in version
+
+
+def test_train_scratch_sgd_smoke(tiny_data):
+    from colab.experiments import SCRATCH
+    root, manifest, runs = tiny_data
+    cfg = replace(SCRATCH["M2"], epochs=1, batch_size=2, optimizer="sgd", lr=0.0125)
+    run_dir = train_arch.train(cfg, runs, manifest, root, device="cpu", max_batches=1)
+    assert json.loads((run_dir / "config.json").read_text())["optimizer"] == "sgd"
+    assert (run_dir / "DONE").is_file()
+
+
+def test_optimizer_choice():
+    import torch
+    from colab.experiments import SCRATCH
+    params = [torch.nn.Parameter(torch.zeros(1))]
+    sgd = train_arch._optimizer(replace(SCRATCH["M2"], optimizer="sgd", lr=0.0125), params)
+    assert isinstance(sgd, torch.optim.SGD) and sgd.defaults["momentum"] == 0.9 and sgd.defaults["weight_decay"] == 1e-4
+    assert isinstance(train_arch._optimizer(SCRATCH["M2"], params), torch.optim.AdamW)
+    with pytest.raises(ValueError):
+        train_arch._optimizer(replace(SCRATCH["M2"], optimizer="rmsprop"), params)
+
+
+def test_scratch_uses_plateau_scheduler(tiny_data):
+    import torch
+    from colab.experiments import SCRATCH
+    root, manifest, runs = tiny_data
+    run_dir = train_arch.train(replace(SCRATCH["M4"], epochs=1, batch_size=2), runs, manifest, root, device="cpu",
+                               max_batches=1)
+    assert (run_dir / "DONE").is_file()
+    assert train_arch._scheduler(SCRATCH["M4"], torch.optim.SGD([torch.nn.Parameter(torch.zeros(1))], lr=0.1)) \
+        .__class__.__name__ == "ReduceLROnPlateau"
+
+
+def test_ablation_checkpoint_rebuilds(tiny_data):
+    import torch
+    from colab import models_zoo
+    from colab.experiments import SCRATCH, ablations
+    root, manifest, runs = tiny_data
+    cfg = replace(ablations(SCRATCH["M2"])["A1"], epochs=1, batch_size=2)
+    run_dir = train_arch.train(cfg, runs, manifest, root, device="cpu", max_batches=1)
+    checkpoint = torch.load(run_dir / "best.pt", weights_only=True)
+    models_zoo.build_for_checkpoint(checkpoint, 2).load_state_dict(checkpoint["model_state"])

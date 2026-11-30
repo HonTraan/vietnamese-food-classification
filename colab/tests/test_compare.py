@@ -129,3 +129,34 @@ def test_hardware_effect(tmp_path):
     assert effect["base"] == base.run_id and effect["control"] == "C1_resnet50_m4"
     base_row = next(r for r in compare.collect(tmp_path) if r["run_id"] == base.run_id)
     assert abs(effect["delta_test"] - (base_row["test_accuracy"] - 0.83)) < 1e-9
+
+
+def _scratch_run(runs, run_id, val, test):
+    from colab.experiments import SCRATCH
+    _run(runs, run_id, val, test)
+    (runs / run_id / "config.json").write_text(json.dumps(SCRATCH[run_id.split("_")[0]].to_dict()))
+
+
+def test_pin_scratch_base_picks_val_not_test(tmp_path):
+    _scratch_run(tmp_path, "M1_cnn", 0.99, 0.99)  # M1 is never a base for ablations
+    _scratch_run(tmp_path, "M2_cnn_deep", 0.70, 0.90)
+    _scratch_run(tmp_path, "M3_cnn_res", 0.75, 0.70)
+    _scratch_run(tmp_path, "M4_cnn_light", 0.72, 0.72)
+    base = compare.pin_scratch_base(tmp_path, compare.collect(tmp_path))
+    assert base.arch == "cnn_res"
+    pinned = json.loads((tmp_path / "scratch_base.json").read_text())
+    assert pinned["base_exp"] == "M3" and pinned["config"]["arch"] == "cnn_res"
+
+
+def test_pin_scratch_base_requires_m2_m4(tmp_path):
+    import pytest
+    _scratch_run(tmp_path, "M2_cnn_deep", 0.70, 0.90)
+    _scratch_run(tmp_path, "M3_cnn_res", 0.75, 0.70)
+    with pytest.raises(RuntimeError):
+        compare.pin_scratch_base(tmp_path, compare.collect(tmp_path))
+
+
+def test_scratch_rows_sorted_in_ladder_order(tmp_path):
+    for run_id in ("M3_cnn_res", "A1_cnn_res_nobn", "M1_cnn", "E1_cnn"):
+        _run(tmp_path, run_id, 0.5, 0.5)
+    assert [row["run_id"] for row in compare.collect(tmp_path)] == ["E1_cnn", "M1_cnn", "M3_cnn_res", "A1_cnn_res_nobn"]

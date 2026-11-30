@@ -46,6 +46,14 @@ def build(arch: str, num_classes: int, pretrained: bool = True, freeze_backbone:
     return model
 
 
+def build_for_checkpoint(checkpoint: dict, num_classes: int) -> nn.Module:
+    """Rebuild the architecture a run saved, including the ablation flags of self-built CNNs."""
+    config = checkpoint.get("config", {})
+    arch = checkpoint.get("arch", "efficientnet_b0")
+    flags = {"use_bn": config.get("use_bn", True), "activation": config.get("activation", "relu")}
+    return build(arch, num_classes, pretrained=False, **(flags if arch in SCRATCH_ARCHS else {}))
+
+
 def head(model: nn.Module, arch: str) -> nn.Module:
     return model.fc if arch == "resnet50" else model.classifier
 

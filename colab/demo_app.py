@@ -15,14 +15,14 @@ REPO = Path(__file__).resolve().parents[1]
 if str(REPO) not in sys.path:  # `streamlit run colab/demo_app.py` puts only colab/ on the path
     sys.path.insert(0, str(REPO))
 
-from colab.models_zoo import build  # noqa: E402
+from colab.models_zoo import build_for_checkpoint  # noqa: E402
 from src.dataset import eval_transform  # noqa: E402
 
 
 def load_model(path: Path) -> tuple[torch.nn.Module, list[str], float]:
     checkpoint = torch.load(path, map_location="cpu", weights_only=True)
     classes = checkpoint["classes"]
-    model = build(checkpoint.get("arch", "efficientnet_b0"), len(classes), pretrained=False)
+    model = build_for_checkpoint(checkpoint, len(classes))
     model.load_state_dict(checkpoint["model_state"])
     return model.eval(), classes, float(checkpoint.get("temperature", 1.0))
 

@@ -8,17 +8,19 @@ import csv
 import json
 from pathlib import Path
 
-from colab.experiments import EXPERIMENTS, PRIORITY, RunConfig
+from colab.experiments import EXPERIMENTS, PRIORITY, SCRATCH, SCRATCH_ORDER, RunConfig
 
 FIELDS = ["run_id", "exp", "arch", "pretrained", "freeze_backbone", "augment", "lr", "label_smoothing", "seed",
           "device", "best_val_accuracy", "test_accuracy", "macro_f1", "top3_accuracy", "params", "train_seconds",
           "gpu_images_per_sec", "cpu_ms_per_image"]
 REQUIRED_FOR_TUNING = ("E1", "E2", "E3", "E4")
+REQUIRED_FOR_ABLATION = ("M2", "M3", "M4")
+ORDER = PRIORITY + SCRATCH_ORDER
 
 
 def _order(row: dict) -> tuple:
     exp = row["exp"]
-    return (PRIORITY.index(exp) if exp in PRIORITY else len(PRIORITY), row["run_id"])
+    return (ORDER.index(exp) if exp in ORDER else len(ORDER), row["run_id"])
 
 
 def collect(runs_dir: Path) -> list[dict]:
@@ -57,6 +59,22 @@ def pin_tuning_base(runs_dir: Path, rows: list[dict]) -> RunConfig:
         raise RuntimeError(f"Cần chạy xong {', '.join(missing)} trước khi chọn base cho tinh chỉnh.")
     best = pick_best(rows, prefix="E")
     base = EXPERIMENTS[best["exp"]]
+    pin.write_text(json.dumps({"base_exp": best["exp"], "run_id": best["run_id"], "config": base.to_dict(),
+                               "best_val_accuracy": best["best_val_accuracy"]}, indent=2), encoding="utf-8")
+    return base
+
+
+def pin_scratch_base(runs_dir: Path, rows: list[dict]) -> RunConfig:
+    """Choose the base for A* runs once: best validation among M2–M4 (M1 is the starting point, not a candidate)."""
+    pin = Path(runs_dir) / "scratch_base.json"
+    if pin.is_file():
+        return RunConfig(**json.loads(pin.read_text(encoding="utf-8"))["config"])
+    candidates = [row for row in rows if row["exp"] in REQUIRED_FOR_ABLATION]
+    missing = [exp for exp in REQUIRED_FOR_ABLATION if exp not in {row["exp"] for row in candidates}]
+    if missing:
+        raise RuntimeError(f"Cần chạy xong {', '.join(missing)} trước khi chọn base cho ablation.")
+    best = pick_best(candidates)
+    base = SCRATCH[best["exp"]]
     pin.write_text(json.dumps({"base_exp": best["exp"], "run_id": best["run_id"], "config": base.to_dict(),
                                "best_val_accuracy": best["best_val_accuracy"]}, indent=2), encoding="utf-8")
     return base

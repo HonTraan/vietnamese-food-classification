@@ -1,4 +1,5 @@
-"""Registry of the experiments (E* architectures, C1 local control, T* tuning, S* extra seeds)."""
+"""Registry of the experiments (E* architectures, C1 local control, T* tuning, S* extra seeds,
+M* self-built CNN ladder, A* ablations on the best M2–M4)."""
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, replace
@@ -19,6 +20,9 @@ class RunConfig:
     batch_size: int = 32
     patience: int = 4
     seed: int = 42
+    optimizer: str = "adamw"
+    use_bn: bool = True
+    activation: str = "relu"
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -38,6 +42,16 @@ EXPERIMENTS: dict[str, RunConfig] = {
 
 PRIORITY = ["E1", "E4", "E2", "E3", "C1", "T1", "T3", "T2", "T4a", "T4b", "T5", "E5"]
 
+# One recipe for the whole ladder, so two neighbouring models differ only in architecture.
+SCRATCH_RECIPE = dict(pretrained=False, lr=1e-3, label_smoothing=0.05, epochs=30, patience=6)
+SCRATCH: dict[str, RunConfig] = {
+    "M1": _exp("M1", "cnn", **SCRATCH_RECIPE),
+    "M2": _exp("M2", "cnn_deep", **SCRATCH_RECIPE),
+    "M3": _exp("M3", "cnn_res", **SCRATCH_RECIPE),
+    "M4": _exp("M4", "cnn_light", **SCRATCH_RECIPE),
+}
+SCRATCH_ORDER = ["M1", "M2", "M3", "M4", "A1", "A2", "A3"]
+
 
 def tuning(base: RunConfig) -> dict[str, RunConfig]:
     arch = base.arch
@@ -48,6 +62,16 @@ def tuning(base: RunConfig) -> dict[str, RunConfig]:
         "T4a": replace(base, run_id=f"T4a_{arch}_lr1e-3", lr=1e-3),
         "T4b": replace(base, run_id=f"T4b_{arch}_lr1e-4", lr=1e-4),
         "T5": replace(base, run_id=f"T5_{arch}_ls0.1", label_smoothing=0.1),
+    }
+
+
+def ablations(base: RunConfig) -> dict[str, RunConfig]:
+    """One factor each on the best of M2–M4. SGD lr: linear scaling of 0.1 at batch 256 down to batch 32."""
+    arch = base.arch
+    return {
+        "A1": replace(base, run_id=f"A1_{arch}_nobn", use_bn=False),
+        "A2": replace(base, run_id=f"A2_{arch}_sgd", optimizer="sgd", lr=0.1 * base.batch_size / 256),
+        "A3": replace(base, run_id=f"A3_{arch}_gelu", activation="gelu"),
     }
 
 
