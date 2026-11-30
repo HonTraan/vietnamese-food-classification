@@ -34,6 +34,19 @@ class BuildNotebookTest(unittest.TestCase):
         self.assertEqual("".join(notebook["cells"][2]["source"]), "!pip -q install datasets\nprint(x)")
         self.assertEqual(notebook["metadata"]["accelerator"], "GPU")
 
+    def test_scratch_notebook_cells(self):
+        src = Path(__file__).resolve().parents[1] / "notebooks" / "src" / "04_scratch.py"
+        with tempfile.TemporaryDirectory() as tmp:
+            dst = Path(tmp) / "04_scratch.ipynb"
+            build(src, dst)
+            notebook = json.loads(dst.read_text(encoding="utf-8"))
+        code = "\n".join("".join(cell["source"]) for cell in notebook["cells"] if cell["cell_type"] == "code")
+        for flag in [f"--scratch M{i}" for i in range(1, 5)] + [f"--ablate A{i}" for i in range(1, 4)]:
+            self.assertIn(flag, code)
+        self.assertIn("pin_scratch_base", code)
+        for flag in ("--exp", "--tune", "--control"):
+            self.assertNotIn(flag, code)
+
 
 if __name__ == "__main__":
     unittest.main()
