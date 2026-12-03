@@ -1,6 +1,6 @@
 <section id="method" class="alt">
-<p class="eyebrow">5 · Phương pháp: bậc thang 4 mạng</p>
-<h2 class="title">Mỗi mạng sửa đúng một điểm yếu của mạng trước</h2>
+<p class="eyebrow">6 · Phương pháp: bậc thang 4 mạng</p>
+<h2 class="title">Bắt đầu từ M1, tinh chỉnh kiến trúc từng bước</h2>
 <div class="row" style="align-items:stretch; gap:20px;">
 <div class="card"><p class="card-tag">M1 · CNN cơ bản</p><h3 class="card-title">4 block, 0,40 M</h3><p class="small">Mốc ban đầu. Vùng nhìn chỉ 38 px.</p></div>
 <p class="arrow" style="align-self:center; padding:0;">→</p>
@@ -11,8 +11,8 @@
 <div class="card"><p class="card-tag">M4 · CNN nhẹ</p><h3 class="card-title">Depthwise separable</h3><p class="small">Như M3 nhưng ít hơn 6,7 lần tham số.</p></div>
 </div>
 <div class="card-dark">
-<h3 class="card-title">Sau đó: ablation trên mạng tốt nhất (M3)</h3>
-<p class="body">A1 bỏ BatchNorm · A2 SGD thay AdamW · A3 GELU thay ReLU. Mỗi run chỉ đổi một yếu tố để trả lời “vì sao chọn”.</p>
+<h3 class="card-title">Mỗi bước chỉ đổi kiến trúc</h3>
+<p class="body">Cùng dữ liệu, cùng công thức train, cùng seed, cùng máy. Chênh lệch giữa hai mạng liền nhau vì vậy đến từ đúng một thay đổi kiến trúc.</p>
 </div>
 <div class="row">
 <p class="pill">Mọi lớp tự viết bằng torch.nn</p>
@@ -20,10 +20,10 @@
 <p class="pill">Cùng split, seed 42, Mac M4</p>
 <p class="pill">Chọn theo validation</p>
 </div>
-<p class="src">Nguồn: colab/scratch_models.py · colab/experiments.py (SCRATCH, ablations)</p>
+<p class="src">Nguồn: colab/scratch_models.py · colab/experiments.py (SCRATCH)</p>
 <aside>Phần 2 · Xây dựng mạng CNN · khoảng 50 giây.
 
-Lời nói: “Cách nhóm xây mạng là một bậc thang. Bắt đầu từ một CNN cơ bản M1. Nhìn kết quả của nó, tìm ra điểm yếu, rồi thiết kế M2 để sửa đúng điểm yếu đó. Cứ thế đến M4. Vì hai mạng liền nhau chỉ khác một yếu tố, chênh lệch kết quả giữa chúng được giải thích bằng đúng yếu tố đó. Cả 4 mạng dùng chung một công thức train, cùng split, cùng seed và cùng chạy trên Mac M4. Sau khi có mạng tốt nhất là M3, nhóm làm 3 ablation, mỗi run đổi một lựa chọn: bỏ BatchNorm, đổi AdamW sang SGD, đổi ReLU sang GELU.”
+Lời nói: “Cách nhóm xây mạng là một bậc thang. Bắt đầu từ một CNN cơ bản M1. Kết quả của M1 cho thấy mạng underfit, nên M2 được thiết kế để tăng sức chứa. Sau đó là hai bước tinh chỉnh kiến trúc nữa: M3 thêm skip connection để mạng sâu học nhanh hơn, M4 thử thu nhỏ mạng bằng depthwise separable conv. Vì hai mạng liền nhau chỉ khác một yếu tố, chênh lệch kết quả giữa chúng được giải thích bằng đúng yếu tố đó. Cả 4 mạng dùng chung một công thức train, cùng split, cùng seed và cùng chạy trên Mac M4.”
 
 Câu hỏi có thể gặp:
 • Có dùng code mạng có sẵn không? → Không. Mọi block (conv-BN-ReLU, khối residual, khối depthwise separable) do nhóm tự viết trong colab/scratch_models.py; ý tưởng skip connection và depthwise separable lấy từ bài báo của He et al. 2015 và Howard et al. 2017, còn số tầng, số kênh, vị trí pool là của nhóm.

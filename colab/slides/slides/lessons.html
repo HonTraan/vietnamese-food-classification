@@ -3,12 +3,12 @@
 <h2 class="title" style="color:#F7F5F0;">Năm điều nhóm rút ra, mỗi điều có số liệu</h2>
 <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
 <div class="card-dark" style="border:2px solid #2F4A73;"><h3 class="card-title">① Đủ sức chứa trước, regularize sau</h3><p class="body">M1 underfit (train &lt; val). Thêm tầng và kênh (M2): +11,2 điểm, bước tăng lớn nhất.</p></div>
-<div class="card-dark" style="border:2px solid #2F4A73;"><h3 class="card-title">② BatchNorm quan trọng nhất</h3><p class="body">Bỏ BN (A1): −15,8 điểm, thấp hơn cả M1. Nó vừa ổn định vừa regularize.</p></div>
+<div class="card-dark" style="border:2px solid #2F4A73;"><h3 class="card-title">② Làm sạch dữ liệu trước khi chia</h3><p class="body">Loại 250 ảnh trùng, trong đó 52 ảnh mang 2 nhãn khác nhau. Không làm thì test có ảnh đã thấy khi train.</p></div>
 <div class="card-dark" style="border:2px solid #2F4A73;"><h3 class="card-title">③ Skip connection giúp hội tụ nhanh</h3><p class="body">Val ≥ 70% ở epoch 10 thay vì 19, chỉ thêm 3,7% tham số.</p></div>
 <div class="card-dark" style="border:2px solid #2F4A73;"><h3 class="card-title">④ Ít phép tính ≠ nhanh tương ứng</h3><p class="body">M4 ít MACs hơn M3 6,2 lần nhưng trên GPU chỉ nhanh 1,3 lần.</p></div>
-<div class="card-dark" style="border:2px solid #2F4A73; grid-column:1 / span 2;"><h3 class="card-title">⑤ Chênh lệch nhỏ hơn sai số thì không kết luận</h3><p class="body">AdamW/SGD và ReLU/GELU chênh &lt; 1 điểm, sai số ±1,3: nói “ngang nhau”, chọn cái đơn giản hơn. Chọn mô hình theo val, test chỉ để báo cáo.</p></div>
+<div class="card-dark" style="border:2px solid #2F4A73; grid-column:1 / span 2;"><h3 class="card-title">⑤ Chênh lệch nhỏ hơn sai số thì không kết luận</h3><p class="body">M4 và M2 chênh 0,1 điểm, sai số ±1,3: nói “ngang nhau”. Chọn mô hình theo val, test chỉ để báo cáo.</p></div>
 </div>
 <aside>Phần 5 · Kết luận và bài học · khoảng 50 giây.
 
-Lời nói: “Năm bài học. Một, phải chẩn đoán trước khi sửa: M1 underfit nên cần thêm sức chứa chứ không phải thêm regularization, và đó là bước tăng lớn nhất. Hai, BatchNorm là thành phần quan trọng nhất trong mạng của nhóm. Ba, skip connection không tốn gì mà giúp hội tụ nhanh gấp đôi. Bốn, số phép tính ít hơn không có nghĩa là chạy nhanh hơn tương ứng trên GPU. Năm, khi chênh lệch nhỏ hơn sai số đo thì phải nói thật là ngang nhau. Cảm ơn thầy và các bạn đã lắng nghe.”</aside>
+Lời nói: “Năm bài học. Một, phải chẩn đoán trước khi sửa: M1 underfit nên cần thêm sức chứa chứ không phải thêm regularization, và đó là bước tăng lớn nhất. Hai, dữ liệu phải sạch trước khi chia, nếu không con số test không đáng tin. Ba, skip connection không tốn gì mà giúp hội tụ nhanh gấp đôi. Bốn, số phép tính ít hơn không có nghĩa là chạy nhanh hơn tương ứng trên GPU. Năm, khi chênh lệch nhỏ hơn sai số đo, như M4 và M2, thì phải nói thật là ngang nhau. Cảm ơn thầy và các bạn đã lắng nghe.”</aside>
 </section>

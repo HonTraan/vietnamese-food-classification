@@ -1,5 +1,5 @@
 <section id="ladder" class="alt">
-<p class="eyebrow">12 · Tóm tắt kiến trúc</p>
+<p class="eyebrow">14 · Tóm tắt kiến trúc</p>
 <h2 class="title">Bốn mạng, đo trên chính model nhóm train</h2>
 <table class="t">
 <tr class="hd"><th style="width:19%">Mạng</th><th style="width:30%">Lớp có trọng số</th><th style="width:12%; text-align:right">Tham số</th><th style="width:9%; text-align:right">MACs</th><th style="width:10%; text-align:right">Vùng nhìn</th><th style="width:9%; text-align:right">s/epoch</th><th style="width:11%; text-align:right">ảnh/giây</th></tr>
@@ -14,7 +14,7 @@
 <div class="card"><p class="strong">M3 → M4</p><p class="small">Depthwise separable: tham số ÷6,7, MACs ÷6,2.</p></div>
 </div>
 <p class="src">Nguồn: colab.tools.slide_assets.model_summary (ảnh 1×3×224×224) · s/epoch và ảnh/giây đo trên Mac M4 (GPU mps)</p>
-<aside>Phần 2 · Xây dựng mạng CNN · khoảng 40 giây.
+<aside>Phần 3 · Tinh chỉnh · khoảng 40 giây.
 
 Lời nói: “Đây là bảng tóm tắt 4 mạng, mọi con số đo trên chính model nhóm train. Từ M1 sang M2 là bước nhảy về sức chứa. Từ M2 sang M3 gần như không tốn thêm gì. Từ M3 sang M4 giảm mạnh cả tham số lẫn phép tính. Cột cuối là tốc độ suy luận trên GPU của Mac M4.”
 

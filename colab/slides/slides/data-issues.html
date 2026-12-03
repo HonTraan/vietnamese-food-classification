@@ -1,0 +1,36 @@
+<section id="data-issues">
+<p class="eyebrow">3 · Dataset bị gì?</p>
+<h2 class="title" style="font-size:48px;">Ảnh trùng nằm ở cả train lẫn test, và cùng một ảnh mang hai nhãn</h2>
+<div class="row" style="gap:28px; align-items:flex-start;">
+<div class="col grow" style="gap:16px;">
+<div class="card" style="padding:18px 22px; flex:none;"><p class="strong">① Rò rỉ dữ liệu giữa các tập</p><p class="small">Kiểm tra split gốc: 38 nhóm ảnh trùng từng pixel nằm ở nhiều split, 21 ảnh test trùng ảnh train. Mô hình được “xem trước đề thi”, accuracy test bị thổi phồng.</p></div>
+<div class="card" style="padding:18px 22px; flex:none;"><p class="strong">② Ảnh gần trùng</p><p class="small">Cùng ảnh nhưng resize, nén lại, chỉnh màu nhẹ: hash file khác hẳn nên so file không bắt được. Tổng cộng 250 ảnh trùng hoặc gần trùng trong 244 nhóm.</p></div>
+<div class="card" style="padding:18px 22px; flex:none;"><p class="strong">③ Nhãn mâu thuẫn</p><p class="small">52 ảnh có bản trùng nằm ở lớp khác (29 cặp lớp): cùng một đầu vào nhưng hai đáp án, mạng không thể học đúng cả hai.</p></div>
+<div class="card" style="padding:18px 22px; flex:none;"><p class="strong">④ Ảnh hỏng</p><p class="small">Mọi file đều được mở thử bằng PIL trước khi train: 0 ảnh hỏng.</p></div>
+</div>
+<div class="col" style="width:620px; gap:16px;">
+<p class="strong">52 ảnh trùng khác nhãn: cặp lớp nhiều nhất</p>
+<table class="t-small">
+<tr class="hd"><th style="width:80%">Cặp lớp</th><th style="width:20%; text-align:right">Ảnh</th></tr>
+<tr><td>Bánh đúc ↔ Bánh giò</td><td style="text-align:right">6</td></tr>
+<tr><td>Bún bò Huế ↔ Bún riêu</td><td style="text-align:right">5</td></tr>
+<tr><td>Bánh căn ↔ Bánh khọt</td><td style="text-align:right">4</td></tr>
+<tr><td>Bánh bèo ↔ Bánh bột lọc</td><td style="text-align:right">3</td></tr>
+<tr><td>Bánh canh ↔ Hủ tiếu</td><td style="text-align:right">3</td></tr>
+<tr><td>Bánh chưng ↔ Bánh tét</td><td style="text-align:right">3</td></tr>
+</table>
+<div class="card-dark" style="padding:18px 22px;"><p class="strong" style="color:#F2A65A;">Vì sao phải làm sạch?</p><p class="small" style="color:#C9D3E3;">Test phải là ảnh mạng chưa từng thấy thì con số mới đo khả năng tổng quát hoá, không phải trí nhớ. Nhãn mâu thuẫn kéo gradient theo hai hướng ngược nhau.</p></div>
+</div>
+</div>
+<p class="src">Nguồn: README.md (kiểm tra split gốc) · src/data_cleaning.py · outputs/duplicate_report.csv · outputs/clean_split_manifest.json</p>
+<aside>Phần 1 · Đặc tả dataset · khoảng 1 phút.
+
+Lời nói: “Khi kiểm tra bộ dữ liệu gốc, nhóm thấy bốn vấn đề. Một là rò rỉ: 38 nhóm ảnh trùng từng pixel nằm rải ở nhiều split, 21 ảnh test có bản y hệt trong train, nên nếu dùng split gốc thì mô hình đã được xem trước đề thi. Hai là ảnh gần trùng, cùng một ảnh nhưng bị resize hay nén lại, so file không bắt được. Ba là nhãn mâu thuẫn: 52 ảnh có bản trùng nằm ở lớp khác, nhiều nhất là bánh đúc với bánh giò, bún bò Huế với bún riêu, bánh căn với bánh khọt, đúng là các món nhìn rất giống nhau. Bốn là ảnh hỏng, nhóm kiểm tra và không có ảnh nào. Vì vậy phải làm sạch trước khi chia tập.”
+
+Câu hỏi có thể gặp:
+• Vì sao lại có ảnh trùng? → Bộ dữ liệu thu thập từ web: cùng một ảnh được tải về nhiều lần, được xếp vào nhiều danh mục, hoặc bị crop/nén lại.
+• Lớp nào bị loại nhiều nhất? → Mì Quảng 27, Hủ tiếu 19, Bánh mì 19 ảnh.
+• Ảnh trùng cùng nhãn có hại gì? → Nếu một bản ở train, một bản ở test thì là rò rỉ; nếu cả hai ở train thì ảnh đó được học hai lần.
+
+Nguồn: README.md:552 (38 nhóm cross-split, 21 ảnh test trùng train); duplicate_report.csv (250 dòng: 198 same_label=True, 52 False); clean_split_manifest.json (unreadable_count 0).</aside>
+</section>

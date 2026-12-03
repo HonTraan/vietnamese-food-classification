@@ -1,15 +1,12 @@
 <section id="a4-hyperparams" class="alt">
-<p class="eyebrow">Phụ lục A2 · Cấu hình từng run (đọc từ config.json)</p>
-<h2 class="title" style="font-size:48px;">7 run, mỗi run khác run gốc đúng một yếu tố</h2>
+<p class="eyebrow">Phụ lục 2 · Cấu hình từng run (đọc từ config.json)</p>
+<h2 class="title" style="font-size:48px;">4 mạng, chỉ khác nhau ở kiến trúc</h2>
 <table class="t-small">
 <tr class="hd"><th>Run</th><th>arch</th><th>optimizer</th><th style="text-align:right">lr</th><th>BN</th><th>activation</th><th style="text-align:right">epoch tối đa</th><th style="text-align:right">patience</th><th style="text-align:right">epoch đã chạy</th><th style="text-align:right">epoch tốt nhất</th><th style="text-align:right">phút train</th></tr>
 <tr><td>M1</td><td>cnn</td><td>adamw</td><td style="text-align:right; padding-right:24px">0.001</td><td>có</td><td>relu</td><td style="text-align:right">30</td><td style="text-align:right">6</td><td style="text-align:right">30</td><td style="text-align:right">28</td><td style="text-align:right">33</td></tr>
 <tr><td>M2</td><td>cnn_deep</td><td>adamw</td><td style="text-align:right; padding-right:24px">0.001</td><td>có</td><td>relu</td><td style="text-align:right">30</td><td style="text-align:right">6</td><td style="text-align:right">30</td><td style="text-align:right">30</td><td style="text-align:right">68</td></tr>
 <tr><td>M3</td><td>cnn_res</td><td>adamw</td><td style="text-align:right; padding-right:24px">0.001</td><td>có</td><td>relu</td><td style="text-align:right">30</td><td style="text-align:right">6</td><td style="text-align:right">30</td><td style="text-align:right">28</td><td style="text-align:right">81</td></tr>
 <tr><td>M4</td><td>cnn_light</td><td>adamw</td><td style="text-align:right; padding-right:24px">0.001</td><td>có</td><td>relu</td><td style="text-align:right">30</td><td style="text-align:right">6</td><td style="text-align:right">30</td><td style="text-align:right">28</td><td style="text-align:right">60</td></tr>
-<tr><td>A1</td><td>cnn_res</td><td>adamw</td><td style="text-align:right; padding-right:24px">0.001</td><td>không</td><td>relu</td><td style="text-align:right">30</td><td style="text-align:right">6</td><td style="text-align:right">30</td><td style="text-align:right">28</td><td style="text-align:right">63</td></tr>
-<tr><td>A2</td><td>cnn_res</td><td>sgd</td><td style="text-align:right; padding-right:24px">0.0125</td><td>có</td><td>relu</td><td style="text-align:right">30</td><td style="text-align:right">6</td><td style="text-align:right">30</td><td style="text-align:right">29</td><td style="text-align:right">70</td></tr>
-<tr><td>A3</td><td>cnn_res</td><td>adamw</td><td style="text-align:right; padding-right:24px">0.001</td><td>có</td><td>gelu</td><td style="text-align:right">30</td><td style="text-align:right">6</td><td style="text-align:right">30</td><td style="text-align:right">28</td><td style="text-align:right">73</td></tr>
 </table>
 <p class="body">Chung cho mọi run: batch 32, label smoothing 0,05, weight decay 1e-4, ReduceLROnPlateau(×0,5, patience 1), augmentation bật, seed 42, Mac M4 Pro (mps, fp32).</p>
 <p class="src">Nguồn: colab/results/&lt;run&gt;/config.json, metrics.json</p>

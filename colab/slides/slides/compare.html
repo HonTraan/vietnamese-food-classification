@@ -1,5 +1,5 @@
 <section id="compare">
-<p class="eyebrow">17 · So sánh toàn bộ 7 run</p>
+<p class="eyebrow">17 · So sánh 4 mạng</p>
 <h2 class="title">Mô hình cuối: M3, chọn theo validation</h2>
 <table class="t-small">
 <tr class="hd"><th style="width:25%">Run</th><th style="width:30%">Val accuracy</th><th style="width:11%; text-align:right">Test</th><th style="width:11%; text-align:right">Macro-F1</th><th style="width:11%; text-align:right">Top-3</th><th style="width:12%; text-align:right">Tham số</th></tr>
@@ -7,19 +7,17 @@
 <tr><td>M2 · CNN sâu</td><td><div style="display:flex; align-items:center; gap:12px;"><span class="mono" style="width:90px;">79,3%</span><div style="width:249px; height:16px; border-radius:8px; background:#9FB7CC;"></div></div></td><td style="text-align:right">78,8%</td><td style="text-align:right">0,783</td><td style="text-align:right">91,6%</td><td style="text-align:right">4,73 M</td></tr>
 <tr class="pick"><td>M3 · CNN sâu + skip</td><td><div style="display:flex; align-items:center; gap:12px;"><span class="mono" style="width:90px;">82,3%</span><div style="width:258px; height:16px; border-radius:8px; background:#1F6FB8;"></div></div></td><td style="text-align:right">81,3%</td><td style="text-align:right">0,810</td><td style="text-align:right">92,9%</td><td style="text-align:right">4,91 M</td></tr>
 <tr><td>M4 · CNN nhẹ</td><td><div style="display:flex; align-items:center; gap:12px;"><span class="mono" style="width:90px;">79,4%</span><div style="width:250px; height:16px; border-radius:8px; background:#9FB7CC;"></div></div></td><td style="text-align:right">79,4%</td><td style="text-align:right">0,792</td><td style="text-align:right">91,8%</td><td style="text-align:right">0,74 M</td></tr>
-<tr><td>A1 · M3 bỏ BatchNorm</td><td><div style="display:flex; align-items:center; gap:12px;"><span class="mono" style="width:90px;">66,5%</span><div style="width:209px; height:16px; border-radius:8px; background:#9FB7CC;"></div></div></td><td style="text-align:right">66,0%</td><td style="text-align:right">0,654</td><td style="text-align:right">83,4%</td><td style="text-align:right">4,90 M</td></tr>
-<tr><td>A2 · M3 dùng SGD</td><td><div style="display:flex; align-items:center; gap:12px;"><span class="mono" style="width:90px;">81,7%</span><div style="width:257px; height:16px; border-radius:8px; background:#9FB7CC;"></div></div></td><td style="text-align:right">81,2%</td><td style="text-align:right">0,806</td><td style="text-align:right">92,8%</td><td style="text-align:right">4,91 M</td></tr>
-<tr><td>A3 · M3 dùng GELU</td><td><div style="display:flex; align-items:center; gap:12px;"><span class="mono" style="width:90px;">82,6%</span><div style="width:260px; height:16px; border-radius:8px; background:#9FB7CC;"></div></div></td><td style="text-align:right">82,1%</td><td style="text-align:right">0,817</td><td style="text-align:right">93,3%</td><td style="text-align:right">4,91 M</td></tr>
 </table>
 <div class="card-dark">
-<h3 class="card-title">Vì sao M3 mà không A3?</h3>
-<p class="body">A3 cao hơn 0,3 điểm val, nhỏ hơn sai số ±1,3 điểm. M3 là thiết kế của bậc thang với ReLU đơn giản hơn. Test chỉ dùng để báo cáo, không dùng để chọn.</p>
+<h3 class="card-title">Chọn theo validation, test chỉ để báo cáo</h3>
+<p class="body">M3 có val cao nhất (82,3%). Thứ tự 4 mạng trên test giống hệt trên val. M4 và M2 chênh 0,1 điểm, trong sai số ±1,3: coi như ngang nhau, dù M4 ít hơn 6,4 lần tham số.</p>
 </div>
 <p class="src">Nguồn: colab/results/_scratch/comparison.csv · scratch_base.json</p>
 <aside>Phần 4 · Kết quả tốt nhất · khoảng 40 giây.
 
-Lời nói: “Đây là toàn bộ 7 run, cùng tập val và test. Mô hình cuối chọn theo validation accuracy là M3, val 82,3%. Trên tập test 3.746 ảnh, M3 đạt 81,3%, macro-F1 0,810, và top-3 92,9%: gần 93% trường hợp đáp án đúng nằm trong 3 gợi ý. Thứ tự trên test giống thứ tự trên val, nên việc chọn theo val không bị may rủi.”
+Lời nói: “Đây là 4 mạng, cùng tập val và test. Mô hình cuối chọn theo validation accuracy là M3, val 82,3%. Trên tập test 3.746 ảnh, M3 đạt 81,3%, macro-F1 0,810, và top-3 92,9%: gần 93% trường hợp đáp án đúng nằm trong 3 gợi ý. Thứ tự trên test giống thứ tự trên val, nên việc chọn theo val không bị may rủi.”
 
 Câu hỏi có thể gặp:
-• Macro-F1 gần bằng accuracy nghĩa là gì? → Mô hình không chỉ giỏi ở lớp nhiều ảnh; lớp nhỏ cũng được phân loại tương đương.</aside>
+• Macro-F1 gần bằng accuracy nghĩa là gì? → Mô hình không chỉ giỏi ở lớp nhiều ảnh; lớp nhỏ cũng được phân loại tương đương.
+• Sai số ±1,3 tính thế nào? → Khoảng tin cậy 95% của một tỉ lệ: ±1,96·√(p(1−p)/n) với p ≈ 0,8, n = 3.746.</aside>
 </section>

@@ -1,7 +1,7 @@
 <section id="cover" class="dark">
 <p class="eyebrow">AI305DV01 · Deep Learning · Đề tài 5</p>
 <h1 class="hero">Phân loại 30 món ăn Việt Nam bằng CNN tự xây dựng</h1>
-<p class="lead">4 mạng do nhóm tự thiết kế · 3 thí nghiệm ablation · train từ đầu · cùng tập test 3.746 ảnh</p>
+<p class="lead">4 mạng do nhóm tự thiết kế · train từ trọng số ngẫu nhiên · cùng tập test 3.746 ảnh</p>
 <div class="row" style="margin-top:auto; align-items:flex-end;">
 <div class="col grow">
 <p class="small">Nhóm thực hiện</p>
@@ -14,7 +14,7 @@
 </div>
 <aside>Mở đầu · khoảng 30 giây.
 
-Lời nói: “Chào thầy và các bạn. Đề tài của nhóm là phân loại ảnh 30 món ăn Việt Nam. Toàn bộ mạng do nhóm tự thiết kế bằng các lớp cơ bản của PyTorch và train từ trọng số ngẫu nhiên, không dùng model hay trọng số có sẵn. Nhóm xây 4 mạng theo kiểu bậc thang, mỗi mạng sửa một điểm yếu của mạng trước, rồi làm 3 thí nghiệm ablation để kiểm chứng các lựa chọn. Mô hình cuối, M3, đạt 81,3% trên tập test 3.746 ảnh chưa từng thấy. Bài trình bày đi theo 5 phần: đặc tả dữ liệu, xây dựng mạng, tinh chỉnh, kết quả tốt nhất, và kết luận cùng bài học.”
+Lời nói: “Chào thầy và các bạn. Đề tài của nhóm là phân loại ảnh 30 món ăn Việt Nam. Toàn bộ mạng do nhóm tự thiết kế bằng các lớp cơ bản của PyTorch và train từ trọng số ngẫu nhiên, không dùng model hay trọng số có sẵn. Nhóm xây 4 mạng theo kiểu bậc thang: bắt đầu từ một CNN cơ bản, rồi tinh chỉnh kiến trúc từng bước, mỗi bước chỉ đổi một yếu tố. Mô hình cuối, M3, đạt 81,3% trên tập test 3.746 ảnh chưa từng thấy. Bài trình bày đi theo 5 phần: đặc tả dữ liệu, xây dựng mạng, tinh chỉnh, kết quả tốt nhất, và kết luận cùng bài học.”
 
 Nguồn: colab/results/M3_cnn_res/metrics.json (test_accuracy 0.8126).</aside>
 </section>
