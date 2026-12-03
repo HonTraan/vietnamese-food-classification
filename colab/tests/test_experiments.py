@@ -100,4 +100,12 @@ def test_old_config_loads():
 
 
 def test_scratch_order():
-    assert experiments.SCRATCH_ORDER == ["M1", "M2", "M3", "M4", "A1", "A2", "A3"]
+    assert experiments.SCRATCH_ORDER == ["M1", "M1L", "M2", "M3", "M4", "A1", "A2", "A3"]
+
+
+def test_m1_long_differs_only_in_epochs():
+    from colab.experiments import EXTENDED, SCRATCH
+    long = EXTENDED["M1L"]
+    assert long.run_id == "M1L_cnn_e60" and long.epochs == 60
+    strip = lambda cfg: {k: v for k, v in cfg.to_dict().items() if k not in ("run_id", "epochs")}
+    assert strip(long) == strip(SCRATCH["M1"])

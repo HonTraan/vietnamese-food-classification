@@ -50,7 +50,10 @@ SCRATCH: dict[str, RunConfig] = {
     "M3": _exp("M3", "cnn_res", **SCRATCH_RECIPE),
     "M4": _exp("M4", "cnn_light", **SCRATCH_RECIPE),
 }
-SCRATCH_ORDER = ["M1", "M2", "M3", "M4", "A1", "A2", "A3"]
+# M1 plateaued under the shared 30-epoch budget; M1L re-runs it with a 60-epoch budget (early stopping still on)
+# to show where it actually stops improving.
+EXTENDED: dict[str, RunConfig] = {"M1L": replace(SCRATCH["M1"], run_id="M1L_cnn_e60", epochs=60)}
+SCRATCH_ORDER = ["M1", "M1L", "M2", "M3", "M4", "A1", "A2", "A3"]
 
 
 def tuning(base: RunConfig) -> dict[str, RunConfig]:

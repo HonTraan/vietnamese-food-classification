@@ -26,7 +26,7 @@ from torch.optim.lr_scheduler import CosineAnnealingLR, ReduceLROnPlateau
 from torch.utils.data import DataLoader, Dataset
 
 from colab import evaluation, session
-from colab.experiments import EXPERIMENTS, SCRATCH, RunConfig, ablations, control, run_state, seed_runs, tuning
+from colab.experiments import EXPERIMENTS, EXTENDED, SCRATCH, RunConfig, ablations, control, run_state, seed_runs, tuning
 from colab.models_zoo import SCRATCH_ARCHS, build, count_params, head
 from src.dataset import eval_transform, train_transform
 
@@ -296,7 +296,7 @@ def main() -> None:
     which.add_argument("--tune", choices=["T1", "T2", "T3", "T4a", "T4b", "T5"])
     which.add_argument("--seed-run", choices=["S123", "S2024"])
     which.add_argument("--control", choices=["C1"])
-    which.add_argument("--scratch", choices=list(SCRATCH))
+    which.add_argument("--scratch", choices=list(SCRATCH) + list(EXTENDED))
     which.add_argument("--ablate", choices=["A1", "A2", "A3"])
     parser.add_argument("--runs-dir", type=Path, required=True)
     parser.add_argument("--root", type=Path, default=REPO)
@@ -307,7 +307,7 @@ def main() -> None:
     elif args.tune:
         cfg = tuning(_base_from_pin(args.runs_dir))[args.tune]
     elif args.scratch:
-        cfg = SCRATCH[args.scratch]
+        cfg = {**SCRATCH, **EXTENDED}[args.scratch]
     elif args.ablate:
         cfg = ablations(_scratch_base(args.runs_dir))[args.ablate]
     elif args.control:

@@ -36,12 +36,13 @@ RUNS, MANIFEST, DEVICE = env["runs"], env["manifest"], env["device"]
 # %%
 if not session.restore_data(REPO, env["data"], manifest_dst=MANIFEST):
     raise SystemExit("Chưa có data trên Drive — chạy notebook 00 trước.")
-from colab.experiments import SCRATCH, SCRATCH_ORDER, ablations, run_state
+from colab.experiments import EXTENDED, SCRATCH, SCRATCH_ORDER, ablations, run_state
 from colab import compare
 pin = RUNS / "scratch_base.json"
 for key in SCRATCH_ORDER:
-    if key in SCRATCH:
-        print(f"{key}  {SCRATCH[key].run_id:24s} {run_state(RUNS / SCRATCH[key].run_id)}")
+    if key in SCRATCH or key in EXTENDED:
+        cfg = {**SCRATCH, **EXTENDED}[key]
+        print(f"{key:4s} {cfg.run_id:24s} {run_state(RUNS / cfg.run_id)}")
     elif pin.is_file():
         cfg = ablations(compare.pin_scratch_base(RUNS, []))[key]
         print(f"{key}  {cfg.run_id:24s} {run_state(RUNS / cfg.run_id)}")
@@ -65,6 +66,13 @@ print(f"M2 trên {estimate['device']}: {estimate['seconds_per_batch']:.2f} s/bat
 
 # %%
 !"{sys.executable}" -m colab.train_arch --scratch M1 --runs-dir "{RUNS}" --manifest "{MANIFEST}"
+
+# %% [markdown]
+# ### M1L — M1 với ngân sách 60 epoch: *train thêm thì M1 lên được bao nhiêu?*
+# Giống hệt M1, chỉ đổi số epoch tối đa 30 → 60 (early stopping patience 6 vẫn bật, nên run tự dừng khi val ngừng tăng).
+
+# %%
+!"{sys.executable}" -m colab.train_arch --scratch M1L --runs-dir "{RUNS}" --manifest "{MANIFEST}"
 
 # %% [markdown]
 # ### M2 — CNN sâu (5 stage × 2 conv 3×3): *thêm độ sâu, độ rộng thì có hết underfit không?*
