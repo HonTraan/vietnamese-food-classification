@@ -1,25 +1,25 @@
 <section id="compare">
-<p class="eyebrow">11 · So sánh kiến trúc</p>
-<h2 class="title">ResNet-50 có validation accuracy cao nhất</h2>
+<p class="eyebrow">17 · So sánh toàn bộ 7 run</p>
+<h2 class="title">Mô hình cuối: M3, chọn theo validation</h2>
 <table class="t-small">
-<tr class="hd"><th style="width:22%">Run</th><th style="width:12%; text-align:right">Val acc</th><th style="width:12%; text-align:right">Test acc</th><th style="width:12%; text-align:right">Macro-F1</th><th style="width:12%; text-align:right">Top-3</th><th style="width:12%; text-align:right">Tham số</th><th style="width:18%; text-align:right">Ảnh/giây (T4)</th></tr>
-<tr><td>E1 · CNN tự xây</td><td style="text-align:right">61,21%</td><td style="text-align:right">60,97%</td><td style="text-align:right">0,597</td><td style="text-align:right">82,14%</td><td style="text-align:right">0,40 M</td><td style="text-align:right">1.395</td></tr>
-<tr class="pick"><td>E2 · ResNet-50</td><td style="text-align:right">89,28%</td><td style="text-align:right">88,79%</td><td style="text-align:right">0,890</td><td style="text-align:right">96,64%</td><td style="text-align:right">23,57 M</td><td style="text-align:right">324</td></tr>
-<tr><td>E3 · MobileNetV3-L</td><td style="text-align:right">88,24%</td><td style="text-align:right">87,96%</td><td style="text-align:right">0,880</td><td style="text-align:right">96,34%</td><td style="text-align:right">4,24 M</td><td style="text-align:right">1.435</td></tr>
-<tr><td>E4 · EfficientNet-B0</td><td style="text-align:right">88,78%</td><td style="text-align:right">88,31%</td><td style="text-align:right">0,885</td><td style="text-align:right">96,56%</td><td style="text-align:right">4,05 M</td><td style="text-align:right">862</td></tr>
+<tr class="hd"><th style="width:25%">Run</th><th style="width:30%">Val accuracy</th><th style="width:11%; text-align:right">Test</th><th style="width:11%; text-align:right">Macro-F1</th><th style="width:11%; text-align:right">Top-3</th><th style="width:12%; text-align:right">Tham số</th></tr>
+<tr><td>M1 · CNN cơ bản</td><td><div style="display:flex; align-items:center; gap:12px;"><span class="mono" style="width:90px;">68,2%</span><div style="width:214px; height:16px; border-radius:8px; background:#9FB7CC;"></div></div></td><td style="text-align:right">69,4%</td><td style="text-align:right">0,687</td><td style="text-align:right">86,8%</td><td style="text-align:right">0,40 M</td></tr>
+<tr><td>M2 · CNN sâu</td><td><div style="display:flex; align-items:center; gap:12px;"><span class="mono" style="width:90px;">79,3%</span><div style="width:249px; height:16px; border-radius:8px; background:#9FB7CC;"></div></div></td><td style="text-align:right">78,8%</td><td style="text-align:right">0,783</td><td style="text-align:right">91,6%</td><td style="text-align:right">4,73 M</td></tr>
+<tr class="pick"><td>M3 · CNN sâu + skip</td><td><div style="display:flex; align-items:center; gap:12px;"><span class="mono" style="width:90px;">82,3%</span><div style="width:258px; height:16px; border-radius:8px; background:#1F6FB8;"></div></div></td><td style="text-align:right">81,3%</td><td style="text-align:right">0,810</td><td style="text-align:right">92,9%</td><td style="text-align:right">4,91 M</td></tr>
+<tr><td>M4 · CNN nhẹ</td><td><div style="display:flex; align-items:center; gap:12px;"><span class="mono" style="width:90px;">79,4%</span><div style="width:250px; height:16px; border-radius:8px; background:#9FB7CC;"></div></div></td><td style="text-align:right">79,4%</td><td style="text-align:right">0,792</td><td style="text-align:right">91,8%</td><td style="text-align:right">0,74 M</td></tr>
+<tr><td>A1 · M3 bỏ BatchNorm</td><td><div style="display:flex; align-items:center; gap:12px;"><span class="mono" style="width:90px;">66,5%</span><div style="width:209px; height:16px; border-radius:8px; background:#9FB7CC;"></div></div></td><td style="text-align:right">66,0%</td><td style="text-align:right">0,654</td><td style="text-align:right">83,4%</td><td style="text-align:right">4,90 M</td></tr>
+<tr><td>A2 · M3 dùng SGD</td><td><div style="display:flex; align-items:center; gap:12px;"><span class="mono" style="width:90px;">81,7%</span><div style="width:257px; height:16px; border-radius:8px; background:#9FB7CC;"></div></div></td><td style="text-align:right">81,2%</td><td style="text-align:right">0,806</td><td style="text-align:right">92,8%</td><td style="text-align:right">4,91 M</td></tr>
+<tr><td>A3 · M3 dùng GELU</td><td><div style="display:flex; align-items:center; gap:12px;"><span class="mono" style="width:90px;">82,6%</span><div style="width:260px; height:16px; border-radius:8px; background:#9FB7CC;"></div></div></td><td style="text-align:right">82,1%</td><td style="text-align:right">0,817</td><td style="text-align:right">93,3%</td><td style="text-align:right">4,91 M</td></tr>
 </table>
-<div class="row" style="align-items:flex-start;">
-<img class="fig" src="/_blob/6ece0b185abc7b6ab4c090a081017767" alt="Biểu đồ cột test accuracy và macro-F1 của 4 kiến trúc" style="width:680px; height:340px;">
-<img class="fig" src="/_blob/d4ae2981c552e008df8554c1dba3acdf" alt="Biểu đồ điểm test accuracy theo số tham số" style="width:530px; height:340px;">
-<p class="small grow">Ba mạng pretrained chỉ cách nhau 1 điểm. ResNet-50 đổi tốc độ lấy độ chính xác: chậm hơn MobileNetV3 4,4 lần.</p>
+<div class="card-dark">
+<h3 class="card-title">Vì sao M3 mà không A3?</h3>
+<p class="body">A3 cao hơn 0,3 điểm val, nhỏ hơn sai số ±1,3 điểm. M3 là thiết kế của bậc thang với ReLU đơn giản hơn. Test chỉ dùng để báo cáo, không dùng để chọn.</p>
 </div>
-<aside>Phần 3 · khoảng 1 phút.
+<p class="src">Nguồn: colab/results/_scratch/comparison.csv · scratch_base.json</p>
+<aside>Phần 4 · Kết quả tốt nhất · khoảng 40 giây.
 
-Lời nói: “Cả 4 kiến trúc được đánh giá trên cùng tập test 3.746 ảnh. ResNet-50 có validation accuracy cao nhất, 89,28%, nên được chọn làm base; trên test nó cũng cao nhất: 88,79% accuracy và macro-F1 0,890. Ba mạng pretrained chỉ cách nhau khoảng 1 điểm, còn CNN tự xây kém gần 28 điểm, cho thấy sức mạnh của transfer learning. Đổi lại, ResNet-50 chậm nhất: 324 ảnh mỗi giây trên T4 so với khoảng 1.435 của MobileNetV3.”
+Lời nói: “Đây là toàn bộ 7 run, cùng tập val và test. Mô hình cuối chọn theo validation accuracy là M3, val 82,3%. Trên tập test 3.746 ảnh, M3 đạt 81,3%, macro-F1 0,810, và top-3 92,9%: gần 93% trường hợp đáp án đúng nằm trong 3 gợi ý. Thứ tự trên test giống thứ tự trên val, nên việc chọn theo val không bị may rủi.”
 
 Câu hỏi có thể gặp:
-• Chênh 0,5 điểm giữa E2 và E4 có ý nghĩa không? → Trên 3.746 ảnh, sai số chuẩn của accuracy khoảng 0,5 điểm, nên E2, E4, E3 gần như ngang nhau. Nhóm chọn theo quy tắc đã định trước là val cao nhất; nếu ưu tiên tốc độ hoặc chạy trên điện thoại thì EfficientNet-B0 là lựa chọn hợp lý.
-• Sao không chọn MobileNet nhanh hơn? → Mục tiêu đề tài là độ chính xác; demo chạy trên máy tính nên tốc độ 324 ảnh/giây là đủ.
-
-Nguồn: colab/results/_compare/comparison.csv (best_val_accuracy, test_accuracy, macro_f1, top3_accuracy, params, gpu_images_per_sec), comparison_arch.png, accuracy_vs_params.png.</aside>
+• Macro-F1 gần bằng accuracy nghĩa là gì? → Mô hình không chỉ giỏi ở lớp nhiều ảnh; lớp nhỏ cũng được phân loại tương đương.</aside>
 </section>

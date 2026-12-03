@@ -1,6 +1,6 @@
 <section id="preprocess">
 <p class="eyebrow">4 · Tiền xử lý và chuẩn hoá</p>
-<h2 class="title">Cùng kích thước, cùng phân phối với lúc pretrain</h2>
+<h2 class="title">Mọi ảnh về 224×224, mỗi kênh màu về cùng thang đo</h2>
 <div class="row">
 <div class="card">
 <p class="card-tag">Train (có augmentation)</p>
@@ -21,17 +21,17 @@
 </div>
 <div class="card-dark">
 <h3 class="card-title">Chuẩn hoá từng kênh: x′ = (x − μ) / σ</h3>
-<p class="body">μ = (0,485; 0,456; 0,406), σ = (0,229; 0,224; 0,225) cho R, G, B: thống kê của ImageNet. Backbone được pretrain với đúng phép chuẩn hoá này, nên đầu vào phải theo cùng phân phối thì đặc trưng đã học mới dùng lại được.</p>
+<p class="body">μ = (0,485; 0,456; 0,406), σ = (0,229; 0,224; 0,225) cho R, G, B: thống kê chuẩn của ảnh tự nhiên. Đầu vào quanh 0 với phương sai cỡ 1 thì gradient của lớp conv đầu cân bằng giữa 3 kênh và lr 1e-3 dùng được ngay từ epoch đầu.</p>
 </div>
-<aside>Phần 1 · khoảng 1 phút 30 giây.
+<aside>Phần 1 · Đặc tả dataset · khoảng 50 giây.
 
-Lời nói: “Có chuẩn hoá. Mọi ảnh được đưa về 224×224 và chuẩn hoá từng kênh màu theo công thức x trừ μ chia σ, với μ và σ là trung bình và độ lệch chuẩn của ImageNet. Khi train, nhóm thêm augmentation: cắt ngẫu nhiên giữ 70 đến 100% diện tích ảnh rồi resize về 224, lật ngang với xác suất 0,5, và thay đổi nhẹ độ sáng, độ tương phản 15%, độ bão hoà 10%. Khi đánh giá thì không có gì ngẫu nhiên: resize cạnh ngắn về 256 rồi cắt giữa 224.”
+Lời nói: “Có chuẩn hoá. Mọi ảnh được đưa về 224×224 và chuẩn hoá từng kênh màu theo công thức x trừ μ chia σ. Khi train, nhóm thêm augmentation: cắt ngẫu nhiên giữ 70 đến 100% diện tích rồi resize về 224, lật ngang với xác suất 0,5, và đổi nhẹ độ sáng, độ tương phản 15%, độ bão hoà 10%. Khi đánh giá thì không có gì ngẫu nhiên: resize cạnh ngắn về 256 rồi cắt giữa 224.”
 
 Câu hỏi có thể gặp:
-• Vì sao dùng μ, σ của ImageNet mà không tính trên tập món ăn? → Trọng số pretrained được học với đầu vào chuẩn hoá theo ImageNet; đổi thống kê sẽ lệch phân phối đầu vào của lớp conv đầu tiên. Với CNN tự xây (E1), nhóm dùng cùng phép chuẩn hoá cho thống nhất pipeline.
-• Vì sao chuẩn hoá giúp train? → Đầu vào quanh 0 với phương sai cỡ 1 làm gradient ổn định hơn và learning rate dùng chung được cho các kênh.
-• Vì sao không lật dọc hay xoay mạnh? → Ảnh món ăn thường chụp từ trên hoặc chéo; lật ngang không đổi ý nghĩa, còn xoay mạnh và lật dọc ít gặp trong ảnh thật. ColorJitter để nhẹ vì màu là đặc trưng quan trọng (nước dùng phở trong, bún bò Huế đỏ).
-• Augmentation có tác dụng không? → Có số liệu: bỏ augmentation (T3) làm val giảm 1,0 điểm so với C1 (xem slide tinh chỉnh).
+• μ, σ lấy ở đâu, sao không tính trên tập món ăn? → Đây là thống kê chuẩn của ảnh tự nhiên (tính trên ImageNet), dùng phổ biến như một giá trị mặc định. Mạng train từ đầu nên chỉ cần đưa các kênh về quanh 0, phương sai cỡ 1; tính lại trên tập món ăn sẽ cho số rất gần. Thêm nữa BatchNorm ngay sau conv đầu tiên tự chuẩn hoá lại đầu ra.
+• Vì sao chuẩn hoá giúp train? → Đầu vào cùng thang đo giữa các kênh thì gradient không bị một kênh chi phối, và một learning rate dùng chung được cho mọi trọng số của lớp đầu.
+• Vì sao không lật dọc hay xoay mạnh? → Ảnh món ăn thường chụp từ trên hoặc chéo; lật ngang không đổi ý nghĩa, còn xoay mạnh và lật dọc ít gặp. ColorJitter để nhẹ vì màu là đặc trưng quan trọng (nước dùng phở trong, bún bò Huế đỏ).
+• Vì sao val accuracy của M1 cao hơn train? → Train đo trên ảnh đã augment và có dropout; val dùng ảnh center-crop sạch và model.eval().
 
 Nguồn: src/dataset.py (train_transform, eval_transform, MEAN, STD, IMAGE_SIZE = 224).</aside>
 </section>

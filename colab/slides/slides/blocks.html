@@ -1,0 +1,23 @@
+<section id="blocks">
+<p class="eyebrow">6 · Các khối xây dựng</p>
+<h2 class="title">Mỗi lớp có một việc, và một lý do để có mặt</h2>
+<table class="t-small">
+<tr class="hd"><th style="width:17%">Lớp</th><th style="width:30%">Phép tính</th><th style="width:53%">Vì sao dùng</th></tr>
+<tr><td>Conv 3×3, padding 1</td><td class="mono" style="font-size:22px">y = Σ w·x + b trên ô 3×3</td><td>Nhỏ nhất mà vẫn nhìn hàng xóm cả 2 chiều. Hai conv 3×3 = vùng nhìn 5×5 nhưng 18·C² thay vì 25·C² tham số, thêm một lần phi tuyến</td></tr>
+<tr><td>BatchNorm</td><td class="mono" style="font-size:22px">γ·(x − μ_B)/σ_B + β</td><td>Giữ đầu ra mỗi lớp quanh 0, phương sai 1 nên train ổn định với lr 1e-3. Bỏ đi (A1) val giảm 15,8 điểm</td></tr>
+<tr><td>ReLU</td><td class="mono" style="font-size:22px">max(0, x)</td><td>Rẻ; đạo hàm bằng 1 ở phía dương nên gradient không tắt dần qua 10 lớp. GELU (A3) cho kết quả ngang</td></tr>
+<tr><td>MaxPool 2×2</td><td class="mono" style="font-size:22px">max trên ô 2×2, stride 2</td><td>Giảm ½ kích thước, nhân đôi bước nhảy nên vùng nhìn mở rộng nhanh. Không có tham số</td></tr>
+<tr><td>Global avg pool</td><td class="mono" style="font-size:22px">trung bình H×W mỗi kênh</td><td>Không tham số. Flatten 512×14×14 sẽ cần Linear 100.352 → 30, khoảng 3 triệu tham số, dễ overfit</td></tr>
+<tr><td>Dropout</td><td class="mono" style="font-size:22px">tắt ngẫu nhiên p = 0,3</td><td>Regularize lớp cuối khi train; model.eval() tắt khi đánh giá</td></tr>
+<tr><td>Linear + Softmax</td><td class="mono" style="font-size:22px">z = Wh + b; p = e^z / Σe^z</td><td>Ánh xạ 512 đặc trưng thành 30 logit rồi xác suất. Loss: cross-entropy −log p_y</td></tr>
+</table>
+<p class="src">Nguồn: colab/scratch_models.py · colab/docs/scratch-models-rationale.md</p>
+<aside>Phần 2 · Xây dựng mạng CNN · khoảng 1 phút.
+
+Lời nói: “Trước khi vào từng mạng, đây là các khối nhóm dùng và lý do. Conv 3×3 là bộ lọc nhỏ nhất vẫn nhìn được hàng xóm theo cả hai chiều; xếp hai conv 3×3 liên tiếp nhìn được vùng 5×5 như một conv 5×5 nhưng ít hơn 28% tham số và có thêm một ReLU. BatchNorm chuẩn hoá đầu ra mỗi lớp theo batch, nhờ đó train được với learning rate 1e-3; thí nghiệm A1 cho thấy bỏ nó đi mất gần 16 điểm. ReLU rẻ và không làm gradient tắt dần. MaxPool giảm một nửa kích thước để mạng nhìn được vùng rộng hơn. Cuối mạng, global average pooling thay cho flatten để không tốn 3 triệu tham số ở lớp cuối.”
+
+Câu hỏi có thể gặp:
+• Conv có bias không? → Ở M2–M4 không (bias=False), vì BatchNorm ngay sau đã có tham số dịch β. A1 bỏ BN thì bật lại bias.
+• BatchNorm lúc infer làm gì? → Dùng running mean/var tích luỹ khi train thay cho thống kê của batch.
+• Vì sao không dùng sigmoid/tanh? → Bão hoà ở hai đầu, đạo hàm gần 0, gradient tắt dần khi mạng sâu.</aside>
+</section>

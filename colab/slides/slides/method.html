@@ -1,37 +1,31 @@
 <section id="method" class="alt">
-<p class="eyebrow">5 · Thiết kế thí nghiệm</p>
-<h2 class="title">Mỗi lần chỉ đổi một yếu tố</h2>
-<div class="row">
-<div class="card">
-<p class="card-tag">E · Experiment</p>
-<h3 class="card-title">So sánh kiến trúc</h3>
-<p class="body">E1 CNN tự xây · E2 ResNet-50 · E3 MobileNetV3-Large · E4 EfficientNet-B0. Chạy trên GPU Tesla T4 (Colab), fp16. Run có val cao nhất được chốt làm <b>base</b>.</p>
+<p class="eyebrow">5 · Phương pháp: bậc thang 4 mạng</p>
+<h2 class="title">Mỗi mạng sửa đúng một điểm yếu của mạng trước</h2>
+<div class="row" style="align-items:stretch; gap:20px;">
+<div class="card"><p class="card-tag">M1 · CNN cơ bản</p><h3 class="card-title">4 block, 0,40 M</h3><p class="small">Mốc ban đầu. Vùng nhìn chỉ 38 px.</p></div>
+<p class="arrow" style="align-self:center; padding:0;">→</p>
+<div class="card"><p class="card-tag">M2 · CNN sâu</p><h3 class="card-title">5 stage × 2 conv</h3><p class="small">Sửa underfit: sâu và rộng hơn, vùng nhìn 140 px.</p></div>
+<p class="arrow" style="align-self:center; padding:0;">→</p>
+<div class="card"><p class="card-tag">M3 · CNN sâu + skip</p><h3 class="card-title">+ skip connection</h3><p class="small">Giữ nguyên conv của M2, thêm đường tắt cho gradient.</p></div>
+<p class="arrow" style="align-self:center; padding:0;">→</p>
+<div class="card"><p class="card-tag">M4 · CNN nhẹ</p><h3 class="card-title">Depthwise separable</h3><p class="small">Như M3 nhưng ít hơn 6,7 lần tham số.</p></div>
 </div>
-<div class="card">
-<p class="card-tag">C · Control</p>
-<h3 class="card-title">Đối chứng phần cứng</h3>
-<p class="body">C1 = E2 chạy lại y hệt trên Mac M4 (GPU mps, fp32). Hiệu E2 − C1 cho biết đổi máy ảnh hưởng bao nhiêu.</p>
-</div>
-<div class="card">
-<p class="card-tag">T · Tuning</p>
-<h3 class="card-title">Tinh chỉnh (ablation)</h3>
-<p class="body">T1–T5 lấy base và đổi đúng một siêu tham số. Chạy trên M4, nên so với C1 cùng máy.</p>
-</div>
+<div class="card-dark">
+<h3 class="card-title">Sau đó: ablation trên mạng tốt nhất (M3)</h3>
+<p class="body">A1 bỏ BatchNorm · A2 SGD thay AdamW · A3 GELU thay ReLU. Mỗi run chỉ đổi một yếu tố để trả lời “vì sao chọn”.</p>
 </div>
 <div class="row">
-<p class="pill">Cùng split, seed 42</p>
-<p class="pill">Ảnh 224×224</p>
-<p class="pill">Chọn theo validation accuracy</p>
-<p class="pill">Test chỉ để báo cáo</p>
+<p class="pill">Mọi lớp tự viết bằng torch.nn</p>
+<p class="pill">Cùng công thức train</p>
+<p class="pill">Cùng split, seed 42, Mac M4</p>
+<p class="pill">Chọn theo validation</p>
 </div>
-<p class="src">Nguồn: colab/experiments.py · colab/results/tuning_base.json</p>
-<aside>Phần 1 · khoảng 1 phút.
+<p class="src">Nguồn: colab/scratch_models.py · colab/experiments.py (SCRATCH, ablations)</p>
+<aside>Phần 2 · Xây dựng mạng CNN · khoảng 50 giây.
 
-Lời nói: “Để chứng minh mạng được chọn là tốt nhất, nhóm thiết kế ba nhóm thí nghiệm. Nhóm E so sánh 4 kiến trúc trong cùng điều kiện; run có validation accuracy cao nhất được chốt làm base, ở đây là ResNet-50. Nhóm T lấy base và mỗi run chỉ đổi đúng một yếu tố, nên chênh lệch kết quả là do yếu tố đó. Vì hết quota GPU Colab giữa chừng, các run T chạy trên Mac M4; để so sánh công bằng nhóm thêm run C1, chạy lại base y hệt trên Mac, và các run T được so với C1.”
+Lời nói: “Cách nhóm xây mạng là một bậc thang. Bắt đầu từ một CNN cơ bản M1. Nhìn kết quả của nó, tìm ra điểm yếu, rồi thiết kế M2 để sửa đúng điểm yếu đó. Cứ thế đến M4. Vì hai mạng liền nhau chỉ khác một yếu tố, chênh lệch kết quả giữa chúng được giải thích bằng đúng yếu tố đó. Cả 4 mạng dùng chung một công thức train, cùng split, cùng seed và cùng chạy trên Mac M4. Sau khi có mạng tốt nhất là M3, nhóm làm 3 ablation, mỗi run đổi một lựa chọn: bỏ BatchNorm, đổi AdamW sang SGD, đổi ReLU sang GELU.”
 
 Câu hỏi có thể gặp:
-• Vì sao cần C1? → T4 dùng fp16 (AMP), M4 dùng fp32 và thứ tự phép tính khác. Nếu so thẳng T với E2 thì không tách được ảnh hưởng của phần cứng. C1 cho thấy chênh lệch chỉ 0,08 điểm val.
-• Có chạy nhiều seed không? → Mỗi cấu hình chạy 1 seed (42) vì giới hạn GPU. Đây là hạn chế; nhóm coi chênh lệch dưới khoảng 1 điểm là nằm trong nhiễu.
-
-Nguồn: experiments.py (EXPERIMENTS, tuning(), control()); tuning_base.json (base_exp E2).</aside>
+• Có dùng code mạng có sẵn không? → Không. Mọi block (conv-BN-ReLU, khối residual, khối depthwise separable) do nhóm tự viết trong colab/scratch_models.py; ý tưởng skip connection và depthwise separable lấy từ bài báo của He et al. 2015 và Howard et al. 2017, còn số tầng, số kênh, vị trí pool là của nhóm.
+• Vì sao không thử ngẫu nhiên nhiều kiến trúc? → Khi hai mạng khác nhau nhiều yếu tố một lúc thì không biết yếu tố nào làm kết quả thay đổi.</aside>
 </section>

@@ -21,7 +21,7 @@
 </div>
 </div>
 <p class="src">Nguồn: src/data_cleaning.py · data/clean_split_manifest.json · outputs/duplicate_report.csv</p>
-<aside>Phần 1 · khoảng 1 phút 30 giây.
+<aside>Phần 1 · Đặc tả dataset · khoảng 1 phút.
 
 Lời nói: “Trước khi chia tập, nhóm loại ảnh trùng, vì nếu cùng một ảnh nằm ở cả train và test thì test accuracy bị thổi phồng. Bước 1 so hash SHA-256 để bắt ảnh trùng y hệt. Bước 2 dùng dHash: thu ảnh về xám 9×8, so sánh độ sáng từng cặp pixel kề nhau để được chuỗi 64 bit; hai ảnh có khoảng cách Hamming không quá 5 bit được coi là gần trùng. BK-tree giúp tìm nhanh các hash gần nhau. Bước 3 gom các cặp trùng thành nhóm bằng union-find và giữ một ảnh mỗi nhóm. Tổng cộng loại 250 ảnh, trong đó 52 cặp trùng nhưng khác nhãn, tức là nhãn gốc bị nhiễu. Sau đó chia phân tầng 70/15/15 với seed 42.”
 

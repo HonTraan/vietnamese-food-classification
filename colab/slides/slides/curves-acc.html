@@ -1,23 +1,114 @@
-<section id="curves-acc">
-<p class="eyebrow">10 · Biểu đồ train / validation</p>
-<h2 class="title">Accuracy theo epoch của cả 11 run</h2>
-<div class="row" style="align-items:flex-start;">
-<img class="fig" src="/_blob/34defb051d16b52d125ddd29e59228d8" alt="Lưới 11 biểu đồ accuracy train và validation theo epoch, mỗi run một ô" style="width:1040px; height:696px;">
-<div class="col grow">
-<div class="card"><p class="strong">Pretrained (E2–E4, C1, T3–T5)</p><p class="small">Train lên ~99%, val dừng ở 88–89% từ epoch 9–10: khoảng cách ~10 điểm.</p></div>
-<div class="card"><p class="strong">E1 CNN tự xây</p><p class="small">Val bám sát train, đạt 61% ở epoch 14: underfit, mạng nhỏ học từ đầu.</p></div>
-<div class="card"><p class="strong">T2 không pretrained</p><p class="small">Vẫn đang tăng ở epoch 12 (val 67%): cần nhiều epoch hơn nhiều.</p></div>
-<div class="card"><p class="strong">T1 đóng băng backbone</p><p class="small">Train 77%, val 73%: chỉ 61.470 tham số được học.</p></div>
-</div>
-</div>
-<aside>Phần 2 · khoảng 1 phút.
+<section id="curves-acc" style="gap:14px;">
+<div class="row" style="align-items:baseline; gap:24px;"><p class="eyebrow">14 · Learning curve (accuracy)</p><p class="small"><span style="color:#A8432E; font-weight:600;">━ Train</span> &nbsp; <span style="color:#1F6FB8; font-weight:600;">━ Validation</span> &nbsp; ┆ epoch tốt nhất</p></div>
+<h2 class="title" style="font-size:44px;">M1 underfit; từ M2 train vượt val và khoảng cách lớn dần</h2>
+<div style="display:grid; grid-template-columns:820px 820px; gap:16px 24px;"><svg width="820" height="400" viewBox="0 0 820 400" role="img" aria-label="M1 · CNN cơ bản — epoch 28: val 68,2%, train 65,5%" style="flex:none; font-family:'Be Vietnam Pro', Arial, sans-serif;">
+<text x="70" y="26" font-size="24" font-weight="700" fill="#14213D">M1 · CNN cơ bản — epoch 28: val 68,2%, train 65,5%</text>
+<line x1="70" y1="348.0" x2="750" y2="348.0" stroke="#DDD6C8" stroke-width="1.5"/>
+<text x="60" y="355.0" font-size="20" fill="#5B6676" text-anchor="end">0%</text>
+<line x1="70" y1="271.0" x2="750" y2="271.0" stroke="#DDD6C8" stroke-width="1.5"/>
+<text x="60" y="278.0" font-size="20" fill="#5B6676" text-anchor="end">25%</text>
+<line x1="70" y1="194.0" x2="750" y2="194.0" stroke="#DDD6C8" stroke-width="1.5"/>
+<text x="60" y="201.0" font-size="20" fill="#5B6676" text-anchor="end">50%</text>
+<line x1="70" y1="117.0" x2="750" y2="117.0" stroke="#DDD6C8" stroke-width="1.5"/>
+<text x="60" y="124.0" font-size="20" fill="#5B6676" text-anchor="end">75%</text>
+<line x1="70" y1="40.0" x2="750" y2="40.0" stroke="#DDD6C8" stroke-width="1.5"/>
+<text x="60" y="47.0" font-size="20" fill="#5B6676" text-anchor="end">100%</text>
+<text x="70.0" y="376" font-size="20" fill="#5B6676" text-anchor="middle">1</text>
+<text x="163.8" y="376" font-size="20" fill="#5B6676" text-anchor="middle">5</text>
+<text x="281.0" y="376" font-size="20" fill="#5B6676" text-anchor="middle">10</text>
+<text x="398.3" y="376" font-size="20" fill="#5B6676" text-anchor="middle">15</text>
+<text x="515.5" y="376" font-size="20" fill="#5B6676" text-anchor="middle">20</text>
+<text x="632.8" y="376" font-size="20" fill="#5B6676" text-anchor="middle">25</text>
+<text x="750.0" y="376" font-size="20" fill="#5B6676" text-anchor="middle">30</text>
+<text x="410.0" y="394" font-size="20" fill="#5B6676" text-anchor="middle">epoch</text>
+<line x1="703.1" y1="40" x2="703.1" y2="348" stroke="#5B6676" stroke-width="2" stroke-dasharray="7 6"/>
+<polyline points="70.0,296.3 93.4,271.8 116.9,256.2 140.3,244.7 163.8,234.0 187.2,225.6 210.7,218.1 234.1,209.0 257.6,203.8 281.0,196.8 304.5,191.8 327.9,187.4 351.4,176.1 374.8,172.8 398.3,171.2 421.7,167.9 445.2,166.7 468.6,163.3 492.1,163.5 515.5,157.9 539.0,154.6 562.4,153.7 585.9,153.0 609.3,152.2 632.8,150.4 656.2,149.9 679.7,147.1 703.1,146.3 726.6,146.2 750.0,146.1" fill="none" stroke="#A8432E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="70.0,276.1 93.4,272.5 116.9,247.6 140.3,235.0 163.8,235.5 187.2,222.3 210.7,216.0 234.1,213.5 257.6,203.4 281.0,188.8 304.5,190.8 327.9,193.1 351.4,174.7 374.8,171.4 398.3,163.6 421.7,162.9 445.2,155.3 468.6,156.9 492.1,157.7 515.5,146.4 539.0,147.4 562.4,144.9 585.9,145.8 609.3,142.8 632.8,147.3 656.2,146.9 679.7,141.3 703.1,138.0 726.6,140.2 750.0,138.9" fill="none" stroke="#1F6FB8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="760.0" y="145.9" font-size="20" font-weight="600" fill="#14213D">Val</text>
+<text x="760.0" y="169.9" font-size="20" font-weight="600" fill="#14213D">Train</text>
+</svg><svg width="820" height="400" viewBox="0 0 820 400" role="img" aria-label="M2 · CNN sâu — epoch 30: val 79,3%, train 88,7%" style="flex:none; font-family:'Be Vietnam Pro', Arial, sans-serif;">
+<text x="70" y="26" font-size="24" font-weight="700" fill="#14213D">M2 · CNN sâu — epoch 30: val 79,3%, train 88,7%</text>
+<line x1="70" y1="348.0" x2="750" y2="348.0" stroke="#DDD6C8" stroke-width="1.5"/>
+<text x="60" y="355.0" font-size="20" fill="#5B6676" text-anchor="end">0%</text>
+<line x1="70" y1="271.0" x2="750" y2="271.0" stroke="#DDD6C8" stroke-width="1.5"/>
+<text x="60" y="278.0" font-size="20" fill="#5B6676" text-anchor="end">25%</text>
+<line x1="70" y1="194.0" x2="750" y2="194.0" stroke="#DDD6C8" stroke-width="1.5"/>
+<text x="60" y="201.0" font-size="20" fill="#5B6676" text-anchor="end">50%</text>
+<line x1="70" y1="117.0" x2="750" y2="117.0" stroke="#DDD6C8" stroke-width="1.5"/>
+<text x="60" y="124.0" font-size="20" fill="#5B6676" text-anchor="end">75%</text>
+<line x1="70" y1="40.0" x2="750" y2="40.0" stroke="#DDD6C8" stroke-width="1.5"/>
+<text x="60" y="47.0" font-size="20" fill="#5B6676" text-anchor="end">100%</text>
+<text x="70.0" y="376" font-size="20" fill="#5B6676" text-anchor="middle">1</text>
+<text x="163.8" y="376" font-size="20" fill="#5B6676" text-anchor="middle">5</text>
+<text x="281.0" y="376" font-size="20" fill="#5B6676" text-anchor="middle">10</text>
+<text x="398.3" y="376" font-size="20" fill="#5B6676" text-anchor="middle">15</text>
+<text x="515.5" y="376" font-size="20" fill="#5B6676" text-anchor="middle">20</text>
+<text x="632.8" y="376" font-size="20" fill="#5B6676" text-anchor="middle">25</text>
+<text x="750.0" y="376" font-size="20" fill="#5B6676" text-anchor="middle">30</text>
+<text x="410.0" y="394" font-size="20" fill="#5B6676" text-anchor="middle">epoch</text>
+<line x1="750.0" y1="40" x2="750.0" y2="348" stroke="#5B6676" stroke-width="2" stroke-dasharray="7 6"/>
+<polyline points="70.0,305.4 93.4,279.4 116.9,258.2 140.3,239.0 163.8,221.9 187.2,206.3 210.7,194.2 234.1,183.1 257.6,171.6 281.0,162.8 304.5,155.1 327.9,149.2 351.4,142.4 374.8,137.2 398.3,129.5 421.7,127.2 445.2,122.1 468.6,118.8 492.1,104.1 515.5,101.2 539.0,99.4 562.4,96.5 585.9,94.8 609.3,93.7 632.8,89.2 656.2,88.7 679.7,85.7 703.1,78.6 726.6,76.5 750.0,74.9" fill="none" stroke="#A8432E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="70.0,303.0 93.4,273.9 116.9,270.2 140.3,244.9 163.8,228.5 187.2,213.4 210.7,201.8 234.1,192.4 257.6,182.1 281.0,173.1 304.5,160.9 327.9,173.1 351.4,148.2 374.8,143.7 398.3,153.4 421.7,138.0 445.2,145.7 468.6,148.7 492.1,118.9 515.5,119.5 539.0,117.8 562.4,116.4 585.9,117.0 609.3,116.2 632.8,112.2 656.2,114.4 679.7,121.5 703.1,106.6 726.6,107.5 750.0,103.6" fill="none" stroke="#1F6FB8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="760.0" y="81.9" font-size="20" font-weight="600" fill="#14213D">Train</text>
+<text x="760.0" y="110.6" font-size="20" font-weight="600" fill="#14213D">Val</text>
+</svg><svg width="820" height="400" viewBox="0 0 820 400" role="img" aria-label="M3 · CNN sâu + skip — epoch 28: val 82,3%, train 92,3%" style="flex:none; font-family:'Be Vietnam Pro', Arial, sans-serif;">
+<text x="70" y="26" font-size="24" font-weight="700" fill="#14213D">M3 · CNN sâu + skip — epoch 28: val 82,3%, train 92,3%</text>
+<line x1="70" y1="348.0" x2="750" y2="348.0" stroke="#DDD6C8" stroke-width="1.5"/>
+<text x="60" y="355.0" font-size="20" fill="#5B6676" text-anchor="end">0%</text>
+<line x1="70" y1="271.0" x2="750" y2="271.0" stroke="#DDD6C8" stroke-width="1.5"/>
+<text x="60" y="278.0" font-size="20" fill="#5B6676" text-anchor="end">25%</text>
+<line x1="70" y1="194.0" x2="750" y2="194.0" stroke="#DDD6C8" stroke-width="1.5"/>
+<text x="60" y="201.0" font-size="20" fill="#5B6676" text-anchor="end">50%</text>
+<line x1="70" y1="117.0" x2="750" y2="117.0" stroke="#DDD6C8" stroke-width="1.5"/>
+<text x="60" y="124.0" font-size="20" fill="#5B6676" text-anchor="end">75%</text>
+<line x1="70" y1="40.0" x2="750" y2="40.0" stroke="#DDD6C8" stroke-width="1.5"/>
+<text x="60" y="47.0" font-size="20" fill="#5B6676" text-anchor="end">100%</text>
+<text x="70.0" y="376" font-size="20" fill="#5B6676" text-anchor="middle">1</text>
+<text x="163.8" y="376" font-size="20" fill="#5B6676" text-anchor="middle">5</text>
+<text x="281.0" y="376" font-size="20" fill="#5B6676" text-anchor="middle">10</text>
+<text x="398.3" y="376" font-size="20" fill="#5B6676" text-anchor="middle">15</text>
+<text x="515.5" y="376" font-size="20" fill="#5B6676" text-anchor="middle">20</text>
+<text x="632.8" y="376" font-size="20" fill="#5B6676" text-anchor="middle">25</text>
+<text x="750.0" y="376" font-size="20" fill="#5B6676" text-anchor="middle">30</text>
+<text x="410.0" y="394" font-size="20" fill="#5B6676" text-anchor="middle">epoch</text>
+<line x1="703.1" y1="40" x2="703.1" y2="348" stroke="#5B6676" stroke-width="2" stroke-dasharray="7 6"/>
+<polyline points="70.0,285.6 93.4,240.0 116.9,209.7 140.3,188.4 163.8,173.0 187.2,154.8 210.7,144.3 234.1,125.2 257.6,118.5 281.0,115.2 304.5,115.6 327.9,111.8 351.4,107.0 374.8,103.6 398.3,100.2 421.7,97.8 445.2,93.9 468.6,83.3 492.1,81.2 515.5,79.3 539.0,78.5 562.4,71.3 585.9,70.5 609.3,69.9 632.8,68.0 656.2,67.6 679.7,66.5 703.1,63.7 726.6,62.9 750.0,61.6" fill="none" stroke="#A8432E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="70.0,256.3 93.4,247.3 116.9,207.0 140.3,193.2 163.8,176.5 187.2,177.4 210.7,181.0 234.1,135.5 257.6,137.9 281.0,127.2 304.5,129.5 327.9,125.4 351.4,118.2 374.8,116.1 398.3,113.8 421.7,114.5 445.2,116.0 468.6,103.0 492.1,101.2 515.5,104.5 539.0,106.5 562.4,98.0 585.9,97.9 609.3,98.3 632.8,97.0 656.2,97.2 679.7,99.1 703.1,94.6 726.6,95.8 750.0,95.1" fill="none" stroke="#1F6FB8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="760.0" y="68.6" font-size="20" font-weight="600" fill="#14213D">Train</text>
+<text x="760.0" y="102.1" font-size="20" font-weight="600" fill="#14213D">Val</text>
+</svg><svg width="820" height="400" viewBox="0 0 820 400" role="img" aria-label="M4 · CNN nhẹ — epoch 28: val 79,4%, train 94,4%" style="flex:none; font-family:'Be Vietnam Pro', Arial, sans-serif;">
+<text x="70" y="26" font-size="24" font-weight="700" fill="#14213D">M4 · CNN nhẹ — epoch 28: val 79,4%, train 94,4%</text>
+<line x1="70" y1="348.0" x2="750" y2="348.0" stroke="#DDD6C8" stroke-width="1.5"/>
+<text x="60" y="355.0" font-size="20" fill="#5B6676" text-anchor="end">0%</text>
+<line x1="70" y1="271.0" x2="750" y2="271.0" stroke="#DDD6C8" stroke-width="1.5"/>
+<text x="60" y="278.0" font-size="20" fill="#5B6676" text-anchor="end">25%</text>
+<line x1="70" y1="194.0" x2="750" y2="194.0" stroke="#DDD6C8" stroke-width="1.5"/>
+<text x="60" y="201.0" font-size="20" fill="#5B6676" text-anchor="end">50%</text>
+<line x1="70" y1="117.0" x2="750" y2="117.0" stroke="#DDD6C8" stroke-width="1.5"/>
+<text x="60" y="124.0" font-size="20" fill="#5B6676" text-anchor="end">75%</text>
+<line x1="70" y1="40.0" x2="750" y2="40.0" stroke="#DDD6C8" stroke-width="1.5"/>
+<text x="60" y="47.0" font-size="20" fill="#5B6676" text-anchor="end">100%</text>
+<text x="70.0" y="376" font-size="20" fill="#5B6676" text-anchor="middle">1</text>
+<text x="163.8" y="376" font-size="20" fill="#5B6676" text-anchor="middle">5</text>
+<text x="281.0" y="376" font-size="20" fill="#5B6676" text-anchor="middle">10</text>
+<text x="398.3" y="376" font-size="20" fill="#5B6676" text-anchor="middle">15</text>
+<text x="515.5" y="376" font-size="20" fill="#5B6676" text-anchor="middle">20</text>
+<text x="632.8" y="376" font-size="20" fill="#5B6676" text-anchor="middle">25</text>
+<text x="750.0" y="376" font-size="20" fill="#5B6676" text-anchor="middle">30</text>
+<text x="410.0" y="394" font-size="20" fill="#5B6676" text-anchor="middle">epoch</text>
+<line x1="703.1" y1="40" x2="703.1" y2="348" stroke="#5B6676" stroke-width="2" stroke-dasharray="7 6"/>
+<polyline points="70.0,265.7 93.4,210.2 116.9,181.8 140.3,161.3 163.8,147.5 187.2,138.1 210.7,128.9 234.1,121.0 257.6,116.4 281.0,111.3 304.5,108.4 327.9,103.8 351.4,99.4 374.8,97.9 398.3,94.6 421.7,92.2 445.2,89.5 468.6,78.0 492.1,75.1 515.5,72.5 539.0,71.8 562.4,70.5 585.9,64.3 609.3,63.3 632.8,62.2 656.2,60.6 679.7,58.4 703.1,57.3 726.6,57.7 750.0,57.2" fill="none" stroke="#A8432E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="70.0,222.5 93.4,202.3 116.9,173.0 140.3,165.6 163.8,151.9 187.2,145.4 210.7,136.1 234.1,141.2 257.6,127.5 281.0,126.8 304.5,128.8 327.9,123.9 351.4,123.0 374.8,116.6 398.3,116.2 421.7,116.4 445.2,119.1 468.6,108.6 492.1,109.3 515.5,108.4 539.0,108.6 562.4,109.4 585.9,104.9 609.3,104.4 632.8,105.6 656.2,106.2 679.7,104.9 703.1,103.4 726.6,105.3 750.0,104.9" fill="none" stroke="#1F6FB8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="760.0" y="64.2" font-size="20" font-weight="600" fill="#14213D">Train</text>
+<text x="760.0" y="111.9" font-size="20" font-weight="600" fill="#14213D">Val</text>
+</svg></div>
+<aside>Phần 3 · Tinh chỉnh · khoảng 50 giây.
 
-Lời nói: “Đây là biểu đồ accuracy train và validation theo từng epoch cho cả 11 run; vạch đứt là epoch có val tốt nhất, cũng là checkpoint được giữ. Các mạng pretrained hội tụ rất nhanh: sau 2 epoch val đã khoảng 81–84%, train tiến tới 99% còn val dừng quanh 88–89%. CNN tự xây thì ngược lại, train và val đi sát nhau và chỉ đạt khoảng 61%: đây là underfit, mạng quá nhỏ. T2 train ResNet-50 từ đầu vẫn đang tăng ở epoch 12. T1 chỉ học lớp cuối nên dừng sớm ở 73% val.”
+Lời nói: “Đây là learning curve của 4 mạng, đỏ cam là train, xanh là validation, vạch đứt là epoch tốt nhất. M1 có train nằm dưới val suốt quá trình, tức là underfit. Từ M2 trở đi, train vượt val: mạng đã đủ sức chứa. Khoảng cách train trừ val ở epoch tốt nhất tăng dần: M2 9,3, M3 10,0, M4 15,0 điểm. M3 lên nhanh nhất trong nhóm mạng sâu nhờ skip connection.”
 
 Câu hỏi có thể gặp:
-• Overfit không? → Có khoảng cách train–val khoảng 10 điểm, nhưng val không giảm theo thời gian, nên chưa phải overfit gây hại; checkpoint chọn theo val nên luôn lấy điểm tốt nhất.
-• Vì sao val của E1 có lúc cao hơn train? → Train đo trên ảnh đã augmentation và label smoothing, khó hơn ảnh val đã center-crop.
-• Sao không train T2 lâu hơn? → Để giữ đúng một yếu tố thay đổi so với C1, T2 dùng cùng 12 epoch. Kết luận vẫn đúng: với cùng ngân sách, pretrained hơn 22 điểm.
+• Có overfit không? → Có bắt đầu: train cao hơn val 9–15 điểm. Nhưng val vẫn tăng hoặc đứng yên chứ không giảm, nên checkpoint theo val vẫn là điểm tốt nhất.
+• Vì sao các đường có bậc nhảy? → Mỗi lần ReduceLROnPlateau giảm lr một nửa, cả train và val nhảy lên.
 
-Nguồn: colab/results/_slides/learning_curves_grid.png (sinh từ history.csv của từng run bởi colab/tools/slide_assets.py). E1 best_epoch 14, val 61,21%; T1 train 77,5%, val 72,89%; T2 val 67,00%.</aside>
+Nguồn: colab/results/M1_cnn … M4_cnn_light/history.csv.</aside>
 </section>

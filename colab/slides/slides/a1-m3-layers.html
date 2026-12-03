@@ -1,0 +1,16 @@
+<section id="a1-m3-layers" class="alt">
+<p class="eyebrow">Phụ lục A1 · M3 từng stage</p>
+<h2 class="title" style="font-size:48px;">M3: 4.905.758 tham số, 3,39 G MACs</h2>
+<table class="t">
+<tr class="hd"><th style="width:12%">Stage</th><th style="width:33%">Vào → Ra</th><th style="width:30%">Thành phần</th><th style="width:13%; text-align:right">Tham số</th><th style="width:12%; text-align:right">MACs</th></tr>
+<tr><td>Stage 1</td><td class="mono" style="font-size:22px">3×224×224 → 32×224×224</td><td>conv 3×3 ×2 + BN; skip 1×1 + BN</td><td style="text-align:right">10.368</td><td style="text-align:right">511 M</td></tr>
+<tr><td>Stage 2</td><td class="mono" style="font-size:22px">32×112×112 → 64×112×112</td><td>conv 3×3 ×2 + BN; skip 1×1 + BN</td><td style="text-align:right">57.728</td><td style="text-align:right">719 M</td></tr>
+<tr><td>Stage 3</td><td class="mono" style="font-size:22px">64×56×56 → 128×56×56</td><td>conv 3×3 ×2 + BN; skip 1×1 + BN</td><td style="text-align:right">230.144</td><td style="text-align:right">719 M</td></tr>
+<tr><td>Stage 4</td><td class="mono" style="font-size:22px">128×28×28 → 256×28×28</td><td>conv 3×3 ×2 + BN; skip 1×1 + BN</td><td style="text-align:right">919.040</td><td style="text-align:right">719 M</td></tr>
+<tr><td>Stage 5</td><td class="mono" style="font-size:22px">256×14×14 → 512×14×14</td><td>conv 3×3 ×2 + BN; skip 1×1 + BN</td><td style="text-align:right">3.673.088</td><td style="text-align:right">719 M</td></tr>
+<tr><td>Head</td><td class="mono" style="font-size:22px">512×14×14 → 30</td><td>GAP · Dropout 0,3 · Linear</td><td style="text-align:right">15.390</td><td style="text-align:right">15.360</td></tr>
+</table>
+<p class="body">Skip dùng conv 1×1 ở cả 5 stage vì stage nào cũng đổi số kênh (3→32→64→…→512). Phép cộng và ReLU sau cộng không có tham số.</p>
+<p class="src">Nguồn: colab/scratch_models.py (ResidualCNN) · đếm trên model thật</p>
+<aside>Phụ lục, mở khi được hỏi về cấu trúc chi tiết của M3.</aside>
+</section>

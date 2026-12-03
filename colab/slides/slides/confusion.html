@@ -1,0 +1,26 @@
+<section id="confusion" class="alt" style="gap:18px;">
+<p class="eyebrow">19 · Confusion matrix (M3 · test)</p>
+<h2 class="title" style="font-size:48px;">Nhầm lẫn dồn vào vài cặp món trông giống nhau</h2>
+<div class="row" style="gap:32px; align-items:flex-start;">
+<img class="fig" src="/_blob/c09e8574824373023447c46adc30e85c" alt="Confusion matrix 30×30 của M3 trên tập test: đường chéo đậm, vài ô ngoài đường chéo sáng hơn ở các cặp bánh tét–bánh chưng, bánh canh–hủ tiếu, bún bò Huế–phở" style="width:960px; height:768px;">
+<div class="col grow" style="gap:16px;">
+<p class="strong">7 cặp nhầm nhiều nhất (thật → đoán)</p>
+<table class="t-small">
+<tr class="hd"><th style="width:42%">Thật</th><th style="width:42%">Đoán</th><th style="width:16%; text-align:right">Ảnh</th></tr>
+<tr><td>Bánh tét</td><td>→ Bánh chưng</td><td style="text-align:right">24</td></tr>
+<tr><td>Bánh canh</td><td>→ Hủ tiếu</td><td style="text-align:right">18</td></tr>
+<tr><td>Bún bò Huế</td><td>→ Phở</td><td style="text-align:right">13</td></tr>
+<tr><td>Phở</td><td>→ Bún bò Huế</td><td style="text-align:right">12</td></tr>
+<tr><td>Bún riêu</td><td>→ Bún bò Huế</td><td style="text-align:right">12</td></tr>
+<tr><td>Bánh canh</td><td>→ Bún bò Huế</td><td style="text-align:right">11</td></tr>
+<tr><td>Bánh khọt</td><td>→ Bánh xèo</td><td style="text-align:right">10</td></tr>
+</table>
+<div class="card" style="padding:16px 20px; flex:none;"><p class="small">Đúng 3.044/3.746 ảnh. Các cặp nhầm là món gói lá (bánh tét, bánh chưng), món nước có sợi (bánh canh, hủ tiếu, bún bò Huế, phở, bún riêu) và bánh khọt–bánh xèo.</p></div>
+</div>
+</div>
+<aside>Phần 4 · Kết quả tốt nhất · khoảng 40 giây.
+
+Lời nói: “Confusion matrix của M3: hàng là nhãn thật, cột là nhãn đoán. Đường chéo đậm là đoán đúng. Nhầm lẫn không rải đều mà dồn vào vài cặp: bánh tét bị đoán là bánh chưng 24 lần, bánh canh thành hủ tiếu 18 lần, và nhóm bún bò Huế, phở, bún riêu nhầm qua lại. Đây là những món mà chính người nhìn ảnh cũng dễ nhầm.”
+
+Nguồn: colab/results/M3_cnn_res/metrics.json (confusion_matrix), confusion_matrix.png.</aside>
+</section>
