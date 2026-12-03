@@ -1,0 +1,21 @@
+{
+  "base_exp": "M3",
+  "run_id": "M3_cnn_res",
+  "config": {
+    "run_id": "M3_cnn_res",
+    "arch": "cnn_res",
+    "pretrained": false,
+    "freeze_backbone": false,
+    "augment": true,
+    "lr": 0.001,
+    "label_smoothing": 0.05,
+    "epochs": 30,
+    "batch_size": 32,
+    "patience": 6,
+    "seed": 42,
+    "optimizer": "adamw",
+    "use_bn": true,
+    "activation": "relu"
+  },
+  "best_val_accuracy": 0.8226627377444414
+}

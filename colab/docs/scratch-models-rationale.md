@@ -101,4 +101,30 @@ Kết quả:
 
 ## Kết quả
 
-*Điền sau khi bạn chạy xong notebook `04_scratch`. Số lấy từ `runs/_scratch/comparison.csv`.*
+Số lấy từ `colab/results/_scratch/comparison.csv` và `history.csv` của từng run. Mọi run chạy trên Mac M4, seed 42, tối đa 30 epoch.
+
+| Run | Val | Test | Macro-F1 | Train − val (epoch tốt nhất) | Epoch đầu tiên val ≥ 70% | Epoch tốt nhất |
+|---|---|---|---|---|---|---|
+| M1 · CNN cơ bản | 68,2% | 69,4% | 0,687 | −2,7 | không đạt | 28 |
+| M2 · CNN sâu | 79,3% | 78,8% | 0,783 | +9,3 | 19 | 30 |
+| **M3 · CNN sâu + skip** | **82,3%** | **81,3%** | **0,810** | +10,0 | 10 | 28 |
+| M4 · CNN nhẹ | 79,4% | 79,4% | 0,792 | +15,0 | 9 | 28 |
+| A1 · M3 bỏ BN | 66,5% | 66,0% | 0,654 | +20,9 | không đạt | 28 |
+| A2 · M3 dùng SGD | 81,7% | 81,2% | 0,806 | +7,3 | 13 | 29 |
+| A3 · M3 dùng GELU | 82,6% | 82,1% | 0,817 | +11,4 | 11 | 28 |
+
+Đọc kết quả:
+
+- **M1 → M2, +11,1 điểm val.** Đây là bước tăng lớn nhất. M1 vẫn underfit (train thấp hơn val), còn M2 đã có train cao hơn val 9 điểm, nghĩa là mạng đã đủ sức chứa. M2 đạt tốt nhất ở epoch 30 và lr mới giảm 2 lần, nên có thể chưa hội tụ hẳn.
+- **M2 → M3, skip connection: hội tụ nhanh gấp đôi.** Val đạt 70% ở epoch 10 thay vì 19, kết quả cuối +2,9 điểm. Một phần của 2,9 điểm có thể do M2 chưa train xong, nên kết luận chắc chắn là về tốc độ hội tụ.
+- **M3 → M4, ít hơn 6,7 lần tham số: −2,9 điểm**, ngang với M2.
+  - MACs ít hơn 6,2 lần, nhưng tốc độ suy luận trên GPU M4 chỉ nhanh hơn khoảng 1,3 lần (546 so với 414 ảnh/giây), vì depthwise conv không tận dụng GPU tốt.
+  - M4 còn có thêm BN + ReLU giữa conv depthwise và pointwise. Đây là thiết kế chuẩn, nhưng là khác biệt thứ hai so với M3.
+- **A1, bỏ BatchNorm: −15,8 điểm.** Yếu tố quan trọng nhất. Train − val tăng lên +21 điểm, tức là tổng quát hoá cũng kém đi.
+- **A2 (SGD, −0,5) và A3 (GELU, +0,3) nằm trong sai số.**
+  - Với 3.746 ảnh test và accuracy khoảng 0,8, khoảng tin cậy 95% là ±1,96·√(0,8·0,2/3.746) ≈ ±1,3 điểm. Mỗi cấu hình chỉ chạy 1 seed.
+  - AdamW được giữ vì không phải dò lr, chứ không phải vì accuracy cao hơn.
+  - ReLU được giữ vì đơn giản hơn GELU và cho kết quả ngang.
+- **Mô hình cuối: M3.** Nhóm chọn M3, mạng của bậc thang thiết kế. A3 có val cao hơn 0,3 điểm, nằm trong sai số.
+- **Lớp yếu nhất ở mọi mạng:** bánh canh (F1 0,61 ở M3), bánh chưng, hủ tiếu. Lớp tốt nhất: bún đậu mắm tôm (0,96), bánh mì (0,94).
+- **M1L** (M1 với ngân sách 60 epoch) trả lời câu "train thêm thì M1 lên được bao nhiêu". *Điền sau khi chạy.*
