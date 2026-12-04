@@ -1,0 +1,27 @@
+<section id="m2-result" style="gap:20px;">
+<p class="eyebrow">12 · Tinh chỉnh 1 · Kết quả M2 và điểm yếu</p>
+<h2 class="title" style="font-size:46px;">M2 hết underfit (+11,2 điểm) nhưng học chậm và chưa hội tụ</h2>
+<div class="row" style="gap:28px; align-items:flex-start;">
+<div class="col" style="width:1080px; gap:14px;">
+<img class="fig" src="/_blob/ba09fc3eb0bb6b82aa68bbb4b067aea9" alt="Learning curve gốc do notebook lưu cho M2_cnn_deep: accuracy và loss của train, validation theo epoch" style="width:1080px; height:393px;">
+<p class="small" style="margin-top:-8px;">Hình gốc do notebook lưu khi train: colab/results/M2_cnn_deep/learning_curves.png (xanh: train, cam: validation)</p>
+<table class="t-small">
+<tr class="hd"><th style="width:30%">Run</th><th style="width:14%; text-align:right">Epoch tốt nhất</th><th style="width:14%; text-align:right">Train</th><th style="width:14%; text-align:right">Val</th><th style="width:14%; text-align:right">Test</th><th style="width:14%; text-align:right">Macro-F1</th></tr>
+<tr><td>M1</td><td style="text-align:right">28</td><td style="text-align:right">65,5%</td><td style="text-align:right">68,2%</td><td style="text-align:right">69,4%</td><td style="text-align:right">0,687</td></tr>
+<tr class="pick"><td>M2 · CNN sâu</td><td style="text-align:right">30</td><td style="text-align:right">88,7%</td><td style="text-align:right">79,3%</td><td style="text-align:right">78,8%</td><td style="text-align:right">0,783</td></tr>
+</table>
+</div>
+<div class="col grow" style="gap:12px;">
+<div class="card" style="padding:14px 20px; gap:4px; flex:none;"><p class="card-tag">Đã sửa</p><p class="small">Train 88,7% &gt; val 79,3%: mạng đã đủ sức chứa. Val +11,2 điểm so với M1.</p></div><div class="card" style="padding:14px 20px; gap:4px; flex:none; border-color:#A8432E;"><p class="card-tag" style="color:#A8432E;">Điểm yếu ①: học chậm</p><p class="small">Val chỉ đạt 70% ở epoch 19; tốt nhất ở đúng epoch cuối (30), đường val vẫn đang đi lên.</p></div><div class="card" style="padding:14px 20px; gap:4px; flex:none; border-color:#A8432E;"><p class="card-tag" style="color:#A8432E;">Điểm yếu ②: val dao động</p><p class="small">epoch 12: 61% → 57%, epoch 15: 66% → 63%, epoch 17: 68% → 66%. Gradient phải đi ngược qua 10 conv nối tiếp mới tới các stage đầu.</p></div>
+<div class="card-dark" style="padding:14px 20px; gap:4px;"><p class="strong" style="color:#F2A65A;">→ M3: thêm skip connection</p><p class="small" style="color:#C9D3E3;">Cho gradient một đường đi thẳng để mạng sâu học nhanh hơn.</p></div>
+</div>
+</div>
+<aside>Phần 3 · Tinh chỉnh · khoảng 50 giây.
+
+Lời nói: “Kết quả M2: val 79,3%, tăng 11,2 điểm so với M1, và lần này đường train đã vượt lên trên đường val, tức là mạng đủ sức chứa. Nhưng nhìn learning curve thấy hai điểm yếu. Một là học chậm: phải tới epoch 19 val mới đạt 70%, và điểm tốt nhất rơi đúng epoch cuối, đường val vẫn đang đi lên. Hai là val dao động mạnh giữa chừng. Mạng có 10 conv nối tiếp, gradient phải đi ngược qua cả 10 lớp mới tới stage đầu, nên các lớp đầu học chậm. Nhóm tìm hiểu và thấy vấn đề này được giải quyết bằng skip connection trong bài ResNet (He et al. 2015). Đó là M3.”
+
+Câu hỏi có thể gặp:
+• Sao không train M2 lâu hơn? → Có thể tăng thêm chút, nhưng mọi mạng giữ cùng giới hạn 30 epoch để so sánh công bằng; học chậm chính là điểm yếu cần sửa.
+
+Nguồn: M2_cnn_deep/history.csv, metrics.json, learning_curves.png.</aside>
+</section>

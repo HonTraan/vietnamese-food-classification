@@ -1,0 +1,27 @@
+<section id="m4-result" style="gap:20px;">
+<p class="eyebrow">16 · Tinh chỉnh 3 · Kết quả M4 và chốt mô hình</p>
+<h2 class="title" style="font-size:46px;">M4 nhẹ hơn 6,7 lần nhưng mất 2,8 điểm: nhóm chốt M3</h2>
+<div class="row" style="gap:28px; align-items:flex-start;">
+<div class="col" style="width:1080px; gap:14px;">
+<img class="fig" src="/_blob/c1104b06fc6aa45f510d19e25da94c93" alt="Learning curve gốc do notebook lưu cho M4_cnn_light: accuracy và loss của train, validation theo epoch" style="width:1080px; height:393px;">
+<p class="small" style="margin-top:-8px;">Hình gốc do notebook lưu khi train: colab/results/M4_cnn_light/learning_curves.png (xanh: train, cam: validation)</p>
+<table class="t-small">
+<tr class="hd"><th style="width:30%">Run</th><th style="width:14%; text-align:right">Epoch tốt nhất</th><th style="width:14%; text-align:right">Train</th><th style="width:14%; text-align:right">Val</th><th style="width:14%; text-align:right">Test</th><th style="width:14%; text-align:right">Macro-F1</th></tr>
+<tr class="pick"><td>M3</td><td style="text-align:right">28</td><td style="text-align:right">92,3%</td><td style="text-align:right">82,3%</td><td style="text-align:right">81,3%</td><td style="text-align:right">0,810</td></tr>
+<tr><td>M4 · CNN nhẹ</td><td style="text-align:right">28</td><td style="text-align:right">94,4%</td><td style="text-align:right">79,4%</td><td style="text-align:right">79,4%</td><td style="text-align:right">0,792</td></tr>
+</table>
+</div>
+<div class="col grow" style="gap:12px;">
+<div class="card" style="padding:14px 20px; gap:4px; flex:none;"><p class="card-tag">Đã sửa</p><p class="small">Tham số ÷6,7, MACs ÷6,2; CPU 5,7 ms/ảnh so với 8,5 ms.</p></div><div class="card" style="padding:14px 20px; gap:4px; flex:none; border-color:#A8432E;"><p class="card-tag" style="color:#A8432E;">Điểm yếu ①: kém chính xác hơn</p><p class="small">Val 79,4% (−2,8 điểm so với M3), ngang M2.</p></div><div class="card" style="padding:14px 20px; gap:4px; flex:none; border-color:#A8432E;"><p class="card-tag" style="color:#A8432E;">Điểm yếu ②: vẫn overfit</p><p class="small">Train 94,4%, val 79,4%: chênh 15,0 điểm. Bớt tham số không chữa được overfit. GPU chỉ nhanh hơn 1,3 lần.</p></div>
+<div class="card-dark" style="padding:14px 20px; gap:4px;"><p class="strong" style="color:#F2A65A;">→ Chốt M3 để demo</p><p class="small" style="color:#C9D3E3;">Accuracy cao nhất; tốc độ của M3 vẫn đủ cho demo trên máy.</p></div>
+</div>
+</div>
+<aside>Phần 3 · Tinh chỉnh · khoảng 50 giây.
+
+Lời nói: “Kết quả M4: tham số giảm 6,7 lần, phép tính giảm 6,2 lần, chạy trên CPU nhanh hơn. Nhưng val chỉ 79,4%, mất 2,8 điểm so với M3. Khoảng cách train–val còn lớn hơn, 15,0 điểm, nên bớt tham số không phải cách chữa overfit. Trên GPU, M4 chỉ nhanh hơn 1,3 lần, vì depthwise conv không tận dụng GPU tốt. Với bài toán này độ chính xác quan trọng hơn, và M3 vẫn chạy đủ nhanh, nên nhóm chốt M3 làm mô hình cuối và đem demo.”
+
+Câu hỏi có thể gặp:
+• Vậy chữa overfit của M3 bằng gì? → Hướng tiếp theo: augmentation mạnh hơn, dropout hoặc weight decay lớn hơn, thêm dữ liệu cho các lớp dễ nhầm.
+
+Nguồn: M4_cnn_light/history.csv, metrics.json, learning_curves.png.</aside>
+</section>

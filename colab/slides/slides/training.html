@@ -14,12 +14,12 @@
 <tr><td>Phần cứng</td><td>Mac M4 Pro, GPU mps, fp32, seed 42</td><td>Mọi run cùng máy nên so được cả accuracy lẫn tốc độ</td></tr>
 </table>
 <p class="src">Nguồn: colab/experiments.py (SCRATCH_RECIPE) · colab/train_arch.py · colab/docs/scratch-models-rationale.md</p>
-<aside>Phần 2 · Xây dựng mạng CNN · khoảng 50 giây.
+<aside>Phần 3 · Tinh chỉnh · khoảng 50 giây.
 
 Lời nói: “Cả 4 mạng dùng chung một công thức train, nên khác biệt kết quả chỉ đến từ kiến trúc. Optimizer AdamW với learning rate 1e-3, giảm một nửa mỗi khi val ngừng tăng. Loss cross-entropy có label smoothing 0,05, vì dữ liệu có ảnh gán nhãn nhiễu. Batch 32, tối đa 30 epoch, dừng sớm nếu 6 epoch liền val không tăng, và giữ checkpoint có val cao nhất.”
 
 Câu hỏi có thể gặp:
 • Công thức cập nhật của Adam? → m = β₁m + (1−β₁)g, v = β₂v + (1−β₂)g², w −= lr·m̂/(√v̂ + ε); AdamW trừ thêm lr·λ·w riêng.
 • Label smoothing tính thế nào? → Nhãn mục tiêu = 0,95 cho lớp đúng, 0,05/30 chia đều cho mọi lớp (PyTorch cộng phần đều vào cả lớp đúng).
-• Early stopping có kích hoạt không? → Không run nào dừng sớm: mọi run đạt tốt nhất ở epoch 28–30, sát giới hạn 30.</aside>
+• Early stopping có kích hoạt không? → Với 4 mạng chính thì không: mọi run đạt tốt nhất ở epoch 28–30. Riêng M1L (giới hạn 60) tự dừng ở epoch 45.</aside>
 </section>

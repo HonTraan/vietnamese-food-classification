@@ -2,7 +2,7 @@
 <p class="eyebrow">6 · Phương pháp: bậc thang 4 mạng</p>
 <h2 class="title">Bắt đầu từ M1, tinh chỉnh kiến trúc từng bước</h2>
 <div class="row" style="align-items:stretch; gap:20px;">
-<div class="card"><p class="card-tag">M1 · CNN cơ bản</p><h3 class="card-title">4 block, 0,40 M</h3><p class="small">Mốc ban đầu. Vùng nhìn chỉ 38 px.</p></div>
+<div class="card"><p class="card-tag">M1 · CNN cơ bản</p><h3 class="card-title">4 stage, 0,40 M</h3><p class="small">Mốc ban đầu. Vùng nhìn chỉ 38 px.</p></div>
 <p class="arrow" style="align-self:center; padding:0;">→</p>
 <div class="card"><p class="card-tag">M2 · CNN sâu</p><h3 class="card-title">5 stage × 2 conv</h3><p class="small">Sửa underfit: sâu và rộng hơn, vùng nhìn 140 px.</p></div>
 <p class="arrow" style="align-self:center; padding:0;">→</p>
@@ -26,6 +26,6 @@
 Lời nói: “Cách nhóm xây mạng là một bậc thang. Bắt đầu từ một CNN cơ bản M1. Kết quả của M1 cho thấy mạng underfit, nên M2 được thiết kế để tăng sức chứa. Sau đó là hai bước tinh chỉnh kiến trúc nữa: M3 thêm skip connection để mạng sâu học nhanh hơn, M4 thử thu nhỏ mạng bằng depthwise separable conv. Vì hai mạng liền nhau chỉ khác một yếu tố, chênh lệch kết quả giữa chúng được giải thích bằng đúng yếu tố đó. Cả 4 mạng dùng chung một công thức train, cùng split, cùng seed và cùng chạy trên Mac M4.”
 
 Câu hỏi có thể gặp:
-• Có dùng code mạng có sẵn không? → Không. Mọi block (conv-BN-ReLU, khối residual, khối depthwise separable) do nhóm tự viết trong colab/scratch_models.py; ý tưởng skip connection và depthwise separable lấy từ bài báo của He et al. 2015 và Howard et al. 2017, còn số tầng, số kênh, vị trí pool là của nhóm.
+• Có dùng code mạng có sẵn không? → Không. Mọi thành phần (conv-BN-ReLU, nhánh skip, conv depthwise separable) do nhóm tự viết trong colab/scratch_models.py; ý tưởng skip connection và depthwise separable lấy từ bài báo của He et al. 2015 và Howard et al. 2017, còn số tầng, số kênh, vị trí pool là của nhóm.
 • Vì sao không thử ngẫu nhiên nhiều kiến trúc? → Khi hai mạng khác nhau nhiều yếu tố một lúc thì không biết yếu tố nào làm kết quả thay đổi.</aside>
 </section>

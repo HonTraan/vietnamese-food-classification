@@ -1,106 +1,21 @@
-<section id="curves-loss" style="gap:14px;">
-<div class="row" style="align-items:baseline; gap:24px;"><p class="eyebrow">16 · Learning curve (loss)</p><p class="small"><span style="color:#A8432E; font-weight:600;">━ Train</span> &nbsp; <span style="color:#1F6FB8; font-weight:600;">━ Validation</span> &nbsp; ┆ epoch tốt nhất</p></div>
-<h2 class="title" style="font-size:44px;">Loss giảm đều; val loss của M2–M4 chững lại khi train loss còn giảm</h2>
-<div style="display:grid; grid-template-columns:820px 820px; gap:16px 24px;"><svg width="820" height="400" viewBox="0 0 820 400" role="img" aria-label="M1 · CNN cơ bản — epoch 28: val loss 1,43, train 1,49" style="flex:none; font-family:'Be Vietnam Pro', Arial, sans-serif;">
-<text x="70" y="26" font-size="24" font-weight="700" fill="#14213D">M1 · CNN cơ bản — epoch 28: val loss 1,43, train 1,49</text>
-<line x1="70" y1="348.0" x2="750" y2="348.0" stroke="#DDD6C8" stroke-width="1.5"/>
-<text x="60" y="355.0" font-size="20" fill="#5B6676" text-anchor="end">0</text>
-<line x1="70" y1="260.0" x2="750" y2="260.0" stroke="#DDD6C8" stroke-width="1.5"/>
-<text x="60" y="267.0" font-size="20" fill="#5B6676" text-anchor="end">1</text>
-<line x1="70" y1="172.0" x2="750" y2="172.0" stroke="#DDD6C8" stroke-width="1.5"/>
-<text x="60" y="179.0" font-size="20" fill="#5B6676" text-anchor="end">2</text>
-<line x1="70" y1="84.0" x2="750" y2="84.0" stroke="#DDD6C8" stroke-width="1.5"/>
-<text x="60" y="91.0" font-size="20" fill="#5B6676" text-anchor="end">3</text>
-<text x="70.0" y="376" font-size="20" fill="#5B6676" text-anchor="middle">1</text>
-<text x="163.8" y="376" font-size="20" fill="#5B6676" text-anchor="middle">5</text>
-<text x="281.0" y="376" font-size="20" fill="#5B6676" text-anchor="middle">10</text>
-<text x="398.3" y="376" font-size="20" fill="#5B6676" text-anchor="middle">15</text>
-<text x="515.5" y="376" font-size="20" fill="#5B6676" text-anchor="middle">20</text>
-<text x="632.8" y="376" font-size="20" fill="#5B6676" text-anchor="middle">25</text>
-<text x="750.0" y="376" font-size="20" fill="#5B6676" text-anchor="middle">30</text>
-<text x="410.0" y="394" font-size="20" fill="#5B6676" text-anchor="middle">epoch</text>
-<line x1="703.1" y1="40" x2="703.1" y2="348" stroke="#5B6676" stroke-width="2" stroke-dasharray="7 6"/>
-<polyline points="70.0,83.0 93.4,106.5 116.9,120.3 140.3,132.7 163.8,141.8 187.2,149.8 210.7,157.9 234.1,164.0 257.6,169.6 281.0,175.1 304.5,178.3 327.9,182.8 351.4,192.1 374.8,194.4 398.3,197.3 421.7,198.6 445.2,200.9 468.6,202.3 492.1,203.4 515.5,207.4 539.0,209.2 562.4,210.7 585.9,211.6 609.3,212.4 632.8,212.8 656.2,213.5 679.7,215.3 703.1,217.1 726.6,216.6 750.0,217.5" fill="none" stroke="#A8432E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="70.0,102.7 93.4,107.5 116.9,131.1 140.3,141.4 163.8,142.5 187.2,150.0 210.7,157.1 234.1,160.7 257.6,165.5 281.0,179.9 304.5,178.1 327.9,171.5 351.4,193.4 374.8,196.1 398.3,199.9 421.7,199.3 445.2,204.9 468.6,204.9 492.1,201.7 515.5,213.4 539.0,212.4 562.4,215.5 585.9,214.7 609.3,217.4 632.8,214.0 656.2,213.4 679.7,219.3 703.1,221.7 726.6,220.4 750.0,220.5" fill="none" stroke="#1F6FB8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="760.0" y="224.5" font-size="20" font-weight="600" fill="#14213D">Train</text>
-<text x="760.0" y="248.5" font-size="20" font-weight="600" fill="#14213D">Val</text>
-</svg><svg width="820" height="400" viewBox="0 0 820 400" role="img" aria-label="M2 · CNN sâu — epoch 30: val loss 1,09, train 0,80" style="flex:none; font-family:'Be Vietnam Pro', Arial, sans-serif;">
-<text x="70" y="26" font-size="24" font-weight="700" fill="#14213D">M2 · CNN sâu — epoch 30: val loss 1,09, train 0,80</text>
-<line x1="70" y1="348.0" x2="750" y2="348.0" stroke="#DDD6C8" stroke-width="1.5"/>
-<text x="60" y="355.0" font-size="20" fill="#5B6676" text-anchor="end">0</text>
-<line x1="70" y1="260.0" x2="750" y2="260.0" stroke="#DDD6C8" stroke-width="1.5"/>
-<text x="60" y="267.0" font-size="20" fill="#5B6676" text-anchor="end">1</text>
-<line x1="70" y1="172.0" x2="750" y2="172.0" stroke="#DDD6C8" stroke-width="1.5"/>
-<text x="60" y="179.0" font-size="20" fill="#5B6676" text-anchor="end">2</text>
-<line x1="70" y1="84.0" x2="750" y2="84.0" stroke="#DDD6C8" stroke-width="1.5"/>
-<text x="60" y="91.0" font-size="20" fill="#5B6676" text-anchor="end">3</text>
-<text x="70.0" y="376" font-size="20" fill="#5B6676" text-anchor="middle">1</text>
-<text x="163.8" y="376" font-size="20" fill="#5B6676" text-anchor="middle">5</text>
-<text x="281.0" y="376" font-size="20" fill="#5B6676" text-anchor="middle">10</text>
-<text x="398.3" y="376" font-size="20" fill="#5B6676" text-anchor="middle">15</text>
-<text x="515.5" y="376" font-size="20" fill="#5B6676" text-anchor="middle">20</text>
-<text x="632.8" y="376" font-size="20" fill="#5B6676" text-anchor="middle">25</text>
-<text x="750.0" y="376" font-size="20" fill="#5B6676" text-anchor="middle">30</text>
-<text x="410.0" y="394" font-size="20" fill="#5B6676" text-anchor="middle">epoch</text>
-<line x1="750.0" y1="40" x2="750.0" y2="348" stroke="#5B6676" stroke-width="2" stroke-dasharray="7 6"/>
-<polyline points="70.0,73.6 93.4,100.6 116.9,121.1 140.3,139.1 163.8,154.0 187.2,168.5 210.7,179.7 234.1,189.3 257.6,199.3 281.0,205.9 304.5,213.3 327.9,218.4 351.4,224.7 374.8,228.0 398.3,233.3 421.7,236.1 445.2,240.8 468.6,243.7 492.1,254.2 515.5,257.7 539.0,259.1 562.4,261.1 585.9,262.4 609.3,264.0 632.8,266.8 656.2,267.0 679.7,269.7 703.1,274.7 726.6,276.4 750.0,277.3" fill="none" stroke="#A8432E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="70.0,72.7 93.4,101.8 116.9,101.6 140.3,132.1 163.8,148.8 187.2,155.4 210.7,171.4 234.1,179.7 257.6,185.3 281.0,196.9 304.5,207.9 327.9,191.5 351.4,214.7 374.8,219.3 398.3,211.9 421.7,225.1 445.2,214.8 468.6,211.5 492.1,240.0 515.5,242.3 539.0,241.4 562.4,242.6 585.9,243.2 609.3,242.5 632.8,245.4 656.2,242.1 679.7,239.2 703.1,251.0 726.6,250.6 750.0,252.5" fill="none" stroke="#1F6FB8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="760.0" y="259.5" font-size="20" font-weight="600" fill="#14213D">Val</text>
-<text x="760.0" y="284.3" font-size="20" font-weight="600" fill="#14213D">Train</text>
-</svg><svg width="820" height="400" viewBox="0 0 820 400" role="img" aria-label="M3 · CNN sâu + skip — epoch 28: val loss 1,01, train 0,71" style="flex:none; font-family:'Be Vietnam Pro', Arial, sans-serif;">
-<text x="70" y="26" font-size="24" font-weight="700" fill="#14213D">M3 · CNN sâu + skip — epoch 28: val loss 1,01, train 0,71</text>
-<line x1="70" y1="348.0" x2="750" y2="348.0" stroke="#DDD6C8" stroke-width="1.5"/>
-<text x="60" y="355.0" font-size="20" fill="#5B6676" text-anchor="end">0</text>
-<line x1="70" y1="260.0" x2="750" y2="260.0" stroke="#DDD6C8" stroke-width="1.5"/>
-<text x="60" y="267.0" font-size="20" fill="#5B6676" text-anchor="end">1</text>
-<line x1="70" y1="172.0" x2="750" y2="172.0" stroke="#DDD6C8" stroke-width="1.5"/>
-<text x="60" y="179.0" font-size="20" fill="#5B6676" text-anchor="end">2</text>
-<line x1="70" y1="84.0" x2="750" y2="84.0" stroke="#DDD6C8" stroke-width="1.5"/>
-<text x="60" y="91.0" font-size="20" fill="#5B6676" text-anchor="end">3</text>
-<text x="70.0" y="376" font-size="20" fill="#5B6676" text-anchor="middle">1</text>
-<text x="163.8" y="376" font-size="20" fill="#5B6676" text-anchor="middle">5</text>
-<text x="281.0" y="376" font-size="20" fill="#5B6676" text-anchor="middle">10</text>
-<text x="398.3" y="376" font-size="20" fill="#5B6676" text-anchor="middle">15</text>
-<text x="515.5" y="376" font-size="20" fill="#5B6676" text-anchor="middle">20</text>
-<text x="632.8" y="376" font-size="20" fill="#5B6676" text-anchor="middle">25</text>
-<text x="750.0" y="376" font-size="20" fill="#5B6676" text-anchor="middle">30</text>
-<text x="410.0" y="394" font-size="20" fill="#5B6676" text-anchor="middle">epoch</text>
-<line x1="703.1" y1="40" x2="703.1" y2="348" stroke="#5B6676" stroke-width="2" stroke-dasharray="7 6"/>
-<polyline points="70.0,92.7 93.4,137.2 116.9,165.1 140.3,184.3 163.8,197.5 187.2,211.7 210.7,221.3 234.1,236.7 257.6,242.2 281.0,245.8 304.5,244.8 327.9,248.3 351.4,251.4 374.8,254.6 398.3,257.3 421.7,259.6 445.2,262.4 468.6,270.2 492.1,272.1 515.5,273.7 539.0,274.9 562.4,279.2 585.9,280.6 609.3,281.3 632.8,282.4 656.2,282.7 679.7,283.8 703.1,285.8 726.6,286.4 750.0,287.3" fill="none" stroke="#A8432E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="70.0,116.9 93.4,124.1 116.9,165.8 140.3,172.8 163.8,189.9 187.2,185.7 210.7,186.8 234.1,226.8 257.6,225.4 281.0,232.9 304.5,232.0 327.9,234.2 351.4,240.1 374.8,243.8 398.3,243.2 421.7,246.4 445.2,242.6 468.6,252.7 492.1,253.7 515.5,251.0 539.0,251.5 562.4,257.4 585.9,257.6 609.3,256.5 632.8,257.9 656.2,257.0 679.7,256.0 703.1,259.1 726.6,258.7 750.0,259.2" fill="none" stroke="#1F6FB8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="760.0" y="266.2" font-size="20" font-weight="600" fill="#14213D">Val</text>
-<text x="760.0" y="294.3" font-size="20" font-weight="600" fill="#14213D">Train</text>
-</svg><svg width="820" height="400" viewBox="0 0 820 400" role="img" aria-label="M4 · CNN nhẹ — epoch 28: val loss 1,09, train 0,65" style="flex:none; font-family:'Be Vietnam Pro', Arial, sans-serif;">
-<text x="70" y="26" font-size="24" font-weight="700" fill="#14213D">M4 · CNN nhẹ — epoch 28: val loss 1,09, train 0,65</text>
-<line x1="70" y1="348.0" x2="750" y2="348.0" stroke="#DDD6C8" stroke-width="1.5"/>
-<text x="60" y="355.0" font-size="20" fill="#5B6676" text-anchor="end">0</text>
-<line x1="70" y1="260.0" x2="750" y2="260.0" stroke="#DDD6C8" stroke-width="1.5"/>
-<text x="60" y="267.0" font-size="20" fill="#5B6676" text-anchor="end">1</text>
-<line x1="70" y1="172.0" x2="750" y2="172.0" stroke="#DDD6C8" stroke-width="1.5"/>
-<text x="60" y="179.0" font-size="20" fill="#5B6676" text-anchor="end">2</text>
-<line x1="70" y1="84.0" x2="750" y2="84.0" stroke="#DDD6C8" stroke-width="1.5"/>
-<text x="60" y="91.0" font-size="20" fill="#5B6676" text-anchor="end">3</text>
-<text x="70.0" y="376" font-size="20" fill="#5B6676" text-anchor="middle">1</text>
-<text x="163.8" y="376" font-size="20" fill="#5B6676" text-anchor="middle">5</text>
-<text x="281.0" y="376" font-size="20" fill="#5B6676" text-anchor="middle">10</text>
-<text x="398.3" y="376" font-size="20" fill="#5B6676" text-anchor="middle">15</text>
-<text x="515.5" y="376" font-size="20" fill="#5B6676" text-anchor="middle">20</text>
-<text x="632.8" y="376" font-size="20" fill="#5B6676" text-anchor="middle">25</text>
-<text x="750.0" y="376" font-size="20" fill="#5B6676" text-anchor="middle">30</text>
-<text x="410.0" y="394" font-size="20" fill="#5B6676" text-anchor="middle">epoch</text>
-<line x1="703.1" y1="40" x2="703.1" y2="348" stroke="#5B6676" stroke-width="2" stroke-dasharray="7 6"/>
-<polyline points="70.0,113.7 93.4,166.3 116.9,191.4 140.3,207.6 163.8,218.9 187.2,227.1 210.7,235.0 234.1,239.9 257.6,244.2 281.0,248.4 304.5,251.2 327.9,254.4 351.4,257.5 374.8,259.9 398.3,262.0 421.7,264.2 445.2,266.7 468.6,274.6 492.1,277.1 515.5,279.3 539.0,280.4 562.4,281.2 585.9,284.7 609.3,286.5 632.8,287.2 656.2,287.8 679.7,289.7 703.1,290.7 726.6,290.5 750.0,291.0" fill="none" stroke="#A8432E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="70.0,152.6 93.4,173.1 116.9,193.6 140.3,202.7 163.8,214.7 187.2,217.8 210.7,223.8 234.1,221.7 257.6,232.3 281.0,232.3 304.5,231.2 327.9,232.8 351.4,234.6 374.8,238.1 398.3,240.8 421.7,241.8 445.2,239.9 468.6,249.2 492.1,247.7 515.5,247.8 539.0,248.3 562.4,248.1 585.9,251.8 609.3,252.0 632.8,250.8 656.2,249.9 679.7,251.3 703.1,251.9 726.6,250.4 750.0,250.4" fill="none" stroke="#1F6FB8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="760.0" y="257.4" font-size="20" font-weight="600" fill="#14213D">Val</text>
-<text x="760.0" y="298.0" font-size="20" font-weight="600" fill="#14213D">Train</text>
-</svg></div>
+<section id="curves-loss" style="gap:16px;">
+<p class="eyebrow">18 · Learning curve (loss) · hình gốc từ notebook</p>
+<h2 class="title" style="font-size:44px;">Val loss của M2–M4 đi ngang khi train loss còn giảm</h2>
+<div class="row" style="gap:32px; align-items:flex-start;">
+<div style="display:grid; grid-template-columns:470px 470px; gap:12px 24px;"><div class="col" style="gap:4px;"><p class="strong" style="font-size:24px;">M1 · CNN cơ bản</p><img class="fig" src="/_blob/7abd3ce45df89ce6d1fdd75ba678a8bb" alt="Loss train và validation của M1, hình gốc do notebook lưu" style="width:470px; height:316px;"></div><div class="col" style="gap:4px;"><p class="strong" style="font-size:24px;">M2 · CNN sâu</p><img class="fig" src="/_blob/271fdcaebd3024ea8c8faf789750e1cf" alt="Loss train và validation của M2, hình gốc do notebook lưu" style="width:470px; height:316px;"></div><div class="col" style="gap:4px;"><p class="strong" style="font-size:24px;">M3 · CNN sâu + skip</p><img class="fig" src="/_blob/f891b818b2eb42449b1964471622576a" alt="Loss train và validation của M3, hình gốc do notebook lưu" style="width:470px; height:316px;"></div><div class="col" style="gap:4px;"><p class="strong" style="font-size:24px;">M4 · CNN nhẹ</p><img class="fig" src="/_blob/eb943dcaf6d62eac605bf9b9bb142350" alt="Loss train và validation của M4, hình gốc do notebook lưu" style="width:470px; height:316px;"></div></div>
+<div class="col grow" style="gap:12px;">
+<table class="t-small">
+<tr class="hd"><th style="width:28%">Mạng</th><th style="width:36%; text-align:right">Train loss cuối</th><th style="width:36%; text-align:right">Val loss cuối</th></tr>
+<tr><td>M1</td><td style="text-align:right">1,48</td><td style="text-align:right">1,45</td></tr><tr><td>M2</td><td style="text-align:right">0,80</td><td style="text-align:right">1,09</td></tr><tr><td>M3</td><td style="text-align:right">0,69</td><td style="text-align:right">1,01</td></tr><tr><td>M4</td><td style="text-align:right">0,65</td><td style="text-align:right">1,11</td></tr>
+</table>
+<div class="card" style="padding:14px 20px; flex:none;"><p class="small">Loss là cross-entropy có label smoothing 0,05, nên không về 0. M1: val loss thấp hơn train (underfit). M2–M4: khoảng cách mở rộng ở nửa sau.</p></div>
+<div class="card" style="padding:14px 20px; flex:none;"><p class="small">Nguồn: colab/results/&lt;run&gt;/learning_curves.png, nửa bên phải (Loss).</p></div>
+</div>
+</div>
 <aside>Phần 3 · Tinh chỉnh · khoảng 40 giây.
 
-Lời nói: “Cùng 4 mạng nhưng nhìn loss, là cross-entropy có label smoothing 0,05. M1 có val loss thấp hơn train loss, khớp với underfit. M2 đến M4 có train loss tiếp tục giảm còn val loss chững lại ở cuối: đây là dấu hiệu bắt đầu overfit, và cũng là lý do không cần train lâu hơn nhiều.”
+Lời nói: “Cùng 4 mạng nhưng nhìn loss. M1 có val loss thấp hơn train loss, khớp với underfit. M2 đến M4 có train loss tiếp tục giảm còn val loss đi ngang ở nửa sau: dấu hiệu bắt đầu overfit, cũng là lý do không cần train lâu hơn nhiều.”
 
 Câu hỏi có thể gặp:
-• Vì sao loss không về 0? → Label smoothing đặt mục tiêu 0,95 chứ không phải 1, nên loss nhỏ nhất có thể khoảng 0,3 chứ không phải 0. Train loss còn tính trên ảnh đã augment.
-• Accuracy và loss có mâu thuẫn không? → Không: loss đo cả độ tự tin, accuracy chỉ đo đúng/sai.
-
-Nguồn: colab/results/M1_cnn … M4_cnn_light/history.csv (train_loss, val_loss).</aside>
+• Vì sao loss không về 0? → Label smoothing đặt mục tiêu 0,95 thay vì 1, và train loss tính trên ảnh đã augment.</aside>
 </section>

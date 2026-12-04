@@ -1,11 +1,11 @@
 <section id="ladder" class="alt">
-<p class="eyebrow">14 · Tóm tắt kiến trúc</p>
+<p class="eyebrow">Phụ lục 4 · Tóm tắt kiến trúc</p>
 <h2 class="title">Bốn mạng, đo trên chính model nhóm train</h2>
 <table class="t">
 <tr class="hd"><th style="width:19%">Mạng</th><th style="width:30%">Lớp có trọng số</th><th style="width:12%; text-align:right">Tham số</th><th style="width:9%; text-align:right">MACs</th><th style="width:10%; text-align:right">Vùng nhìn</th><th style="width:9%; text-align:right">s/epoch</th><th style="width:11%; text-align:right">ảnh/giây</th></tr>
 <tr><td>M1 · CNN cơ bản</td><td style="font-size:22px">4 conv + 1 Linear = 5</td><td style="text-align:right">397.086</td><td style="text-align:right">0,74 G</td><td style="text-align:right">38 px</td><td style="text-align:right">65 s</td><td style="text-align:right">1.159</td></tr>
 <tr><td>M2 · CNN sâu</td><td style="font-size:22px">10 conv + 1 Linear = 11</td><td style="text-align:right">4.729.598</td><td style="text-align:right">3,28 G</td><td style="text-align:right">140 px</td><td style="text-align:right">136 s</td><td style="text-align:right">520</td></tr>
-<tr class="pick"><td>M3 · CNN sâu + skip</td><td style="font-size:22px">10 conv + 5 conv 1×1 skip + 1 Linear = 16</td><td style="text-align:right">4.905.758</td><td style="text-align:right">3,39 G</td><td style="text-align:right">140 px</td><td style="text-align:right">162 s</td><td style="text-align:right">413</td></tr>
+<tr class="pick"><td>M3 · CNN sâu + skip</td><td style="font-size:22px">10 conv + 5 conv 1×1 skip + 1 Linear = 16</td><td style="text-align:right">4.905.758</td><td style="text-align:right">3,39 G</td><td style="text-align:right">140 px</td><td style="text-align:right">162 s</td><td style="text-align:right">414</td></tr>
 <tr><td>M4 · CNN nhẹ</td><td style="font-size:22px">1 conv + 18 dw/pw + 5 skip + 1 Linear = 25</td><td style="text-align:right">735.838</td><td style="text-align:right">0,55 G</td><td style="text-align:right">140 px</td><td style="text-align:right">120 s</td><td style="text-align:right">546</td></tr>
 </table>
 <div class="row">
@@ -14,7 +14,7 @@
 <div class="card"><p class="strong">M3 → M4</p><p class="small">Depthwise separable: tham số ÷6,7, MACs ÷6,2.</p></div>
 </div>
 <p class="src">Nguồn: colab.tools.slide_assets.model_summary (ảnh 1×3×224×224) · s/epoch và ảnh/giây đo trên Mac M4 (GPU mps)</p>
-<aside>Phần 3 · Tinh chỉnh · khoảng 40 giây.
+<aside>Phụ lục, mở khi được hỏi so sánh kiến trúc.
 
 Lời nói: “Đây là bảng tóm tắt 4 mạng, mọi con số đo trên chính model nhóm train. Từ M1 sang M2 là bước nhảy về sức chứa. Từ M2 sang M3 gần như không tốn thêm gì. Từ M3 sang M4 giảm mạnh cả tham số lẫn phép tính. Cột cuối là tốc độ suy luận trên GPU của Mac M4.”
 

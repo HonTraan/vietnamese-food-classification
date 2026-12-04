@@ -1,5 +1,5 @@
 <section id="blocks">
-<p class="eyebrow">7 · Các khối xây dựng</p>
+<p class="eyebrow">7 · Các lớp cơ bản</p>
 <h2 class="title">Mỗi lớp có một việc, và một lý do để có mặt</h2>
 <table class="t-small">
 <tr class="hd"><th style="width:17%">Lớp</th><th style="width:30%">Phép tính</th><th style="width:53%">Vì sao dùng</th></tr>
@@ -14,7 +14,7 @@
 <p class="src">Nguồn: colab/scratch_models.py · colab/docs/scratch-models-rationale.md</p>
 <aside>Phần 2 · Xây dựng mạng CNN · khoảng 1 phút.
 
-Lời nói: “Trước khi vào từng mạng, đây là các khối nhóm dùng và lý do. Conv 3×3 là bộ lọc nhỏ nhất vẫn nhìn được hàng xóm theo cả hai chiều; xếp hai conv 3×3 liên tiếp nhìn được vùng 5×5 như một conv 5×5 nhưng ít hơn 28% tham số và có thêm một ReLU. BatchNorm chuẩn hoá đầu ra mỗi lớp theo batch, nhờ đó mạng sâu train được với learning rate 1e-3. ReLU rẻ và không làm gradient tắt dần. MaxPool giảm một nửa kích thước để mạng nhìn được vùng rộng hơn. Cuối mạng, global average pooling thay cho flatten để không tốn 3 triệu tham số ở lớp cuối.”
+Lời nói: “Trước khi vào từng mạng, đây là các lớp nhóm dùng và lý do. Conv 3×3 là bộ lọc nhỏ nhất vẫn nhìn được hàng xóm theo cả hai chiều; xếp hai conv 3×3 liên tiếp nhìn được vùng 5×5 như một conv 5×5 nhưng ít hơn 28% tham số và có thêm một ReLU. BatchNorm chuẩn hoá đầu ra mỗi lớp theo batch, nhờ đó mạng sâu train được với learning rate 1e-3. ReLU rẻ và không làm gradient tắt dần. MaxPool giảm một nửa kích thước để mạng nhìn được vùng rộng hơn. Cuối mạng, global average pooling thay cho flatten để không tốn 3 triệu tham số ở lớp cuối.”
 
 Câu hỏi có thể gặp:
 • Conv có bias không? → Ở M2–M4 không (bias=False), vì BatchNorm ngay sau đã có tham số dịch β.
