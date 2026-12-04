@@ -1,9 +1,9 @@
 <section id="cnn-result">
 <p class="eyebrow">10 · Kết quả M1 và điểm yếu</p>
-<h2 class="title" style="font-size:48px;">M1 đạt 68,2% rồi chững lại: mạng không đủ sức chứa</h2>
+<h2 class="title" style="font-size:48px;">Train thêm 15 epoch chỉ được +1,4 điểm: M1 thiếu sức chứa</h2>
 <div class="row" style="gap:32px; align-items:flex-start;">
-<svg width="820" height="590" viewBox="0 0 820 590" role="img" aria-label="M1 · accuracy · epoch tốt nhất 28" style="flex:none; font-family:'Be Vietnam Pro', Arial, sans-serif;">
-<text x="78" y="26" font-size="24" font-weight="700" fill="#14213D">M1 · accuracy · epoch tốt nhất 28</text>
+<svg width="820" height="590" viewBox="0 0 820 590" role="img" aria-label="M1 và M1L · accuracy · M1L tự dừng ở epoch 45" style="flex:none; font-family:'Be Vietnam Pro', Arial, sans-serif;">
+<text x="78" y="26" font-size="24" font-weight="700" fill="#14213D">M1 và M1L · accuracy · M1L tự dừng ở epoch 45</text>
 <line x1="78" y1="534.0" x2="750" y2="534.0" stroke="#DDD6C8" stroke-width="1.5"/>
 <text x="68" y="541.0" font-size="20" fill="#5B6676" text-anchor="end">0%</text>
 <line x1="78" y1="411.5" x2="750" y2="411.5" stroke="#DDD6C8" stroke-width="1.5"/>
@@ -15,44 +15,48 @@
 <line x1="78" y1="44.0" x2="750" y2="44.0" stroke="#DDD6C8" stroke-width="1.5"/>
 <text x="68" y="51.0" font-size="20" fill="#5B6676" text-anchor="end">80%</text>
 <text x="78.0" y="562" font-size="20" fill="#5B6676" text-anchor="middle">1</text>
-<text x="170.7" y="562" font-size="20" fill="#5B6676" text-anchor="middle">5</text>
-<text x="286.6" y="562" font-size="20" fill="#5B6676" text-anchor="middle">10</text>
-<text x="402.4" y="562" font-size="20" fill="#5B6676" text-anchor="middle">15</text>
-<text x="518.3" y="562" font-size="20" fill="#5B6676" text-anchor="middle">20</text>
-<text x="634.1" y="562" font-size="20" fill="#5B6676" text-anchor="middle">25</text>
-<text x="750.0" y="562" font-size="20" fill="#5B6676" text-anchor="middle">30</text>
+<text x="215.5" y="562" font-size="20" fill="#5B6676" text-anchor="middle">10</text>
+<text x="368.2" y="562" font-size="20" fill="#5B6676" text-anchor="middle">20</text>
+<text x="520.9" y="562" font-size="20" fill="#5B6676" text-anchor="middle">30</text>
+<text x="673.6" y="562" font-size="20" fill="#5B6676" text-anchor="middle">40</text>
+<text x="750.0" y="562" font-size="20" fill="#5B6676" text-anchor="middle">45</text>
 <text x="414.0" y="584" font-size="20" fill="#5B6676" text-anchor="middle">epoch</text>
-<line x1="703.7" y1="44" x2="703.7" y2="534" stroke="#5B6676" stroke-width="2" stroke-dasharray="7 6"/>
-<polyline points="78.0,431.2 101.2,382.4 124.3,351.4 147.5,328.6 170.7,307.3 193.9,290.5 217.0,275.7 240.2,257.5 263.4,247.2 286.6,233.4 309.7,223.4 332.9,214.7 356.1,192.2 379.2,185.6 402.4,182.5 425.6,175.9 448.8,173.4 471.9,166.6 495.1,167.1 518.3,156.1 541.4,149.4 564.6,147.7 587.8,146.2 611.0,144.6 634.1,141.1 657.3,140.0 680.5,134.4 703.7,132.8 726.8,132.7 750.0,132.4" fill="none" stroke="#A8432E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="78.0,391.1 101.2,383.9 124.3,334.3 147.5,309.4 170.7,310.2 193.9,283.9 217.0,271.5 240.2,266.6 263.4,246.4 286.6,217.3 309.7,221.4 332.9,226.0 356.1,189.4 379.2,182.7 402.4,167.3 425.6,166.0 448.8,150.9 471.9,154.0 495.1,155.5 518.3,133.0 541.4,135.1 564.6,130.0 587.8,131.8 611.0,125.9 634.1,135.0 657.3,134.1 680.5,123.0 703.7,116.4 726.8,120.9 750.0,118.2" fill="none" stroke="#1F6FB8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="760.0" y="125.2" font-size="20" font-weight="600" fill="#14213D">Val</text>
-<text x="760.0" y="149.2" font-size="20" font-weight="600" fill="#14213D">Train</text>
+<line x1="520.9" y1="44" x2="520.9" y2="534" stroke="#14213D" stroke-width="2" stroke-dasharray="4 5"/>
+<text x="512.9" y="520" font-size="18" font-weight="600" fill="#14213D" text-anchor="end">M1 dừng (giới hạn 30)</text>
+<line x1="658.4" y1="44" x2="658.4" y2="534" stroke="#14213D" stroke-width="2" stroke-dasharray="4 5"/>
+<text x="650.4" y="62" font-size="18" font-weight="600" fill="#14213D" text-anchor="end">M1L tốt nhất: epoch 39</text>
+<polyline points="78.0,431.2 93.3,382.4 108.5,351.4 123.8,328.6 139.1,307.3 154.4,290.5 169.6,275.7 184.9,257.5 200.2,247.2 215.5,233.4 230.7,223.4 246.0,214.7 261.3,192.2 276.5,185.6 291.8,182.5 307.1,175.9 322.4,173.4 337.6,166.6 352.9,167.1 368.2,156.1 383.5,149.4 398.7,147.7 414.0,146.2 429.3,144.6 444.5,141.1 459.8,140.0 475.1,134.4 490.4,132.8 505.6,132.7 520.9,132.4 536.2,129.6 551.5,128.8 566.7,129.2 582.0,125.7 597.3,126.7 612.5,125.9 627.8,122.5 643.1,125.7 658.4,123.5 673.6,125.5 688.9,124.9 704.2,120.7 719.5,122.8 734.7,121.4 750.0,121.3" fill="none" stroke="#A8432E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="78.0,391.1 93.3,383.9 108.5,334.3 123.8,309.4 139.1,310.2 154.4,283.9 169.6,271.5 184.9,266.6 200.2,246.4 215.5,217.3 230.7,221.4 246.0,226.0 261.3,189.4 276.5,182.7 291.8,167.3 307.1,166.0 322.4,150.9 337.6,154.0 352.9,155.5 368.2,133.0 383.5,135.1 398.7,130.0 414.0,131.8 429.3,125.9 444.5,135.0 459.8,134.1 475.1,123.0 490.4,116.4 505.6,120.9 520.9,118.2 536.2,113.1 551.5,110.8 566.7,110.0 582.0,112.0 597.3,111.5 612.5,108.2 627.8,108.7 643.1,110.0 658.4,107.7 673.6,110.7 688.9,111.0 704.2,110.7 719.5,107.7 734.7,108.7 750.0,108.5" fill="none" stroke="#1F6FB8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="760.0" y="115.5" font-size="20" font-weight="600" fill="#14213D">Val</text>
+<text x="760.0" y="139.5" font-size="20" font-weight="600" fill="#14213D">Train</text>
 <line x1="92" y1="62" x2="122" y2="62" stroke="#A8432E" stroke-width="4"/>
 <text x="132" y="69" font-size="20" fill="#14213D">Train (ảnh đã augment)</text>
 <line x1="92" y1="90" x2="122" y2="90" stroke="#1F6FB8" stroke-width="4"/>
 <text x="132" y="97" font-size="20" fill="#14213D">Validation</text>
 </svg>
 <div class="col grow" style="gap:14px;">
-<div class="row" style="gap:16px;">
-<div class="card" style="padding:14px 18px; gap:2px;"><p class="card-tag">Val</p><p class="big" style="font-size:44px;">68,2%</p></div>
-<div class="card" style="padding:14px 18px; gap:2px;"><p class="card-tag">Test</p><p class="big" style="font-size:44px;">69,4%</p></div>
-<div class="card" style="padding:14px 18px; gap:2px;"><p class="card-tag">Macro-F1</p><p class="big" style="font-size:44px;">0,687</p></div>
-</div>
-<div class="card" style="padding:14px 20px; gap:4px; flex:none;"><p class="strong">① Train thấp hơn val: underfit</p><p class="small">Epoch 28: train 65,5%, val 68,2%. Mạng chưa học hết được cả tập train.</p></div>
-<div class="card" style="padding:14px 20px; gap:4px; flex:none;"><p class="strong">② Thêm epoch giúp rất ít</p><p class="small">10 epoch cuối val chỉ dao động 65%–68%, dù lr đã giảm 3 lần. Kiểm chứng: M1L, ngân sách 60 epoch.</p></div>
+<table class="t-small">
+<tr class="hd"><th style="width:28%">Run</th><th style="width:18%; text-align:right">Epoch</th><th style="width:18%; text-align:right">Val</th><th style="width:18%; text-align:right">Test</th><th style="width:18%; text-align:right">Macro-F1</th></tr>
+<tr><td>M1 (giới hạn 30)</td><td style="text-align:right">30</td><td style="text-align:right">68,2%</td><td style="text-align:right">69,4%</td><td style="text-align:right">0,687</td></tr>
+<tr class="pick"><td>M1L (giới hạn 60)</td><td style="text-align:right">45</td><td style="text-align:right">69,6%</td><td style="text-align:right">70,0%</td><td style="text-align:right">0,694</td></tr>
+</table>
+<div class="card" style="padding:14px 20px; gap:4px; flex:none;"><p class="strong">① Train vẫn thấp hơn val: underfit</p><p class="small">M1L epoch 39: train 67,0%, val 69,6%. Học thêm cũng không học hết được tập train.</p></div>
+<div class="card" style="padding:14px 20px; gap:4px; flex:none;"><p class="strong">② Thêm epoch gần như không giúp</p><p class="small">M1L tự dừng ở epoch 45 (early stopping) khi lr đã giảm còn 3,9·10⁻⁶: val +1,4, test +0,6 điểm.</p></div>
 <div class="card" style="padding:14px 20px; gap:4px; flex:none;"><p class="strong">③ Vùng nhìn chỉ 38×38 px, 0,4 M tham số</p><p class="small">Thấy kết cấu (sợi bún, nước dùng) nhưng khó thấy cả bố cục món.</p></div>
-<div class="card-dark" style="padding:14px 20px; gap:4px;"><p class="strong" style="color:#F2A65A;">→ M2: sâu hơn, rộng hơn</p><p class="small" style="color:#C9D3E3;">Tăng sức chứa và vùng nhìn, giữ nguyên công thức train.</p></div>
+<div class="card-dark" style="padding:14px 20px; gap:4px;"><p class="strong" style="color:#F2A65A;">→ M2: sâu hơn, rộng hơn</p><p class="small" style="color:#C9D3E3;">Cần thêm sức chứa chứ không phải thêm epoch.</p></div>
 </div>
 </div>
-<p class="src" style="font-size:20px;">Nguồn: colab/results/M1_cnn/history.csv, metrics.json (Mac M4, 30 epoch) · M1L (60 epoch): [điền sau khi chạy]</p>
-<aside>Phần 2 · Xây dựng mạng CNN · khoảng 50 giây.
+<p class="src" style="font-size:20px;">Nguồn: colab/results/M1_cnn, M1L_cnn_e60/history.csv, metrics.json (Mac M4). 30 epoch đầu của M1L trùng khớp M1.</p>
+<aside>Phần 2 · Xây dựng mạng CNN · khoảng 1 phút.
 
-Lời nói: “Kết quả của M1 sau 30 epoch: val 68,2%, test 69,4%, macro-F1 0,687. Đường train màu đỏ cam nằm dưới đường val màu xanh suốt quá trình, tức là mạng chưa học hết được dữ liệu train: underfit. Mười epoch cuối val chỉ dao động trong khoảng 65% đến 68%, dù learning rate đã giảm 3 lần, nên vấn đề chính là thiếu sức chứa chứ không phải thiếu epoch; nhóm chạy thêm M1L (60 epoch) để kiểm chứng. Hai nguyên nhân: mạng chỉ 0,4 triệu tham số, và vùng nhìn của đặc trưng cuối chỉ 38×38 pixel trên ảnh 224. Vì vậy bậc tiếp theo, M2, làm mạng sâu hơn và rộng hơn.”
+Lời nói: “Kết quả của M1 sau 30 epoch: val 68,2%, test 69,4%. Để biết M1 tốt nhất được bao nhiêu, nhóm chạy thêm M1L: y hệt M1, chỉ nâng giới hạn lên 60 epoch, early stopping vẫn bật. M1L tự dừng ở epoch 45 vì 6 epoch liền val không tăng, đạt tốt nhất 69,6% ở epoch 39, chỉ hơn M1 1,4 điểm. Suốt quá trình, đường train màu đỏ cam vẫn nằm dưới đường val màu xanh: mạng không học hết được dữ liệu train dù cho thêm thời gian. Vậy vấn đề là thiếu sức chứa, không phải thiếu epoch. Hai nguyên nhân: mạng chỉ 0,4 triệu tham số, và vùng nhìn của đặc trưng cuối chỉ 38×38 pixel. Vì vậy bước tiếp theo, M2, làm mạng sâu hơn và rộng hơn.”
 
 Câu hỏi có thể gặp:
-• Vậy sao không train thêm để xem M1 tốt nhất là bao nhiêu? → Nhóm chạy thêm M1L: y hệt M1 nhưng ngân sách 60 epoch, early stopping vẫn bật. [Điền kết quả M1L: val ...%, dừng ở epoch ...]
+• Sao không train thêm để xem M1 tốt nhất là bao nhiêu? → Đã làm: M1L với giới hạn 60 epoch tự dừng ở epoch 45, val tốt nhất 69,6% (epoch 39), test 70,0%. Learning rate lúc dừng đã giảm còn khoảng 4·10⁻⁶, nên train thêm nữa gần như không thay đổi gì.
+• Sao 30 epoch đầu của M1L giống hệt M1? → Cùng seed, cùng dữ liệu, cùng máy, nên quá trình train lặp lại y hệt; chỉ khác là M1L được chạy tiếp.
+• Vì sao các mạng sau vẫn dùng giới hạn 30? → Mọi mạng dùng chung công thức để so sánh công bằng; M1L chỉ để trả lời riêng câu hỏi về M1.
 • Vùng nhìn 38 tính thế nào? → r += (k − 1)·j, j là tích stride trước đó: conv 3 → pool 4 → conv 8 → pool 10 → conv 18 → pool 22 → conv 38.
 • Vì sao val cao hơn train? → Train đo trên ảnh đã augment, có dropout 0,4 và label smoothing; val dùng ảnh sạch và model.eval().
 
-Nguồn: M1_cnn/history.csv (epoch 28: train 0.6550, val 0.6818; lr 1e-3 → 5e-4 ở epoch 13, 2,5e-4 ở 20, 1,25e-4 ở 27); metrics.json (test 0.6941, macro_f1 0.6867).</aside>
+Nguồn: M1L_cnn_e60/history.csv (45 epoch; epoch 39: train 0.6701, val 0.6960); metrics.json (test 0.6997, macro_f1 0.6940); M1_cnn/metrics.json (val 0.6818, test 0.6941).</aside>
 </section>

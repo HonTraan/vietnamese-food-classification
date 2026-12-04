@@ -1,0 +1,23 @@
+{
+  "run_id": "M1L_cnn_e60",
+  "arch": "cnn",
+  "pretrained": false,
+  "freeze_backbone": false,
+  "augment": true,
+  "lr": 0.001,
+  "label_smoothing": 0.05,
+  "epochs": 60,
+  "batch_size": 32,
+  "patience": 6,
+  "seed": 42,
+  "optimizer": "adamw",
+  "use_bn": true,
+  "activation": "relu",
+  "version": "local commit=3b589e0abf6a2044048423c98c8da3d2e594ae05\ncontent_hash=0b191f469377f6f0",
+  "device": "mps (Apple M4 Pro)",
+  "amp": false,
+  "started_at": "2026-12-03T16:06:23+00:00",
+  "train_size": 17407,
+  "validation_size": 3733,
+  "test_size": 3746
+}

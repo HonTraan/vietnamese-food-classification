@@ -127,4 +127,4 @@ Số lấy từ `colab/results/_scratch/comparison.csv` và `history.csv` của 
   - ReLU được giữ vì đơn giản hơn GELU và cho kết quả ngang.
 - **Mô hình cuối: M3.** Nhóm chọn M3, mạng của bậc thang thiết kế. A3 có val cao hơn 0,3 điểm, nằm trong sai số.
 - **Lớp yếu nhất ở mọi mạng:** bánh canh (F1 0,61 ở M3), bánh chưng, hủ tiếu. Lớp tốt nhất: bún đậu mắm tôm (0,96), bánh mì (0,94).
-- **M1L** (M1 với ngân sách 60 epoch) trả lời câu "train thêm thì M1 lên được bao nhiêu". *Điền sau khi chạy.*
+- **M1L** (M1 với giới hạn 60 epoch, early stopping vẫn bật) trả lời câu "train thêm thì M1 lên được bao nhiêu". M1L tự dừng ở epoch 45 (lr đã giảm còn khoảng 4·10⁻⁶). Val tốt nhất 69,6% ở epoch 39, test 70,0%, macro-F1 0,694: chỉ hơn M1 1,4 điểm val và 0,6 điểm test. Train vẫn thấp hơn val (67,0% so với 69,6%), nên M1 thiếu sức chứa chứ không thiếu epoch. 30 epoch đầu của M1L trùng khớp M1, vì cùng seed và cùng máy.
