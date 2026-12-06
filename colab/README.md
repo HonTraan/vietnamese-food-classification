@@ -109,6 +109,8 @@ M1–M4 dùng cùng một công thức: AdamW lr 1e-3, label smoothing 0.05, Red
 
 Lý do cho từng thông số nằm trong [docs/scratch-models-rationale.md](docs/scratch-models-rationale.md).
 
+Để hiểu và thuyết trình theo slide, đọc [docs/giai-thich-project.md](docs/giai-thich-project.md). Tài liệu đi từ làm sạch dữ liệu tới M1–M4: mỗi lớp có công thức, ví dụ số, kích thước tensor và đoạn code tương ứng.
+
 ## Lệnh trên máy (macOS, Google Drive for Desktop)
 
 ```bash
