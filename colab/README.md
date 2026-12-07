@@ -89,7 +89,7 @@ Thứ tự ưu tiên khi ít quota: E1 → E4 → E2 → E3 → (C1 nếu chạy
 
 ## Mạng tự xây (notebook 04)
 
-Thầy không cho dùng model có sẵn, nên phần chính là 2 mạng CNN do nhóm tự viết bằng `torch.nn`, train từ đầu trên **Mac M4**. Nhóm chốt M2 để demo.
+Thầy không cho dùng model có sẵn, nên phần chính là 2 mạng CNN do nhóm tự viết bằng `torch.nn`, train từ đầu trên **Mac M4**. Nhóm chốt M2; mô hình cuối và demo là M2L (M2 train tối đa 60 epoch).
 
 | ID | Mạng | Câu hỏi |
 |---|---|---|
@@ -105,7 +105,7 @@ M1, M2 dùng cùng một công thức: AdamW lr 1e-3, label smoothing 0.05, Redu
 
 Lý do cho từng thông số nằm trong [docs/scratch-models-rationale.md](docs/scratch-models-rationale.md).
 
-Để hiểu và thuyết trình theo slide, đọc [docs/giai-thich-project.md](docs/giai-thich-project.md). Tài liệu đi từ làm sạch dữ liệu tới M1–M4: mỗi lớp có công thức, ví dụ số, kích thước tensor và đoạn code tương ứng.
+Để hiểu và thuyết trình theo slide, đọc [docs/giai-thich-project.md](docs/giai-thich-project.md). Tài liệu đi từ làm sạch dữ liệu tới M1, M2, M2L: mỗi lớp có công thức, ví dụ số, kích thước tensor và đoạn code tương ứng.
 
 ## Lệnh trên máy (macOS, Google Drive for Desktop)
 
