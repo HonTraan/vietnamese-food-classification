@@ -1,17 +1,21 @@
 <section id="errors" style="gap:18px;">
-<p class="eyebrow">23 · Phân tích lỗi: 15 ảnh M3 đoán sai mà tự tin nhất</p>
-<h2 class="title" style="font-size:48px;">Nhiều lỗi đến từ chính ảnh: nhiều món một khung, món gói lá</h2>
+<p class="eyebrow">20 · Phân tích lỗi: 15 ảnh M2L đoán sai mà tự tin nhất</p>
+<h2 class="title" style="font-size:48px;">Lỗi tự tin nhất là các món trông giống nhau từ bên ngoài</h2>
 <div class="row" style="gap:28px; align-items:flex-start;">
-<img class="fig" src="/_blob/e7f1751de2cf47af038964b810164b98" alt="15 ảnh test M3 đoán sai với độ tự tin cao, kèm nhãn đúng và nhãn đoán" style="width:1250px; height:764px;">
-<div class="col grow" style="gap:16px;">
-<div class="card" style="padding:16px 20px; flex:none;"><p class="strong">Nhiều món trong một ảnh</p><p class="small">Ảnh “bánh mì” có cả hai tô phở; ảnh “bún đậu” có cả đĩa lòng.</p></div>
-<div class="card" style="padding:16px 20px; flex:none;"><p class="strong">Món gói lá</p><p class="small">Bánh chưng ↔ bánh tét, nem chua → bánh chưng: bên ngoài đều là lá xanh buộc lạt.</p></div>
-<div class="card" style="padding:16px 20px; flex:none;"><p class="strong">Món nước có sợi</p><p class="small">Hủ tiếu, bún riêu → bún bò Huế; bún bò Huế → phở.</p></div>
+<img class="fig" src="/_blob/575abf05bb2df49fe6f398da7c660809" alt="15 ảnh test M2L đoán sai với độ tự tin cao, kèm nhãn đúng và nhãn đoán" style="width:1250px; height:764px;">
+<div class="col grow" style="gap:14px;">
+<div class="card" style="padding:14px 18px; flex:none;"><p class="strong">Món gói lá</p><p class="small">Bánh chưng ↔ bánh tét, nem chua → bánh chưng: bên ngoài đều là lá xanh buộc lạt.</p></div>
+<div class="card" style="padding:14px 18px; flex:none;"><p class="strong">Món nước có sợi</p><p class="small">Phở, cháo lòng, mì Quảng, bánh canh → bún bò Huế.</p></div>
+<div class="card" style="padding:14px 18px; flex:none;"><p class="strong">Bánh đổ khuôn</p><p class="small">Bánh căn, bánh xèo → bánh khọt: cùng tròn, vàng, có tôm.</p></div>
+<div class="card" style="padding:14px 18px; flex:none;"><p class="strong">Ảnh nhiều món</p><p class="small">Ảnh “bánh căn” là cả mâm có rau, nước chấm, nhiều đĩa.</p></div>
 </div>
 </div>
 <aside>Phần 4 · Kết quả tốt nhất · khoảng 40 giây.
 
-Lời nói: “Đây là 15 ảnh M3 đoán sai mà tự tin nhất. Nhiều lỗi đến từ chính ảnh. Có ảnh nhãn là bánh mì nhưng khung hình có hai tô phở. Món gói lá như bánh chưng, bánh tét, nem chua nhìn từ ngoài đều là lá xanh buộc lạt. Còn món nước có sợi thì khác nhau chủ yếu ở màu nước và topping. Hướng cải thiện vì vậy nằm ở dữ liệu nhiều hơn là ở kiến trúc.”
+Lời nói: “Đây là 15 ảnh M2L đoán sai mà tự tin nhất, nhiều ảnh trên 95%. Món gói lá như bánh chưng, bánh tét, nem chua nhìn từ ngoài đều là lá xanh buộc lạt. Món nước có sợi hay bị kéo về bún bò Huế, lớp đông ảnh nhất. Bánh căn, bánh xèo, bánh khọt cùng tròn, vàng, có tôm. Có ảnh chụp cả mâm nhiều món. Hướng cải thiện vì vậy nằm ở dữ liệu nhiều hơn là ở kiến trúc.”
 
-Nguồn: colab/results/M3_cnn_res/misclassified_top15.csv (sinh bằng colab.analyze.misclassified_gallery từ test_predictions.csv).</aside>
+Câu hỏi có thể gặp:
+• Có ảnh bị gán nhãn sai không? → Có thể: ảnh “bánh đúc” trong hình có nhiều gói lá trông như nem chua. Nhóm chưa kiểm tra lại nhãn bằng tay.
+
+Nguồn: colab/results/M2L_cnn_deep_e60/misclassified_top15.csv, .png (sinh bằng colab.analyze.misclassified_gallery từ test_predictions.csv).</aside>
 </section>

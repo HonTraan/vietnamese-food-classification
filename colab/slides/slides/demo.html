@@ -1,37 +1,37 @@
 <section id="demo" class="dark">
-<p class="eyebrow">24 · Demo</p>
+<p class="eyebrow">21 · Demo</p>
 <h2 class="title" style="color:#F7F5F0;">Ứng dụng Streamlit với mô hình cuối</h2>
 <div class="row">
 <div class="col grow">
-<div class="card-dark" style="border:2px solid #2F4A73;">
+<div class="card-dark" style="border:2px solid #2F4A73;width:691px;box-sizing:border-box">
 <h3 class="card-title">① Tải ảnh món ăn</h3>
 <p class="body">jpg / png bất kỳ, kể cả ảnh chụp điện thoại</p>
 </div>
-<div class="card-dark" style="border:2px solid #2F4A73;">
-<h3 class="card-title">② Mô hình M3 (CNN sâu + skip)</h3>
+<div class="card-dark" style="border:2px solid #2F4A73;width:685px;box-sizing:border-box">
+<h3 class="card-title">② Mô hình M2L (CNN sâu, 4,7 M tham số)</h3>
 <p class="body">cùng tiền xử lý như lúc đánh giá: Resize 256 → CenterCrop 224 → Normalize</p>
 </div>
-<div class="card-dark" style="border:2px solid #2F4A73;">
+<div class="card-dark" style="border:2px solid #2F4A73;width:679px;box-sizing:border-box">
 <h3 class="card-title">③ Top-3 kèm độ tự tin</h3>
 <p class="body">dưới ngưỡng (mặc định 70%) thì báo “Chưa xác định được món ăn”</p>
 </div>
 </div>
 <div class="col" style="width:760px; align-items:center; justify-content:center; border:2px dashed #5B7299; border-radius:16px; padding:28px;">
-<p class="lead">[Ảnh chụp màn hình demo dự phòng]</p>
 <p class="small">http://localhost:8501</p>
 </div>
 </div>
+<img src="/_blob/21ba0e7b0bd2a405f9304e55dd8cd132" alt="image.png" id="8f7d609a" style="position:absolute; top:calc(50% + 17.92px); left:calc(50% + 376.89px); width:998.22px; height:569.3px; transform:translate(-50%, -50%)">
 <aside>Phần 4 · Kết quả tốt nhất · khoảng 1 phút (demo trực tiếp).
 
 Chuẩn bị trước buổi thuyết trình: chạy notebook 03 (cell 0 rồi cell demo) hoặc lệnh
-VNFOOD_MODEL="<Drive>/DL/vnfood_colab/runs/M3_cnn_res/best.pt" .venv/bin/python -m streamlit run colab/demo_app.py
+VNFOOD_MODEL="<Drive>/DL/vnfood_colab/runs/M2L_cnn_deep_e60/best.pt" .venv/bin/python -m streamlit run colab/demo_app.py
 rồi mở http://localhost:8501. Chuẩn bị sẵn 3 ảnh: một món dễ (bánh mì), một món dễ nhầm (phở), một ảnh không phải món ăn để thấy ngưỡng hoạt động.
 
-Lời nói: “Đây là demo. Ảnh tải lên đi qua đúng tiền xử lý như lúc đánh giá, vào M3, mạng nhóm tự xây, logit qua softmax. App hiện 3 món có xác suất cao nhất. Nếu độ tự tin cao nhất dưới ngưỡng, mặc định 70%, app báo chưa xác định được thay vì đoán bừa.”
+Lời nói: “Đây là demo. Ảnh tải lên đi qua đúng tiền xử lý như lúc đánh giá, vào M2L, mạng nhóm tự xây, logit qua softmax. App hiện 3 món có xác suất cao nhất. Nếu độ tự tin cao nhất dưới ngưỡng, mặc định 70%, app báo chưa xác định được thay vì đoán bừa.”
 
 Câu hỏi có thể gặp:
-• Ảnh không phải món ăn thì sao? → Mô hình chỉ biết 30 lớp nên vẫn đưa ra một lớp; ngưỡng độ tự tin giúp từ chối phần lớn các trường hợp này, nhờ độ tự tin đã được hiệu chỉnh.
-• Chạy nhanh không? → ResNet-50 trên CPU Mac M4 mất khoảng 13 ms một ảnh.
+• Ảnh không phải món ăn thì sao? → Mô hình chỉ biết 30 lớp nên vẫn đưa ra một lớp; ngưỡng độ tự tin giúp từ chối khi mạng không chắc, nhưng ảnh lạ mà mạng vẫn tự tin thì vẫn bị gán một món.
+• Chạy nhanh không? → M2L trên CPU Mac M4 mất khoảng 7,4 ms một ảnh, GPU mps khoảng 529 ảnh/giây.
 
-Nguồn: colab/demo_app.py (threshold mặc định 0,70, top_k 3, chia logit cho temperature trong checkpoint); colab/results/_compare/comparison.csv (C1 cpu_ms_per_image 12,97 trên M4).</aside>
+Nguồn: colab/demo_app.py (threshold mặc định 0,70, top_k 3); colab/results/M2L_cnn_deep_e60/metrics.json (cpu_ms_per_image 7.39).</aside>
 </section>

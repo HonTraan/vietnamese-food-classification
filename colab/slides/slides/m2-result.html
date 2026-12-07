@@ -1,6 +1,6 @@
 <section id="m2-result" style="gap:20px;">
 <p class="eyebrow">13 · Tinh chỉnh 1 · Kết quả M2 và điểm yếu</p>
-<h2 class="title" style="font-size:46px;">M2 hết underfit (+11,2 điểm) nhưng học chậm và chưa hội tụ</h2>
+<h2 class="title" style="font-size:46px;">M2 hết underfit (+11,2 điểm) nhưng 30 epoch chưa đủ để hội tụ</h2>
 <div class="row" style="gap:28px; align-items:flex-start;">
 <div class="col" style="width:1080px; gap:14px;">
 <img class="fig" src="/_blob/ba09fc3eb0bb6b82aa68bbb4b067aea9" alt="Learning curve gốc do notebook lưu cho M2_cnn_deep: accuracy và loss của train, validation theo epoch" style="width:1080px; height:393px;">
@@ -12,16 +12,17 @@
 </table>
 </div>
 <div class="col grow" style="gap:12px;">
-<div class="card" style="padding:14px 20px; gap:4px; flex:none;"><p class="card-tag">Đã sửa</p><p class="small">Train 88,7% &gt; val 79,3%: mạng đã đủ sức chứa. Val +11,2 điểm so với M1.</p></div><div class="card" style="padding:14px 20px; gap:4px; flex:none; border-color:#A8432E;"><p class="card-tag" style="color:#A8432E;">Điểm yếu ①: học chậm</p><p class="small">Val chỉ đạt 70% ở epoch 19; tốt nhất ở đúng epoch cuối (30), đường val vẫn đang đi lên.</p></div><div class="card" style="padding:14px 20px; gap:4px; flex:none; border-color:#A8432E;"><p class="card-tag" style="color:#A8432E;">Điểm yếu ②: val dao động</p><p class="small">epoch 12: 61% → 57%, epoch 15: 66% → 63%, epoch 17: 68% → 66%. Gradient phải đi ngược qua 10 conv nối tiếp mới tới các stage đầu.</p></div>
-<div class="card-dark" style="padding:14px 20px; gap:4px;"><p class="strong" style="color:#F2A65A;">→ M3: thêm skip connection</p><p class="small" style="color:#C9D3E3;">Cho gradient một đường đi thẳng để mạng sâu học nhanh hơn.</p></div>
+<div class="card" style="padding:14px 20px; gap:4px; flex:none;"><p class="card-tag">Đã sửa</p><p class="small">Train 88,7% &gt; val 79,3%: mạng đã đủ sức chứa. Val +11,2 điểm so với M1.</p></div><div class="card" style="padding:14px 20px; gap:4px; flex:none; border-color:#A8432E;"><p class="card-tag" style="color:#A8432E;">Điểm yếu ①: chưa hội tụ</p><p class="small">Tốt nhất ở đúng epoch cuối (30); 3 epoch cuối val 78,4% → 78,1% → 79,3%, vẫn đang đi lên.</p></div><div class="card" style="padding:14px 20px; gap:4px; flex:none; border-color:#A8432E;"><p class="card-tag" style="color:#A8432E;">Điểm yếu ②: học chậm, val dao động</p><p class="small">Val đạt 70% ở epoch 19. Khi lr còn 1e-3: epoch 12: 61% → 57%, epoch 15: 66% → 63%, epoch 17: 68% → 66%. Ổn định hơn sau khi lr giảm ở epoch 19 và 28.</p></div>
+<div class="card-dark" style="padding:14px 20px; gap:4px;"><p class="strong" style="color:#F2A65A;">→ M2L: cùng M2, cho tối đa 60 epoch</p><p class="small" style="color:#C9D3E3;">Mạng còn đang học: cho thêm epoch, early stopping tự quyết khi nào dừng.</p></div>
 </div>
 </div>
 <aside>Phần 3 · Tinh chỉnh · khoảng 50 giây.
 
-Lời nói: “Kết quả M2: val 79,3%, tăng 11,2 điểm so với M1, và lần này đường train đã vượt lên trên đường val, tức là mạng đủ sức chứa. Nhưng nhìn learning curve thấy hai điểm yếu. Một là học chậm: phải tới epoch 19 val mới đạt 70%, và điểm tốt nhất rơi đúng epoch cuối, đường val vẫn đang đi lên. Hai là val dao động mạnh giữa chừng. Mạng có 10 conv nối tiếp, gradient phải đi ngược qua cả 10 lớp mới tới stage đầu, nên các lớp đầu học chậm. Nhóm tìm hiểu và thấy vấn đề này được giải quyết bằng skip connection trong bài ResNet (He et al. 2015). Đó là M3.”
+Lời nói: “Kết quả M2: val 79,3%, tăng 11,2 điểm so với M1, và lần này đường train đã vượt lên trên đường val, tức là mạng đủ sức chứa. Nhưng learning curve cho thấy mạng chưa xong: điểm tốt nhất rơi đúng epoch cuối, và ba epoch cuối val vẫn đang tăng. Mạng cũng học chậm, tới epoch 19 val mới đạt 70%, và dao động mạnh khi learning rate còn 1e-3; sau mỗi lần ReduceLROnPlateau giảm lr thì đường val ổn định và nhảy lên. Vậy câu hỏi tự nhiên là: cho M2 train lâu hơn thì được bao nhiêu? Đó là run M2L.”
 
 Câu hỏi có thể gặp:
-• Sao không train M2 lâu hơn? → Có thể tăng thêm chút, nhưng mọi mạng giữ cùng giới hạn 30 epoch để so sánh công bằng; học chậm chính là điểm yếu cần sửa.
+• Vì sao M1 train thêm không giúp mà M2 lại thử train thêm? → M1 tốt nhất ở epoch 28/30 và train còn thấp hơn val: thiếu sức chứa. M2 tốt nhất ở đúng epoch 30 và val còn đang tăng: thiếu thời gian.
+• Vì sao các đường có bậc nhảy? → Mỗi lần ReduceLROnPlateau giảm lr một nửa (epoch 19, 28), cả train và val nhảy lên.
 
 Nguồn: M2_cnn_deep/history.csv, metrics.json, learning_curves.png.</aside>
 </section>

@@ -1,18 +1,16 @@
 <section id="method" class="alt">
-<p class="eyebrow">7 · Phương pháp: bậc thang 4 mạng</p>
-<h2 class="title">Bắt đầu từ M1, tinh chỉnh kiến trúc từng bước</h2>
+<p class="eyebrow">7 · Phương pháp: M1 → M2</p>
+<h2 class="title">Bắt đầu từ M1, xem yếu ở đâu, rồi sửa bằng M2</h2>
 <div class="row" style="align-items:stretch; gap:20px;">
 <div class="card"><p class="card-tag">M1 · CNN cơ bản</p><h3 class="card-title">4 stage, 0,40 M</h3><p class="small">Mốc ban đầu. Vùng nhìn chỉ 38 px.</p></div>
 <p class="arrow" style="align-self:center; padding:0;">→</p>
-<div class="card"><p class="card-tag">M2 · CNN sâu</p><h3 class="card-title">5 stage × 2 conv</h3><p class="small">Sửa underfit: sâu và rộng hơn, vùng nhìn 140 px.</p></div>
+<div class="card"><p class="card-tag">M2 · CNN sâu</p><h3 class="card-title">5 stage × 2 conv, 4,73 M</h3><p class="small">Sửa underfit của M1: sâu và rộng hơn, vùng nhìn 140 px.</p></div>
 <p class="arrow" style="align-self:center; padding:0;">→</p>
-<div class="card"><p class="card-tag">M3 · CNN sâu + skip</p><h3 class="card-title">+ skip connection</h3><p class="small">Giữ nguyên conv của M2, thêm đường tắt cho gradient.</p></div>
-<p class="arrow" style="align-self:center; padding:0;">→</p>
-<div class="card"><p class="card-tag">M4 · CNN nhẹ</p><h3 class="card-title">Depthwise separable</h3><p class="small">Như M3 nhưng ít hơn 6,7 lần tham số.</p></div>
+<div class="card"><p class="card-tag">M1L · M2L</p><h3 class="card-title">Cùng mạng, tối đa 60 epoch</h3><p class="small">Trả lời câu “train thêm thì sao”. Early stopping tự dừng.</p></div>
 </div>
 <div class="card-dark">
-<h3 class="card-title">Mỗi bước chỉ đổi kiến trúc</h3>
-<p class="body">Cùng dữ liệu, cùng công thức train, cùng seed, cùng máy. Chênh lệch giữa hai mạng liền nhau vì vậy đến từ đúng một thay đổi kiến trúc.</p>
+<h3 class="card-title">Mỗi bước chỉ đổi một yếu tố</h3>
+<p class="body">M1 → M2 chỉ đổi kiến trúc; bản L chỉ đổi số epoch tối đa. Cùng dữ liệu, cùng công thức train, cùng seed, cùng máy, nên chênh lệch đến từ đúng một thay đổi.</p>
 </div>
 <div class="row">
 <p class="pill">Mọi lớp tự viết bằng torch.nn</p>
@@ -20,12 +18,12 @@
 <p class="pill">Cùng split, seed 42, Mac M4</p>
 <p class="pill">Chọn theo validation</p>
 </div>
-<p class="src">Nguồn: colab/scratch_models.py · colab/experiments.py (SCRATCH)</p>
+<p class="src">Nguồn: src/cnn_baseline.py · colab/scratch_models.py · colab/experiments.py (SCRATCH, EXTENDED)</p>
 <aside>Phần 2 · Xây dựng mạng CNN · khoảng 50 giây.
 
-Lời nói: “Cách nhóm xây mạng là một bậc thang. Bắt đầu từ một CNN cơ bản M1. Kết quả của M1 cho thấy mạng underfit, nên M2 được thiết kế để tăng sức chứa. Sau đó là hai bước tinh chỉnh kiến trúc nữa: M3 thêm skip connection để mạng sâu học nhanh hơn, M4 thử thu nhỏ mạng bằng depthwise separable conv. Vì hai mạng liền nhau chỉ khác một yếu tố, chênh lệch kết quả giữa chúng được giải thích bằng đúng yếu tố đó. Cả 4 mạng dùng chung một công thức train, cùng split, cùng seed và cùng chạy trên Mac M4.”
+Lời nói: “Cách nhóm làm: bắt đầu từ một CNN cơ bản M1, đọc kết quả để biết nó yếu ở đâu, rồi thiết kế M2 để sửa đúng điểm yếu đó. M1 underfit nên M2 được làm sâu hơn và rộng hơn. Với mỗi mạng, nhóm chạy thêm một bản cho phép train tới 60 epoch, gọi là M1L và M2L, để trả lời câu hỏi ‘nếu train lâu hơn thì sao’. Hai mạng dùng chung công thức train, cùng split, cùng seed và cùng chạy trên Mac M4, nên chênh lệch giữa hai run liền nhau đến từ đúng một thay đổi.”
 
 Câu hỏi có thể gặp:
-• Có dùng code mạng có sẵn không? → Không. Mọi thành phần (conv-BN-ReLU, nhánh skip, conv depthwise separable) do nhóm tự viết trong colab/scratch_models.py; ý tưởng skip connection và depthwise separable lấy từ bài báo của He et al. 2015 và Howard et al. 2017, còn số tầng, số kênh, vị trí pool là của nhóm.
+• Có dùng code mạng có sẵn không? → Không. M1 nằm ở src/cnn_baseline.py, M2 ở colab/scratch_models.py, đều ghép từ Conv2d, BatchNorm2d, ReLU, MaxPool2d, Linear của torch.nn và train từ trọng số ngẫu nhiên.
 • Vì sao không thử ngẫu nhiên nhiều kiến trúc? → Khi hai mạng khác nhau nhiều yếu tố một lúc thì không biết yếu tố nào làm kết quả thay đổi.</aside>
 </section>

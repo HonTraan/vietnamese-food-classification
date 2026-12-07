@@ -1,0 +1,23 @@
+{
+  "run_id": "M2L_cnn_deep_e60",
+  "arch": "cnn_deep",
+  "pretrained": false,
+  "freeze_backbone": false,
+  "augment": true,
+  "lr": 0.001,
+  "label_smoothing": 0.05,
+  "epochs": 60,
+  "batch_size": 32,
+  "patience": 6,
+  "seed": 42,
+  "optimizer": "adamw",
+  "use_bn": true,
+  "activation": "relu",
+  "version": "local commit=30e261627bc7995c8a1ef28654d090f2b02d71df\ncontent_hash=9c205b3844cc9622",
+  "device": "mps (Apple M4 Pro)",
+  "amp": false,
+  "started_at": "2026-12-07T06:31:06+00:00",
+  "train_size": 17407,
+  "validation_size": 3733,
+  "test_size": 3746
+}

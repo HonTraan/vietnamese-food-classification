@@ -71,12 +71,12 @@
 <tr><td>Stage 4</td><td class="mono" style="font-size:22px">128×28×28 → 256×28×28</td><td>3·3·128·256 + 256 = 295.168; BN 2·256 = 512</td><td style="text-align:right" style="color:#A8432E">295.680</td><td style="text-align:right">231,2 M</td></tr>
 <tr><td>Global avg pool</td><td class="mono" style="font-size:22px">256×28×28 → 256</td><td>trung bình 28×28 giá trị mỗi kênh</td><td style="text-align:right">0</td><td style="text-align:right">—</td></tr>
 <tr><td>Classifier</td><td class="mono" style="font-size:22px">256 → 30</td><td>Dropout 0.4 + Linear: 256·30 + 30</td><td style="text-align:right">7.710</td><td style="text-align:right">7.680</td></tr>
-<tr class="pick"><td>Tổng</td><td></td><td>ít hơn M3 khoảng 12 lần</td><td style="text-align:right">397.086</td><td style="text-align:right">0,74 G</td></tr>
+<tr class="pick"><td>Tổng</td><td></td><td>ít hơn M2 khoảng 12 lần</td><td style="text-align:right">397.086</td><td style="text-align:right">0,74 G</td></tr>
 </table>
 <p class="src" style="font-size:20px;">Stage = các lớp chạy ở cùng một kích thước ảnh; giữa hai stage là MaxPool 2×2 giảm ½. · Nguồn: src/cnn_baseline.py (CNNBaseline) · colab/results/_slides/layers_cnn.csv, model_summary.csv (đo bằng forward hook)</p>
 <aside>Phần 2 · Xây dựng mạng CNN · khoảng 1 phút.
 
-Lời nói: “M1 là mạng cơ bản, bậc đầu tiên của bậc thang. Mạng có 4 stage giống nhau: conv 3×3 với padding 1 nên giữ nguyên kích thước, BatchNorm, ReLU, rồi MaxPool 2×2 giảm một nửa kích thước. Số kênh tăng gấp đôi mỗi stage: 32, 64, 128, 256. Stage 4 không pool vì ngay sau là global average pooling, lấy trung bình mỗi kênh thành vector 256 chiều. Cuối cùng là Dropout 0,4 và lớp Linear 256 sang 30. Tổng cộng chỉ 397 nghìn tham số, trong đó 74% nằm ở conv của stage 4. Mạng train từ đầu, không dùng trọng số có sẵn.”
+Lời nói: “M1 là mạng cơ bản, mốc ban đầu của nhóm. Mạng có 4 stage giống nhau: conv 3×3 với padding 1 nên giữ nguyên kích thước, BatchNorm, ReLU, rồi MaxPool 2×2 giảm một nửa kích thước. Số kênh tăng gấp đôi mỗi stage: 32, 64, 128, 256. Stage 4 không pool vì ngay sau là global average pooling, lấy trung bình mỗi kênh thành vector 256 chiều. Cuối cùng là Dropout 0,4 và lớp Linear 256 sang 30. Tổng cộng chỉ 397 nghìn tham số, trong đó 74% nằm ở conv của stage 4. Mạng train từ đầu, không dùng trọng số có sẵn.”
 
 Cách tính tham số (nếu thầy hỏi):
 • Conv có bias: k·k·C_in·C_out + C_out. Stage 4: 3·3·128·256 + 256 = 295.168.
