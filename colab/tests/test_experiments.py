@@ -63,8 +63,8 @@ def test_control_differs_only_in_run_id():
 
 def test_scratch_registry():
     from colab.experiments import SCRATCH
-    assert list(SCRATCH) == ["M1", "M2", "M3", "M4"]
-    assert [cfg.run_id for cfg in SCRATCH.values()] == ["M1_cnn", "M2_cnn_deep", "M3_cnn_res", "M4_cnn_light"]
+    assert list(SCRATCH) == ["M1", "M2"]
+    assert [cfg.run_id for cfg in SCRATCH.values()] == ["M1_cnn", "M2_cnn_deep"]
     for cfg in SCRATCH.values():
         assert (cfg.pretrained, cfg.lr, cfg.label_smoothing, cfg.epochs, cfg.patience, cfg.optimizer) == \
             (False, 1e-3, 0.05, 30, 6, "adamw")
@@ -78,19 +78,8 @@ def test_scratch_runs_differ_only_in_arch():
     assert all(strip(cfg) == first for cfg in SCRATCH.values())
 
 
-def test_ablations_differ_in_one_factor():
-    from colab.experiments import SCRATCH, ablations
-    base = SCRATCH["M3"]
-    runs = ablations(base)
-    expected = {"A1": ({"use_bn"}, "A1_cnn_res_nobn"), "A2": ({"optimizer", "lr"}, "A2_cnn_res_sgd"),
-                "A3": ({"activation"}, "A3_cnn_res_gelu")}
-    assert list(runs) == list(expected)
-    base_fields = {k: v for k, v in base.to_dict().items() if k != "run_id"}
-    for key, (fields, run_id) in expected.items():
-        changed = {k for k, v in runs[key].to_dict().items() if k != "run_id" and v != base_fields[k]}
-        assert changed == fields, key
-        assert runs[key].run_id == run_id
-    assert (runs["A1"].use_bn, runs["A2"].optimizer, runs["A2"].lr, runs["A3"].activation) == (False, "sgd", 0.0125, "gelu")
+def test_no_ablations():
+    assert not hasattr(experiments, "ablations")
 
 
 def test_old_config_loads():
@@ -100,7 +89,7 @@ def test_old_config_loads():
 
 
 def test_scratch_order():
-    assert experiments.SCRATCH_ORDER == ["M1", "M1L", "M2", "M3", "M4", "A1", "A2", "A3"]
+    assert experiments.SCRATCH_ORDER == ["M1", "M1L", "M2", "M2L"]
 
 
 def test_m1_long_differs_only_in_epochs():
@@ -109,3 +98,11 @@ def test_m1_long_differs_only_in_epochs():
     assert long.run_id == "M1L_cnn_e60" and long.epochs == 60
     strip = lambda cfg: {k: v for k, v in cfg.to_dict().items() if k not in ("run_id", "epochs")}
     assert strip(long) == strip(SCRATCH["M1"])
+
+
+def test_m2_long_differs_only_in_epochs():
+    from colab.experiments import EXTENDED, SCRATCH
+    long = EXTENDED["M2L"]
+    assert long.run_id == "M2L_cnn_deep_e60" and long.epochs == 60
+    strip = lambda cfg: {k: v for k, v in cfg.to_dict().items() if k not in ("run_id", "epochs")}
+    assert strip(long) == strip(SCRATCH["M2"])

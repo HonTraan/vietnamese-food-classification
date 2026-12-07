@@ -1,5 +1,5 @@
 """Registry of the experiments (E* architectures, C1 local control, T* tuning, S* extra seeds,
-M* self-built CNN ladder, A* ablations on the best M2–M4)."""
+M* self-built CNNs)."""
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, replace
@@ -47,13 +47,14 @@ SCRATCH_RECIPE = dict(pretrained=False, lr=1e-3, label_smoothing=0.05, epochs=30
 SCRATCH: dict[str, RunConfig] = {
     "M1": _exp("M1", "cnn", **SCRATCH_RECIPE),
     "M2": _exp("M2", "cnn_deep", **SCRATCH_RECIPE),
-    "M3": _exp("M3", "cnn_res", **SCRATCH_RECIPE),
-    "M4": _exp("M4", "cnn_light", **SCRATCH_RECIPE),
 }
-# M1 plateaued under the shared 30-epoch budget; M1L re-runs it with a 60-epoch budget (early stopping still on)
-# to show where it actually stops improving.
-EXTENDED: dict[str, RunConfig] = {"M1L": replace(SCRATCH["M1"], run_id="M1L_cnn_e60", epochs=60)}
-SCRATCH_ORDER = ["M1", "M1L", "M2", "M3", "M4", "A1", "A2", "A3"]
+# Each model re-run with a 60-epoch budget (early stopping still on) to show where it actually stops improving:
+# M1 plateaued under 30 epochs, M2 was still improving at epoch 30.
+EXTENDED: dict[str, RunConfig] = {
+    "M1L": replace(SCRATCH["M1"], run_id="M1L_cnn_e60", epochs=60),
+    "M2L": replace(SCRATCH["M2"], run_id="M2L_cnn_deep_e60", epochs=60),
+}
+SCRATCH_ORDER = ["M1", "M1L", "M2", "M2L"]
 
 
 def tuning(base: RunConfig) -> dict[str, RunConfig]:
@@ -65,16 +66,6 @@ def tuning(base: RunConfig) -> dict[str, RunConfig]:
         "T4a": replace(base, run_id=f"T4a_{arch}_lr1e-3", lr=1e-3),
         "T4b": replace(base, run_id=f"T4b_{arch}_lr1e-4", lr=1e-4),
         "T5": replace(base, run_id=f"T5_{arch}_ls0.1", label_smoothing=0.1),
-    }
-
-
-def ablations(base: RunConfig) -> dict[str, RunConfig]:
-    """One factor each on the best of M2–M4. SGD lr: linear scaling of 0.1 at batch 256 down to batch 32."""
-    arch = base.arch
-    return {
-        "A1": replace(base, run_id=f"A1_{arch}_nobn", use_bn=False),
-        "A2": replace(base, run_id=f"A2_{arch}_sgd", optimizer="sgd", lr=0.1 * base.batch_size / 256),
-        "A3": replace(base, run_id=f"A3_{arch}_gelu", activation="gelu"),
     }
 
 

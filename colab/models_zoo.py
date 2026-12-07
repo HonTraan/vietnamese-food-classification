@@ -4,8 +4,8 @@ from __future__ import annotations
 from torch import nn
 from torchvision import models
 
-ARCHS = ("cnn", "cnn_deep", "cnn_res", "cnn_light", "resnet50", "mobilenet_v3_large", "efficientnet_b0", "convnext_tiny")
-SCRATCH_ARCHS = ("cnn", "cnn_deep", "cnn_res", "cnn_light")
+ARCHS = ("cnn", "cnn_deep", "resnet50", "mobilenet_v3_large", "efficientnet_b0", "convnext_tiny")
+SCRATCH_ARCHS = ("cnn", "cnn_deep")
 
 
 def build(arch: str, num_classes: int, pretrained: bool = True, freeze_backbone: bool = False,
@@ -14,13 +14,11 @@ def build(arch: str, num_classes: int, pretrained: bool = True, freeze_backbone:
         raise ValueError(f"Unknown arch {arch!r}; choose from {ARCHS}")
     if arch in SCRATCH_ARCHS and (pretrained or freeze_backbone):
         raise ValueError(f"{arch} is trained from scratch; pretrained/freeze_backbone are not supported")
-    if arch in ("cnn_deep", "cnn_res", "cnn_light"):
-        from colab import scratch_models
-        cls = {"cnn_deep": scratch_models.DeepCNN, "cnn_res": scratch_models.ResidualCNN,
-               "cnn_light": scratch_models.LightCNN}[arch]
-        return cls(num_classes, use_bn=use_bn, activation=activation)
+    if arch == "cnn_deep":
+        from colab.scratch_models import DeepCNN
+        return DeepCNN(num_classes, use_bn=use_bn, activation=activation)
     if not use_bn or activation != "relu":
-        raise ValueError(f"use_bn/activation can only be changed for cnn_deep, cnn_res, cnn_light (got {arch})")
+        raise ValueError(f"use_bn/activation can only be changed for cnn_deep (got {arch})")
     if arch == "cnn":
         from src.cnn_baseline import CNNBaseline
         return CNNBaseline(num_classes)
@@ -47,7 +45,7 @@ def build(arch: str, num_classes: int, pretrained: bool = True, freeze_backbone:
 
 
 def build_for_checkpoint(checkpoint: dict, num_classes: int) -> nn.Module:
-    """Rebuild the architecture a run saved, including the ablation flags of self-built CNNs."""
+    """Rebuild the architecture a run saved, including the use_bn/activation flags of cnn_deep."""
     config = checkpoint.get("config", {})
     arch = checkpoint.get("arch", "efficientnet_b0")
     flags = {"use_bn": config.get("use_bn", True), "activation": config.get("activation", "relu")}

@@ -164,19 +164,19 @@ def test_scratch_uses_plateau_scheduler(tiny_data):
     import torch
     from colab.experiments import SCRATCH
     root, manifest, runs = tiny_data
-    run_dir = train_arch.train(replace(SCRATCH["M4"], epochs=1, batch_size=2), runs, manifest, root, device="cpu",
+    run_dir = train_arch.train(replace(SCRATCH["M2"], epochs=1, batch_size=2), runs, manifest, root, device="cpu",
                                max_batches=1)
     assert (run_dir / "DONE").is_file()
-    assert train_arch._scheduler(SCRATCH["M4"], torch.optim.SGD([torch.nn.Parameter(torch.zeros(1))], lr=0.1)) \
+    assert train_arch._scheduler(SCRATCH["M2"], torch.optim.SGD([torch.nn.Parameter(torch.zeros(1))], lr=0.1)) \
         .__class__.__name__ == "ReduceLROnPlateau"
 
 
-def test_ablation_checkpoint_rebuilds(tiny_data):
+def test_flagged_checkpoint_rebuilds(tiny_data):
     import torch
     from colab import models_zoo
-    from colab.experiments import SCRATCH, ablations
+    from colab.experiments import SCRATCH
     root, manifest, runs = tiny_data
-    cfg = replace(ablations(SCRATCH["M2"])["A1"], epochs=1, batch_size=2)
+    cfg = replace(SCRATCH["M2"], run_id="M2_nobn", use_bn=False, epochs=1, batch_size=2)
     run_dir = train_arch.train(cfg, runs, manifest, root, device="cpu", max_batches=1)
     checkpoint = torch.load(run_dir / "best.pt", weights_only=True)
     models_zoo.build_for_checkpoint(checkpoint, 2).load_state_dict(checkpoint["model_state"])

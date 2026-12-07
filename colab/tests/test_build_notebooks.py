@@ -41,10 +41,9 @@ class BuildNotebookTest(unittest.TestCase):
             build(src, dst)
             notebook = json.loads(dst.read_text(encoding="utf-8"))
         code = "\n".join("".join(cell["source"]) for cell in notebook["cells"] if cell["cell_type"] == "code")
-        for flag in ["--scratch M1L"] + [f"--scratch M{i}" for i in range(1, 5)] + [f"--ablate A{i}" for i in range(1, 4)]:
+        for flag in ("--scratch M1", "--scratch M1L", "--scratch M2", "--scratch M2L"):
             self.assertIn(flag, code)
-        self.assertIn("pin_scratch_base", code)
-        for flag in ("--exp", "--tune", "--control"):
+        for flag in ("--exp", "--tune", "--control", "--ablate", "--scratch M3", "--scratch M4", "pin_scratch_base"):
             self.assertNotIn(flag, code)
 
 

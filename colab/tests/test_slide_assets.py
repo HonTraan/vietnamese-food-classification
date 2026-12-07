@@ -103,7 +103,7 @@ def test_main_writes_only_into_out_dir(tmp_path):
     first = (out / "model_summary.csv").read_text()
     sa.main(runs, out)
     assert sorted(p.relative_to(runs) for p in runs.rglob("*")) == before
-    assert len(list(out.iterdir())) == 15  # + layers_cnn_deep/res/light.csv
+    assert len(list(out.iterdir())) == 13  # + layers_cnn_deep.csv
     assert (out / "learning_curves_grid_loss.png").is_file()
     assert (out / "model_summary.csv").read_text() == first
 
@@ -113,8 +113,8 @@ def test_resnet_stage_params_sum_to_total():
 
 
 def test_summary_scratch():
-    s = sa.model_summary("cnn_res")
-    assert s["total_params"] == 4_905_758
+    s = sa.model_summary("cnn_deep")
+    assert s["total_params"] == 4_729_598
     assert s["receptive_field"] == 140
     assert s["frozen_trainable_params"] is None
     assert s["final_feature_shape"] == "512×14×14"

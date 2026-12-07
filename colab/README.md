@@ -89,23 +89,19 @@ Thứ tự ưu tiên khi ít quota: E1 → E4 → E2 → E3 → (C1 nếu chạy
 
 ## Mạng tự xây (notebook 04)
 
-Thầy không cho dùng model có sẵn, nên phần chính là bậc thang 4 mạng CNN do nhóm tự viết bằng `torch.nn` (`colab/scratch_models.py`), train từ đầu trên **Mac M4**:
+Thầy không cho dùng model có sẵn, nên phần chính là 2 mạng CNN do nhóm tự viết bằng `torch.nn`, train từ đầu trên **Mac M4**. Nhóm chốt M2 để demo.
 
 | ID | Mạng | Câu hỏi |
 |---|---|---|
-| M1 | CNN cơ bản 4 block (`cnn`) | Mốc ban đầu |
-| M2 | CNN sâu, 5 stage × 2 conv 3×3 (`cnn_deep`) | Sâu và rộng hơn thì có hết underfit không? |
-| M3 | M2 + skip connection (`cnn_res`) | Skip giúp bao nhiêu? |
-| M4 | M3 với depthwise separable conv (`cnn_light`) | Ít hơn 6,7 lần tham số thì mất bao nhiêu? |
-| A1 / A2 / A3 | mạng tốt nhất trong M2–M4, lần lượt bỏ BatchNorm / dùng SGD / dùng GELU | Vì sao chọn BN, AdamW, ReLU? |
+| M1 | CNN cơ bản 4 block (`cnn`, `src/cnn_baseline.py`) | Mốc ban đầu |
+| M2 | CNN sâu, 5 stage × 2 conv 3×3 (`cnn_deep`, `colab/scratch_models.py`) | Sâu và rộng hơn thì có hết underfit không? |
+| M1L / M2L | M1 / M2 với tối đa 60 epoch (early stopping vẫn bật) | Train thêm thì lên được bao nhiêu? |
 
-M1–M4 dùng cùng một công thức: AdamW lr 1e-3, label smoothing 0.05, ReduceLROnPlateau, tối đa 30 epoch, patience 6. Thứ tự chạy trong `04_scratch`:
+M1, M2 dùng cùng một công thức: AdamW lr 1e-3, label smoothing 0.05, ReduceLROnPlateau, tối đa 30 epoch, patience 6. Thứ tự chạy trong `04_scratch`:
 
 1. Chạy thử tốc độ.
-2. Chạy M1 → M4.
-3. Chốt base theo val accuracy (`runs/scratch_base.json`).
-4. Chạy A1 → A3.
-5. Chạy so sánh (`runs/_scratch/`).
+2. Chạy M1 → M1L → M2 → M2L.
+3. Chạy so sánh (`runs/_scratch/`).
 
 Lý do cho từng thông số nằm trong [docs/scratch-models-rationale.md](docs/scratch-models-rationale.md).
 

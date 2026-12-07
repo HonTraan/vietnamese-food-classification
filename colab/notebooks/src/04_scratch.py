@@ -1,9 +1,8 @@
 # %% [markdown]
 # # 04 — Mạng CNN tự xây (train từ đầu)
-# Bậc thang 4 mạng do nhóm tự viết bằng `torch.nn` (`colab/scratch_models.py`), mỗi mạng sửa đúng một điểm yếu của mạng trước:
-# **M1** CNN cơ bản → **M2** CNN sâu → **M3** CNN sâu + skip → **M4** CNN nhẹ (depthwise separable).
-# Sau đó 3 ablation trên mạng tốt nhất trong M2–M4 (chọn theo **validation**): **A1** bỏ BatchNorm, **A2** SGD, **A3** GELU.
-# - M1–M4 cùng một công thức train (AdamW lr 1e-3, label smoothing 0.05, ReduceLROnPlateau, tối đa 30 epoch, patience 6), chỉ khác kiến trúc.
+# Hai mạng do nhóm tự viết bằng `torch.nn`: **M1** CNN cơ bản (`src/cnn_baseline.py`) → **M2** CNN sâu (`colab/scratch_models.py`), M2 sửa điểm yếu underfit của M1.
+# **M1L**, **M2L**: chạy lại M1, M2 với ngân sách 60 epoch để biết train thêm thì được bao nhiêu.
+# - M1, M2 cùng một công thức train (AdamW lr 1e-3, label smoothing 0.05, ReduceLROnPlateau, tối đa 30 epoch, patience 6), chỉ khác kiến trúc.
 # - **Chạy mọi run trên cùng máy (Mac M4).** Bị ngắt: mở lại notebook, chạy cell 0, cell 1 rồi chạy lại đúng cell đang dở.
 # - Run đã xong in `SKIP ... (DONE)`, không train lại.
 # - Lý do cho từng thông số: `colab/docs/scratch-models-rationale.md`.
@@ -36,21 +35,14 @@ RUNS, MANIFEST, DEVICE = env["runs"], env["manifest"], env["device"]
 # %%
 if not session.restore_data(REPO, env["data"], manifest_dst=MANIFEST):
     raise SystemExit("Chưa có data trên Drive — chạy notebook 00 trước.")
-from colab.experiments import EXTENDED, SCRATCH, SCRATCH_ORDER, ablations, run_state
+from colab.experiments import EXTENDED, SCRATCH, SCRATCH_ORDER, run_state
 from colab import compare
-pin = RUNS / "scratch_base.json"
 for key in SCRATCH_ORDER:
-    if key in SCRATCH or key in EXTENDED:
-        cfg = {**SCRATCH, **EXTENDED}[key]
-        print(f"{key:4s} {cfg.run_id:24s} {run_state(RUNS / cfg.run_id)}")
-    elif pin.is_file():
-        cfg = ablations(compare.pin_scratch_base(RUNS, []))[key]
-        print(f"{key}  {cfg.run_id:24s} {run_state(RUNS / cfg.run_id)}")
-    else:
-        print(f"{key}  (sau khi chốt base)")
+    cfg = {**SCRATCH, **EXTENDED}[key]
+    print(f"{key:4s} {cfg.run_id:24s} {run_state(RUNS / cfg.run_id)}")
 
 # %% [markdown]
-# ### Chạy thử tốc độ (M2, mạng nặng nhất)
+# ### Chạy thử tốc độ (M2, mạng nặng hơn)
 # Train thử 30 batch (không ghi gì vào `runs/`), ước tính thời gian mỗi epoch và mỗi run.
 
 # %%
@@ -61,7 +53,7 @@ print(f"M2 trên {estimate['device']}: {estimate['seconds_per_batch']:.2f} s/bat
       f"~{estimate['est_epoch_minutes']:.1f} phút/epoch, ~{estimate['est_run_hours']:.1f} giờ/run (tối đa 30 epoch)")
 
 # %% [markdown]
-# ## 2. Bậc thang M1 → M4
+# ## 2. M1 → M2
 # ### M1 — CNN cơ bản (4 block): *mốc ban đầu, chạy lại với công thức chung (30 epoch)*
 
 # %%
@@ -81,48 +73,14 @@ print(f"M2 trên {estimate['device']}: {estimate['seconds_per_batch']:.2f} s/bat
 !"{sys.executable}" -m colab.train_arch --scratch M2 --runs-dir "{RUNS}" --manifest "{MANIFEST}"
 
 # %% [markdown]
-# ### M3 — CNN sâu + skip connection: *cùng độ sâu, skip giúp hội tụ nhanh hơn hay tốt hơn bao nhiêu?*
+# ### M2L — M2 với ngân sách 60 epoch: *M2 còn tăng ở epoch 30, train thêm thì lên được bao nhiêu?*
+# Giống hệt M2, chỉ đổi số epoch tối đa 30 → 60 (early stopping patience 6 vẫn bật, nên run tự dừng khi val ngừng tăng).
 
 # %%
-!"{sys.executable}" -m colab.train_arch --scratch M3 --runs-dir "{RUNS}" --manifest "{MANIFEST}"
+!"{sys.executable}" -m colab.train_arch --scratch M2L --runs-dir "{RUNS}" --manifest "{MANIFEST}"
 
 # %% [markdown]
-# ### M4 — CNN nhẹ (depthwise separable): *ít tham số hơn khoảng 6,7 lần thì mất bao nhiêu accuracy?*
-
-# %%
-!"{sys.executable}" -m colab.train_arch --scratch M4 --runs-dir "{RUNS}" --manifest "{MANIFEST}"
-
-# %% [markdown]
-# ## 3. Chốt base cho ablation
-# Mạng có **validation accuracy** cao nhất trong M2–M4 (không nhìn test). Chốt một lần, lưu `runs/scratch_base.json`.
-
-# %%
-base = compare.pin_scratch_base(RUNS, compare.collect(RUNS))
-print("Base cho ablation:", base.run_id)
-for key, cfg in ablations(base).items():
-    print(key, cfg.run_id, run_state(RUNS / cfg.run_id))
-
-# %% [markdown]
-# ## 4. Ablation (mỗi run chỉ đổi đúng một yếu tố so với base)
-# ### A1 — Bỏ BatchNorm: *BatchNorm để làm gì?*
-
-# %%
-!"{sys.executable}" -m colab.train_arch --ablate A1 --runs-dir "{RUNS}" --manifest "{MANIFEST}"
-
-# %% [markdown]
-# ### A2 — SGD momentum 0.9, lr 0.0125 thay AdamW: *vì sao chọn AdamW?*
-
-# %%
-!"{sys.executable}" -m colab.train_arch --ablate A2 --runs-dir "{RUNS}" --manifest "{MANIFEST}"
-
-# %% [markdown]
-# ### A3 — GELU thay ReLU: *vì sao chọn ReLU?*
-
-# %%
-!"{sys.executable}" -m colab.train_arch --ablate A3 --runs-dir "{RUNS}" --manifest "{MANIFEST}"
-
-# %% [markdown]
-# ## 5. So sánh (chỉ các run M* và A*)
+# ## 3. So sánh (các run M1, M1L, M2, M2L)
 # Bảng và biểu đồ ghi vào `runs/_scratch/`. Sau đó chạy `bash colab/pull_results.sh` ở máy để kéo về `colab/results/`.
 
 # %%

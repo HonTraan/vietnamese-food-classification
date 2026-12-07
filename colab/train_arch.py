@@ -3,8 +3,7 @@
 Usage: python -m colab.train_arch --exp E4 --runs-dir /content/drive/MyDrive/DL/vnfood_colab/runs
        python -m colab.train_arch --tune T1 --runs-dir ...    (base from runs/tuning_base.json)
        python -m colab.train_arch --control C1 --runs-dir ... (base re-run on this machine)
-       python -m colab.train_arch --scratch M2 --runs-dir ... (self-built CNN ladder M1–M4)
-       python -m colab.train_arch --ablate A1 --runs-dir ...  (base from runs/scratch_base.json)
+       python -m colab.train_arch --scratch M2 --runs-dir ... (self-built CNNs M1, M2 and their 60-epoch M1L, M2L)
 """
 from __future__ import annotations
 
@@ -26,7 +25,7 @@ from torch.optim.lr_scheduler import CosineAnnealingLR, ReduceLROnPlateau
 from torch.utils.data import DataLoader, Dataset
 
 from colab import evaluation, session
-from colab.experiments import EXPERIMENTS, EXTENDED, SCRATCH, RunConfig, ablations, control, run_state, seed_runs, tuning
+from colab.experiments import EXPERIMENTS, EXTENDED, SCRATCH, RunConfig, control, run_state, seed_runs, tuning
 from colab.models_zoo import SCRATCH_ARCHS, build, count_params, head
 from src.dataset import eval_transform, train_transform
 
@@ -282,13 +281,6 @@ def _base_from_pin(runs_dir: Path) -> RunConfig:
     return RunConfig(**json.loads(pin.read_text(encoding="utf-8"))["config"])
 
 
-def _scratch_base(runs_dir: Path) -> RunConfig:
-    pin = runs_dir / "scratch_base.json"
-    if not pin.is_file():
-        raise SystemExit("Chưa chốt base cho ablation: chạy cell 'pin_scratch_base' trong notebook 04 trước.")
-    return RunConfig(**json.loads(pin.read_text(encoding="utf-8"))["config"])
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     which = parser.add_mutually_exclusive_group(required=True)
@@ -297,7 +289,6 @@ def main() -> None:
     which.add_argument("--seed-run", choices=["S123", "S2024"])
     which.add_argument("--control", choices=["C1"])
     which.add_argument("--scratch", choices=list(SCRATCH) + list(EXTENDED))
-    which.add_argument("--ablate", choices=["A1", "A2", "A3"])
     parser.add_argument("--runs-dir", type=Path, required=True)
     parser.add_argument("--root", type=Path, default=REPO)
     parser.add_argument("--manifest", type=Path, default=REPO / "outputs" / "clean_split_manifest.json")
@@ -308,8 +299,6 @@ def main() -> None:
         cfg = tuning(_base_from_pin(args.runs_dir))[args.tune]
     elif args.scratch:
         cfg = {**SCRATCH, **EXTENDED}[args.scratch]
-    elif args.ablate:
-        cfg = ablations(_scratch_base(args.runs_dir))[args.ablate]
     elif args.control:
         cfg = control(_base_from_pin(args.runs_dir))[args.control]
     else:
